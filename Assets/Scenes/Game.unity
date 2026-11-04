@@ -1155,10 +1155,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8516200771596074863, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
-      propertyPath: m_Name
-      value: Note Frame
-      objectReference: {fileID: 0}
     - target: {fileID: 8982391238854442142, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
