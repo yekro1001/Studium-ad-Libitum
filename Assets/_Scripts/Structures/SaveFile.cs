@@ -1,16 +1,8 @@
-using UnityEngine;
+using System;
 
-public class SaveFile : MonoBehaviour
+[Serializable]
+public struct SaveFile
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public GameSettings gameSettings;
+    public float bestScore; // todo adapt for multitude of levels
 }

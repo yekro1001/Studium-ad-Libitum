@@ -1,16 +1,19 @@
-using UnityEngine;
+using System;
 
-public class GameSettings : MonoBehaviour
+[Serializable]
+public struct GameSettings
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public float noteFramePosition;
+    public float noteSpeed;
+    public float spawnDistance;
 
-    // Update is called once per frame
-    void Update()
+    public GameSettings Default()
     {
-        
+        return new()
+        {
+            noteFramePosition = -600,
+            noteSpeed = 500,
+            spawnDistance = 1920,
+        };
     }
 }
