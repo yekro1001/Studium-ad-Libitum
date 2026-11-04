@@ -38,13 +38,11 @@ public class SaveManager : MonoBehaviour
             SaveFile saveFile = LoadSaveFile();
             ApplySaveFile(saveFile);
         }
-        ApplySettings();
     }
 
     private void OnApplicationQuit()
     {
         SaveFile saveFile = CreateSaveFile();
-        SaveSettings();
         SaveSaveFile(saveFile);
     }
 
@@ -80,18 +78,6 @@ public class SaveManager : MonoBehaviour
             Debug.LogError($"Save file is corrupted, resetting... (details: {e.Message})");
             ResetSaveFile();
         }
-    }
-
-    private void ApplySettings()
-    {
-        // todo get from player prefs
-        // todo write to settings manager
-    }
-
-    private void SaveSettings()
-    {
-        // todo get from settings manager
-        // todo write json to player prefs
     }
 
     public void ResetSaveFile()
