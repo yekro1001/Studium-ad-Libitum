@@ -26,14 +26,8 @@ public class PCKeybindsManager : MonoBehaviour
         for (int i = 1; i <= 4; i++)
         {
             int num = i;
-            InputSystem.actions[$"Track {num}"].started += ctx =>
-            {
-                ExecuteEvents.Execute(tracks[num - 1].gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerDownHandler);
-            };
-            InputSystem.actions[$"Track {num}"].canceled += ctx =>
-            {
-                ExecuteEvents.Execute(tracks[num - 1].gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerUpHandler);
-            };
+            InputSystem.actions[$"Track {num}"].started += ctx => ExecuteEvents.Execute(tracks[num - 1].gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerDownHandler);
+            InputSystem.actions[$"Track {num}"].canceled += ctx => ExecuteEvents.Execute(tracks[num - 1].gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerUpHandler);
         }
     }
 }
