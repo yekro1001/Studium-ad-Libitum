@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour // todo make into controller?
     [SerializeField]
     private GameUIController _gameUIController;
     [SerializeField]
+    private NoteTracksController _noteTracksController;
+    [SerializeField]
     private SongScriptable song;
     [SerializeField]
     private Dictionary<TimingType, TimingTypeInfo> timingTimesAndPoints;
@@ -57,6 +59,7 @@ public class GameManager : MonoBehaviour // todo make into controller?
                 _score += pair.Value.points;
                 _focusLevel += pair.Value.focusLevelGrowth;
                 FindObjectsByType<NoteObject>().First(obj => obj.note == note).GetComponent<Image>().color = new();
+                _noteTracksController.SkipNote(note.track - 1);
                 isValid = true;
                 Debug.Log(pair.Key);
                 break;

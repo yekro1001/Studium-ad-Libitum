@@ -26,17 +26,17 @@ public class NoteTracksController : MonoBehaviour
         // assign listeners to buttons
         for (int i = 0; i < tracks.Length; i++)
         {
-            int index = i;
+            int trackIndex = i;
 
             // add pointer down listener
             Entry pointerDownEntry = new() { eventID = EventTriggerType.PointerDown };
-            pointerDownEntry.callback.AddListener(data => OnTrackClicked(index));
-            tracks[index].GetComponent<EventTrigger>().triggers.Add(pointerDownEntry);
+            pointerDownEntry.callback.AddListener(data => OnTrackClicked(trackIndex));
+            tracks[trackIndex].GetComponent<EventTrigger>().triggers.Add(pointerDownEntry);
 
             // add pointer up listener
             Entry pointerUpEntry = new() { eventID = EventTriggerType.PointerUp };
             pointerUpEntry.callback.AddListener(data => { }); // todo track releasing line for long notes
-            tracks[index].GetComponent<EventTrigger>().triggers.Add(pointerUpEntry);
+            tracks[trackIndex].GetComponent<EventTrigger>().triggers.Add(pointerUpEntry);
         }
 
         // arrange notes by track and sort by time
@@ -76,28 +76,33 @@ public class NoteTracksController : MonoBehaviour
         }
     }
 
-    private void CheckForMissedNotes(int track)
+    private void CheckForMissedNotes(int trackIndex)
     {
-        if (_nextNoteToCheck[track] >= _mapByTracks[track].Length)
+        if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
             return;
         }
-        if (SongTime - _mapByTracks[track][_nextNoteToCheck[track]].time > GameManager.Instance.MaxDelay)
+        if (SongTime - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > GameManager.Instance.MaxDelay)
         {
             GameManager.Instance.RegisterNote(new(), float.PositiveInfinity);
-            _nextNoteToCheck[track]++;
-            CheckForMissedNotes(track);
+            _nextNoteToCheck[trackIndex]++;
+            CheckForMissedNotes(trackIndex);
         }
     }
 
-    private void OnTrackClicked(int track)
+    private void OnTrackClicked(int trackIndex)
     {
-        if (_nextNoteToCheck[track] >= _mapByTracks[track].Length)
+        if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
             GameManager.Instance.RegisterNote(new(), float.PositiveInfinity);
             return;
         }
-        Note nextNote = _mapByTracks[track][_nextNoteToCheck[track]];
+        Note nextNote = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
         GameManager.Instance.RegisterNote(nextNote, nextNote.time - SongTime); // todo get from FMOD!!!!
+    }
+
+    public void SkipNote(int trackIndex)
+    {
+        _nextNoteToCheck[trackIndex]++;
     }
 }
