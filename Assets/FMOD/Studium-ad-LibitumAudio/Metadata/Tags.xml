@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.03.00">
-	<object class="MasterTagFolder" id="{ad4ea2b1-dc2d-4426-8889-b77e26fe5ca4}">
-		<property name="name">
-			<value>Master</value>
-		</property>
-	</object>
-</objects>
