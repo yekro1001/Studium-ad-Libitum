@@ -35,8 +35,16 @@ public class SaveManager : MonoBehaviour
         }
         else
         {
-            SaveFile saveFile = LoadSaveFile();
-            ApplySaveFile(saveFile);
+            try
+            {
+                // check for corruption
+                SaveFile saveFile = LoadSaveFile();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Could not load save file, resetting... (details: {e.Message})");
+                ResetSaveFile();
+            }
         }
     }
 
@@ -75,7 +83,7 @@ public class SaveManager : MonoBehaviour
         }
         catch (Exception e)
         {
-            Debug.LogError($"Save file is corrupted, resetting... (details: {e.Message})");
+            Debug.LogError($"Could not apply save file, resetting... (details: {e.Message})");
             ResetSaveFile();
         }
     }

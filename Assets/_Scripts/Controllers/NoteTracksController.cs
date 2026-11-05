@@ -1,0 +1,103 @@
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using static UnityEngine.EventSystems.EventTrigger;
+
+public class NoteTracksController : MonoBehaviour
+{
+    [SerializeField]
+    private Button[] tracks;
+    [SerializeField]
+    private NoteObject notePrefab;
+    [SerializeField]
+    private Dictionary<NoteType, Sprite> noteSprites;
+
+    private Note[][] _mapByTracks;
+    private readonly int[] _nextNoteToCheck = new int[4];
+
+    public float SongTime { get; private set; } // todo remove and get from FMOD!!!!
+    public ImmutableDictionary<NoteType, Sprite> NoteSprites => noteSprites.ToImmutableDictionary();
+
+    private void Start()
+    {
+        // assign listeners to buttons
+        for (int i = 0; i < tracks.Length; i++)
+        {
+            int index = i;
+
+            // add pointer down listener
+            Entry pointerDownEntry = new() { eventID = EventTriggerType.PointerDown };
+            pointerDownEntry.callback.AddListener(data => OnTrackClicked(index));
+            tracks[index].GetComponent<EventTrigger>().triggers.Add(pointerDownEntry);
+
+            // add pointer up listener
+            Entry pointerUpEntry = new() { eventID = EventTriggerType.PointerUp };
+            pointerUpEntry.callback.AddListener(data => { }); // todo track releasing line for long notes
+            tracks[index].GetComponent<EventTrigger>().triggers.Add(pointerUpEntry);
+        }
+
+        // arrange notes by track and sort by time
+        _mapByTracks = new Note[tracks.Length][];
+        foreach (IGrouping<int, Note> group in GameManager.Instance.Song.notes.GroupBy(note => note.track).OrderBy(group => group.Key))
+        {
+            _mapByTracks[group.Key - 1] = group.OrderBy(note => note.time).ToArray();
+        }
+
+        for (int i = 0; i < _mapByTracks.Length; i++)
+        {
+            // convert null tracks into empty arrays
+            if (_mapByTracks[i] == null)
+            {
+                _mapByTracks[i] = new Note[0];
+                return;
+            }
+
+            // spawn notes
+            foreach (Note note in _mapByTracks[i])
+            {
+                NoteObject noteObject = Instantiate(notePrefab, tracks[i].transform);
+                noteObject.note = note;
+                noteObject.controller = this;
+            }
+        }
+    }
+
+    private void Update()
+    {
+        SongTime += Time.deltaTime; // todo remove and get from FMOD!!!!
+
+        // check for missed notes (obviously)
+        for (int i = 0; i < _mapByTracks.Length; i++)
+        {
+            CheckForMissedNotes(i);
+        }
+    }
+
+    private void CheckForMissedNotes(int track)
+    {
+        if (_nextNoteToCheck[track] >= _mapByTracks[track].Length)
+        {
+            return;
+        }
+        if (SongTime - _mapByTracks[track][_nextNoteToCheck[track]].time > GameManager.Instance.MaxDelay)
+        {
+            GameManager.Instance.RegisterNote(new(), float.PositiveInfinity);
+            _nextNoteToCheck[track]++;
+            CheckForMissedNotes(track);
+        }
+    }
+
+    private void OnTrackClicked(int track)
+    {
+        if (_nextNoteToCheck[track] >= _mapByTracks[track].Length)
+        {
+            GameManager.Instance.RegisterNote(new(), float.PositiveInfinity);
+            return;
+        }
+        Note nextNote = _mapByTracks[track][_nextNoteToCheck[track]];
+        GameManager.Instance.RegisterNote(nextNote, nextNote.time - SongTime); // todo get from FMOD!!!!
+    }
+}
