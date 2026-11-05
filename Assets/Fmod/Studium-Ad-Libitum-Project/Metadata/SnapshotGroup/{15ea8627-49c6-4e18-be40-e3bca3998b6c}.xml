@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="SnapshotList" id="{15ea8627-49c6-4e18-be40-e3bca3998b6c}">
+		<relationship name="mixer">
+			<destination>{f5e312ea-2e55-4c8d-8c4a-696c3d66cac2}</destination>
+		</relationship>
+	</object>
+</objects>

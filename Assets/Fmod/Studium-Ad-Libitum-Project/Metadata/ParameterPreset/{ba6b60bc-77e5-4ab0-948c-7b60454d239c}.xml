@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{ba6b60bc-77e5-4ab0-948c-7b60454d239c}">
+		<property name="name">
+			<value>Fade</value>
+		</property>
+		<relationship name="folder">
+			<destination>{07d1026c-e92f-4104-8629-8c7d17295a50}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{4ccbdcc0-9dde-48bc-be72-c40bdf286ee0}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{4ccbdcc0-9dde-48bc-be72-c40bdf286ee0}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
