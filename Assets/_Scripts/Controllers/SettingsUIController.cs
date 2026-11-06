@@ -70,12 +70,6 @@ public class SettingsUIController : MonoBehaviour
             }
         });
 
-        // destroy test song buttons
-        for (int i = songButtonsContainer.childCount - 1; i >= 0; i--)
-        {
-            Destroy(songButtonsContainer.GetChild(i).gameObject);
-        }
-
         // add song buttons
         foreach (SongScriptable song in Resources.LoadAll<SongScriptable>("Songs"))
         {
@@ -87,5 +81,12 @@ public class SettingsUIController : MonoBehaviour
                 SceneManager.LoadScene("Game");
             });
         }
+    }
+
+    public void ResetSettings()
+    {
+        GameSettings defaultSettings = GameSettings.Default();
+        noteFramePositionSlider.value = defaultSettings.noteFramePosition;
+        noteSpeedSlider.value = defaultSettings.noteSpeed;
     }
 }

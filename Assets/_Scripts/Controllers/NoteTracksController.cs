@@ -13,6 +13,8 @@ public class NoteTracksController : MonoBehaviour
     [SerializeField]
     private Button[] tracks;
     [SerializeField]
+    private Transform[] noteFrames;
+    [SerializeField]
     private NoteObject notePrefab;
     [SerializeField]
     private Dictionary<NoteType, Sprite> noteSprites;
@@ -25,6 +27,12 @@ public class NoteTracksController : MonoBehaviour
 
     private void Start()
     {
+        // adjust note frames height
+        foreach (Transform noteFrame in noteFrames)
+        {
+            noteFrame.localPosition = SettingsManager.Settings.noteFramePosition * Vector3.up;
+        }
+
         // assign listeners to buttons
         for (int i = 0; i < tracks.Length; i++)
         {

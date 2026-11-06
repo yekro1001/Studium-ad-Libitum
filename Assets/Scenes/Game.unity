@@ -357,6 +357,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+--- !u!224 &289702217 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8982391238854442142, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+  m_PrefabInstance: {fileID: 289702216}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &327373251
 GameObject:
   m_ObjectHideFlags: 0
@@ -1145,6 +1150,11 @@ MonoBehaviour:
   - {fileID: 974750531}
   - {fileID: 2007227571}
   - {fileID: 1737543437}
+  noteFrames:
+  - {fileID: 4182902471515354191}
+  - {fileID: 289702217}
+  - {fileID: 1637974597}
+  - {fileID: 1521159546}
   notePrefab: {fileID: 8809893218824741654, guid: c0b92e8de7712034cb46ecfc00c78327, type: 3}
   noteSprites:
   - key: 0
@@ -1269,6 +1279,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+--- !u!224 &1521159546 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8982391238854442142, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+  m_PrefabInstance: {fileID: 1521159545}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1531745553
 GameObject:
   m_ObjectHideFlags: 0
@@ -1305,8 +1320,8 @@ MonoBehaviour:
       Data3: 196278957
       Data4: 193502537
     Path: event:/Music/Stages/TestStageTrack - JMHBM
-  playingMusic: 0
   currentTimeInSeconds: 0
+  playMusic: 0
 --- !u!4 &1531745555
 Transform:
   m_ObjectHideFlags: 0
@@ -1423,6 +1438,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+--- !u!224 &1637974597 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8982391238854442142, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+  m_PrefabInstance: {fileID: 1637974596}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1737543437 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: -2999754091861693918, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
@@ -1465,7 +1485,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _gameUIController: {fileID: 516838131}
   _noteTracksController: {fileID: 1517285661}
-  song: {fileID: 11400000, guid: 9dddc085bc68b564a810c797f589a240, type: 2}
   timingTimesAndPoints:
   - key: 0
     value:
@@ -1625,6 +1644,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+--- !u!224 &4182902471515354191 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8982391238854442142, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+  m_PrefabInstance: {fileID: 4182902471515354190}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
