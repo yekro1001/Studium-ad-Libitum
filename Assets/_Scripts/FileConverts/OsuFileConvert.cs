@@ -7,12 +7,12 @@ using UnityEngine;
 [Serializable]
 public class Node
 {
-        public int nodeType;
+        public NoteType nodeType;
         public int lane;
         public float timePlacement;
 
         private int[] laneNumber = { 51, 153, 358, 460 };
-        public Node(int nodeType, int lane, float timePlacement)
+        public Node(NoteType nodeType, int lane, float timePlacement)
         {
             this.nodeType = nodeType;
             for (int i = 0; i < laneNumber.Length; i++)
@@ -76,6 +76,8 @@ public class OsuFileConvert : MonoBehaviour
                     string fileName = Path.GetFileNameWithoutExtension(osuFilePath[k]);
                     string json = JsonUtility.ToJson(nodeWrapper);
                     File.WriteAllText(Application.dataPath + $"/{beatmapEndFolder}/{fileName}.txt", json);
+                    Debug.Log(json);
+                    Debug.Log("covert succeful");
 
                 }
             }
@@ -88,7 +90,7 @@ public class OsuFileConvert : MonoBehaviour
             string[] textSpilt = osuObject.Split(':');
             textSpilt = textSpilt[0].Split(",");
 
-            int nodetype = 0;
+            NoteType nodetype = NoteType.Normal;
             int laneNumber = int.Parse(textSpilt[0]);
 
             int timeAsMilisecondes = int.Parse(textSpilt[2]);
@@ -99,13 +101,13 @@ public class OsuFileConvert : MonoBehaviour
 
             if (timePlacement < timePlacement2)
             {
-                nodetype = 2;
+                nodetype = NoteType.Long;
             }
 
             nodesList.Add(new Node(nodetype, laneNumber, timePlacement));
-            if (nodetype == 1)
+            if (NoteType.Long == nodetype)
             {
-                nodesList.Add(new Node(0, laneNumber, timePlacement2));
+                nodesList.Add(new Node(NoteType.Normal, laneNumber, timePlacement2));
             }
         }
     }
