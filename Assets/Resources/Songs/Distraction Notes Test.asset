@@ -16,11 +16,11 @@ MonoBehaviour:
   songArtist: TestArtist
   songEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1288273535
+      Data2: 1295736069
+      Data3: 196278957
+      Data4: 193502537
+    Path: event:/Music/Stages/TestStageTrack - JMHBM
   mapper: Liza
   notes:
   - track: 1

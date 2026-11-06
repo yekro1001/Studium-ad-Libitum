@@ -28,9 +28,22 @@ public class MusicManager : MonoBehaviour
     private IEnumerator fadeIn;
     private IEnumerator fadeOut;
 
+    private static MusicManager _instance;
+    public static MusicManager Instance => _instance;
+
+    private void Awake()
+    {
+        if (_instance != null && _instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        _instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
 
         musicEventInstance = RuntimeManager.CreateInstance(musicEvent);

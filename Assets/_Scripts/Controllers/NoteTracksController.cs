@@ -25,7 +25,6 @@ public class NoteTracksController : MonoBehaviour
     private int[] _nextNoteToCheck;
     private RectTransform[] _currentHoldPanel;
 
-    public float SongTime { get; private set; } // todo remove and get from FMOD!!!!
     public Image HoldPanelPrefab => holdPanelPrefab;
     public ImmutableDictionary<NoteType, Sprite> NoteSprites => noteSprites.ToImmutableDictionary();
 
@@ -97,8 +96,6 @@ public class NoteTracksController : MonoBehaviour
 
     private void Update()
     {
-        SongTime += Time.deltaTime; // todo remove and get from FMOD!!!!
-
         // check for missed notes (obviously)
         for (int i = 0; i < _mapByTracks.Length; i++)
         {
@@ -110,8 +107,7 @@ public class NoteTracksController : MonoBehaviour
         {
             if (_currentHoldPanel[i])
             {
-                // todo get from FMOD!!!!
-                _currentHoldPanel[i].SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, (_mapByTracks[i][_nextNoteToCheck[i]].time - SongTime) * SettingsManager.Settings.noteSpeed);
+                _currentHoldPanel[i].SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, (_mapByTracks[i][_nextNoteToCheck[i]].time - MusicManager.Instance.currentTimeInSeconds) * SettingsManager.Settings.noteSpeed);
             }
         }
     }
@@ -122,7 +118,7 @@ public class NoteTracksController : MonoBehaviour
         {
             return;
         }
-        if (SongTime - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > _gameController.MaxDelay)
+        if (MusicManager.Instance.currentTimeInSeconds - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > _gameController.MaxDelay)
         {
             _gameController.RegisterNote(_mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]], float.PositiveInfinity);
             Note note = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];

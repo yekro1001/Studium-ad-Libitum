@@ -14,7 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
   songName: Song 2
   songArtist: TestArtist
-  songClip: {fileID: 0}
+  songEvent:
+    Guid:
+      Data1: -1288273535
+      Data2: 1295736069
+      Data3: 196278957
+      Data4: 193502537
+    Path: event:/Music/Stages/TestStageTrack - JMHBM
   mapper: Liza
   notes:
   - track: 2

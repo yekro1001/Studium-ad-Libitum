@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 public class GameController : MonoBehaviour
@@ -56,13 +55,16 @@ public class GameController : MonoBehaviour
 
     private void Start()
     {
+        // start playing the song
+        MusicManager.Instance.PlayTrack(_song.songEvent);
+
         // sort dictionary in case timings are not in order
         timingTimesAndPoints = timingTimesAndPoints.OrderBy(pair => pair.Value.maxDelay).ToDictionary(pair => pair.Key, pair => pair.Value);
     }
 
     public bool RegisterNote(Note note, float time)
     {
-        float delay = _noteTracksController.SongTime - time; // todo get from FMOD!!!!
+        float delay = MusicManager.Instance.currentTimeInSeconds - time;
         float absDelay = Mathf.Abs(delay);
         bool isValid = false;
         foreach (KeyValuePair<TimingType, TimingTypeInfo> pair in timingTimesAndPoints)
