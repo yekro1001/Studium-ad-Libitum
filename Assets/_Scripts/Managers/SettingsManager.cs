@@ -38,10 +38,9 @@ public class SettingsManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    public void UpdateSettings(GameSettings settings)
     {
-        _settings = GameSettings.Default(); // todo remove when settings menu is made
-        // todo write settings that have to be written immediately (e.g. music volume)
+        _settings = settings;
     }
 
     private void OnApplicationQuit()

@@ -9,11 +9,15 @@ using static UnityEngine.EventSystems.EventTrigger;
 public class NoteTracksController : MonoBehaviour
 {
     [SerializeField]
-    private GameManager _gameManager;
+    private GameController _gameManager;
     [SerializeField]
     private Button[] tracks;
     [SerializeField]
+    private Transform[] noteFrames;
+    [SerializeField]
     private NoteObject notePrefab;
+    [SerializeField]
+    private Image holdPanelPrefab;
     [SerializeField]
     private Dictionary<NoteType, Sprite> noteSprites;
 
@@ -21,10 +25,17 @@ public class NoteTracksController : MonoBehaviour
     private readonly int[] _nextNoteToCheck = new int[4];
 
     public float SongTime { get; private set; } // todo remove and get from FMOD!!!!
+    public Image HoldPanelPrefab => holdPanelPrefab;
     public ImmutableDictionary<NoteType, Sprite> NoteSprites => noteSprites.ToImmutableDictionary();
 
     private void Start()
     {
+        // adjust note frames height
+        foreach (Transform noteFrame in noteFrames)
+        {
+            noteFrame.localPosition = SettingsManager.Settings.noteFramePosition * Vector3.up;
+        }
+
         // assign listeners to buttons
         for (int i = 0; i < tracks.Length; i++)
         {
@@ -54,15 +65,19 @@ public class NoteTracksController : MonoBehaviour
             if (_mapByTracks[i] == null)
             {
                 _mapByTracks[i] = new Note[0];
-                return;
+                continue;
             }
 
             // spawn notes
-            foreach (Note note in _mapByTracks[i])
+            for (int j = 0; j < _mapByTracks[i].Length; j++)
             {
                 NoteObject noteObject = Instantiate(notePrefab, tracks[i].transform);
-                noteObject.note = note;
+                noteObject.note = _mapByTracks[i][j];
                 noteObject.controller = this;
+                if (_mapByTracks[i][j].type == NoteType.Long)
+                {
+                    noteObject.holdTime = _mapByTracks[i][j + 1].time - _mapByTracks[i][j].time;
+                }
             }
         }
     }
@@ -94,6 +109,7 @@ public class NoteTracksController : MonoBehaviour
 
     private void OnTrackClicked(int trackIndex)
     {
+        // todo register holds
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
             _gameManager.RegisterNote(new(), float.PositiveInfinity);
