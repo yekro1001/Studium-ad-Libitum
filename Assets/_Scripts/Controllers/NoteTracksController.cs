@@ -84,6 +84,7 @@ public class NoteTracksController : MonoBehaviour
                     if (j < _mapByTracks[i].Length - 1)
                     {
                         noteObject.holdTime = _mapByTracks[i][j + 1].time - _mapByTracks[i][j].time;
+                        _mapByTracks[i][j + 1].type = NoteType.Normal;
                     }
                     else
                     {
@@ -111,7 +112,6 @@ public class NoteTracksController : MonoBehaviour
             {
                 // todo get from FMOD!!!!
                 _currentHoldPanel[i].SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, (_mapByTracks[i][_nextNoteToCheck[i]].time - SongTime) * SettingsManager.Settings.noteSpeed);
-                Debug.Log($"Track {i + 1}: Size {_currentHoldPanel[i].sizeDelta.y} (calculated {_mapByTracks[i][_nextNoteToCheck[i]].time - SongTime})");
             }
         }
     }
@@ -125,7 +125,23 @@ public class NoteTracksController : MonoBehaviour
         if (SongTime - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > _gameController.MaxDelay)
         {
             _gameController.RegisterNote(new(), float.PositiveInfinity);
-            _currentHoldPanel[trackIndex] = null;
+            Note note = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
+            NoteObject noteObj = FindObjectsByType<NoteObject>().First(obj => obj.note == note);
+            Color newColor = noteObj.GetComponent<Image>().color;
+            newColor.a *= 0.25f;
+            noteObj.GetComponent<Image>().color = newColor;
+            if (_currentHoldPanel[trackIndex])
+            {
+                _currentHoldPanel[trackIndex].GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 0);
+                _currentHoldPanel[trackIndex] = null;
+            }
+            if (note.type == NoteType.Long)
+            {
+                Image holdPanelImage = noteObj.transform.GetChild(0).GetComponent<Image>();
+                newColor = holdPanelImage.GetComponent<Image>().color;
+                newColor.a *= 0.25f;
+                holdPanelImage.color = newColor;
+            }
             _nextNoteToCheck[trackIndex]++;
             CheckForMissedNotes(trackIndex);
         }
@@ -152,6 +168,11 @@ public class NoteTracksController : MonoBehaviour
             {
                 _currentHoldPanel[trackIndex] = noteObj.transform.GetChild(0).GetComponent<RectTransform>();
                 _currentHoldPanel[trackIndex].SetParent(noteFrames[trackIndex], false);
+            }
+            // if end of hold note - hide hold panel
+            else if (noteObj.transform.childCount > 0)
+            {
+                noteObj.transform.GetChild(0).GetComponent<Image>().color = new();
             }
         }
     }
