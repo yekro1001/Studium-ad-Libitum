@@ -10,9 +10,6 @@ public class MusicManager : MonoBehaviour
     public FMODUnity.EventReference musicEvent;
     private FMOD.Studio.EventInstance musicEventInstance;
 
-    public FMODUnity.EventReference testMusicEvent;
-
-
     [Header("EventVariables")]
     public int currentTimeInSeconds;
 
@@ -46,7 +43,6 @@ public class MusicManager : MonoBehaviour
     private void Start()
     {
 
-        musicEventInstance = RuntimeManager.CreateInstance(musicEvent);
 
 
 
@@ -61,10 +57,19 @@ public class MusicManager : MonoBehaviour
 
     }
 
+    private void Update()
+    {
+        //Get the current time of the music event in seconds
+        musicEventInstance.getTimelinePosition(out int currentTimeInMilliseconds);
+        currentTimeInSeconds = currentTimeInMilliseconds / 1000;
+        Debug.Log("Current time in seconds: " + currentTimeInSeconds); //temp remove when done testing)
+    }
+
 
     //This function is used to play a new track, it will stop the current track and start the new one
     public void PlayTrack(FMODUnity.EventReference Song)
     {
+        Debug.Log("Playing new track: " + Song);
         StopTrack();
         ChangeTrack(Song);
         StartTrack();
