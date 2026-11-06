@@ -18,14 +18,20 @@ MonoBehaviour:
   mapper: Liza
   notes:
   - track: 1
-    time: 3
+    time: 2
     type: 0
   - track: 2
-    time: 4
+    time: 3
     type: 2
   - track: 3
-    time: 5
+    time: 4
     type: 1
   - track: 3
+    time: 5
+    type: 0
+  - track: 4
+    time: 4
+    type: 1
+  - track: 4
     time: 6
     type: 0

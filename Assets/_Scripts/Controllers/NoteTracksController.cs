@@ -17,12 +17,15 @@ public class NoteTracksController : MonoBehaviour
     [SerializeField]
     private NoteObject notePrefab;
     [SerializeField]
+    private Image holdPanelPrefab;
+    [SerializeField]
     private Dictionary<NoteType, Sprite> noteSprites;
 
     private Note[][] _mapByTracks;
     private readonly int[] _nextNoteToCheck = new int[4];
 
     public float SongTime { get; private set; } // todo remove and get from FMOD!!!!
+    public Image HoldPanelPrefab => holdPanelPrefab;
     public ImmutableDictionary<NoteType, Sprite> NoteSprites => noteSprites.ToImmutableDictionary();
 
     private void Start()
@@ -62,15 +65,19 @@ public class NoteTracksController : MonoBehaviour
             if (_mapByTracks[i] == null)
             {
                 _mapByTracks[i] = new Note[0];
-                return;
+                continue;
             }
 
             // spawn notes
-            foreach (Note note in _mapByTracks[i])
+            for (int j = 0; j < _mapByTracks[i].Length; j++)
             {
                 NoteObject noteObject = Instantiate(notePrefab, tracks[i].transform);
-                noteObject.note = note;
+                noteObject.note = _mapByTracks[i][j];
                 noteObject.controller = this;
+                if (_mapByTracks[i][j].type == NoteType.Long)
+                {
+                    noteObject.holdTime = _mapByTracks[i][j + 1].time - _mapByTracks[i][j].time;
+                }
             }
         }
     }
@@ -102,6 +109,7 @@ public class NoteTracksController : MonoBehaviour
 
     private void OnTrackClicked(int trackIndex)
     {
+        // todo register holds
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
             _gameManager.RegisterNote(new(), float.PositiveInfinity);

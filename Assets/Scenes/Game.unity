@@ -1156,6 +1156,7 @@ MonoBehaviour:
   - {fileID: 1637974597}
   - {fileID: 1521159546}
   notePrefab: {fileID: 8809893218824741654, guid: c0b92e8de7712034cb46ecfc00c78327, type: 3}
+  holdPanelPrefab: {fileID: 3869161871178928348, guid: 5342c47476de2984595db4346218172f, type: 3}
   noteSprites:
   - key: 0
     value: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
