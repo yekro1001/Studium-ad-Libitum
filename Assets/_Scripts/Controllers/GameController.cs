@@ -15,13 +15,15 @@ public class GameController : MonoBehaviour
     private Dictionary<TimingType, TimingTypeInfo> timingTimesAndPoints;
     [SerializeField]
     [Min(0)]
-    private int missScorePenalty;
+    private int missScorePenalty, distractionScorePenalty;
     [SerializeField]
     [Min(0)]
-    private float missFocusLevelDrain;
+    private float missFocusLevelDrain, distractionFocusDrain;
 
     private SongScriptable _song;
     private int _score;
+    private int _combo;
+    private int _maxCombo;
     private float _focusLevel;
 
     public SongScriptable Song => _song;
@@ -67,18 +69,31 @@ public class GameController : MonoBehaviour
         {
             if (absDelay <= pair.Value.maxDelay)
             {
-                _score += pair.Value.points;
-                _focusLevel += pair.Value.focusLevelGrowth;
                 isValid = true;
-                Debug.Log(pair.Key); // todo ui
+                if (note.type != NoteType.Distraction)
+                {
+                    _score += pair.Value.points;
+                    _focusLevel += pair.Value.focusLevelGrowth;
+                    _combo++;
+                    _maxCombo = Mathf.Max(_maxCombo, _combo);
+                    Debug.Log(pair.Key); // todo ui
+                }
+                else
+                {
+                    _score -= distractionScorePenalty;
+                    _focusLevel -= distractionFocusDrain;
+                    _combo = 0;
+                    Debug.Log("Distraction"); // todo ui
+                }
                 break;
             }
         }
-        if (!isValid)
+        if (!isValid && note.type != NoteType.Distraction)
         {
             // register miss
             _focusLevel -= missFocusLevelDrain;
             _score -= missScorePenalty;
+            _combo = 0;
             Debug.Log("Miss"); // todo ui
         }
 

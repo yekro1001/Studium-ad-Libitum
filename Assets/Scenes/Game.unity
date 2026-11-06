@@ -1513,7 +1513,9 @@ MonoBehaviour:
       percentage: 75
       focusLevelGrowth: 0.01
   missScorePenalty: 10
-  missFocusLevelDrain: 0.15
+  distractionScorePenalty: 50
+  missFocusLevelDrain: 0.1
+  distractionFocusDrain: 0.3
 --- !u!4 &1743030289
 Transform:
   m_ObjectHideFlags: 0

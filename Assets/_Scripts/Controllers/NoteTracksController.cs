@@ -124,7 +124,7 @@ public class NoteTracksController : MonoBehaviour
         }
         if (SongTime - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > _gameController.MaxDelay)
         {
-            _gameController.RegisterNote(new(), float.PositiveInfinity);
+            _gameController.RegisterNote(_mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]], float.PositiveInfinity);
             Note note = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
             NoteObject noteObj = FindObjectsByType<NoteObject>().First(obj => obj.note == note);
             Color newColor = noteObj.GetComponent<Image>().color;
