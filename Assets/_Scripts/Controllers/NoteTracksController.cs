@@ -9,7 +9,7 @@ using static UnityEngine.EventSystems.EventTrigger;
 public class NoteTracksController : MonoBehaviour
 {
     [SerializeField]
-    private GameManager _gameManager;
+    private GameController _gameManager;
     [SerializeField]
     private Button[] tracks;
     [SerializeField]

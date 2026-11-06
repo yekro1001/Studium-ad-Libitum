@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
-public class GameManager : MonoBehaviour // todo make into controller?
+public class GameController : MonoBehaviour
 {
     [SerializeField]
     private GameUIController _gameUIController;
@@ -33,6 +35,10 @@ public class GameManager : MonoBehaviour // todo make into controller?
         try
         {
             _song = Resources.Load<SongScriptable>("Songs/" + selectedSong);
+            if (!_song)
+            {
+                throw new NullReferenceException("_song is null");
+            }
         }
         catch
         {
@@ -40,7 +46,10 @@ public class GameManager : MonoBehaviour // todo make into controller?
             SongScriptable[] allSongs = Resources.LoadAll<SongScriptable>("Songs");
             _song = allSongs[Random.Range(0, allSongs.Length)];
         }
-        PlayerPrefs.DeleteKey("selectedSong");
+        finally
+        {
+            PlayerPrefs.DeleteKey("selectedSong");
+        }
     }
 
     private void Start()

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c9280710c94ff4195b99cf08467a6b, type: 3}
   m_Name: Song2
   m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
-  songName: TestSong
+  songName: Song 2
   songArtist: TestArtist
   songClip: {fileID: 0}
+  mapper: Liza
   notes:
   - track: 3
     time: 3
