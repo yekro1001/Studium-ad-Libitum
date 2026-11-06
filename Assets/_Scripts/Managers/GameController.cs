@@ -24,22 +24,13 @@ public class GameManager : MonoBehaviour // todo make into controller?
     private float _focusLevel;
 
     public SongScriptable Song => song;
-    public float MaxDelay => timingTimesAndPoints[TimingType.Ok].maxDelay;
+    public float MaxDelay => timingTimesAndPoints.Values.Max(t => t.maxDelay);
     public int Score => _score;
     public float FocusLevel => _focusLevel;
 
-    private static GameManager _instance;
-    public static GameManager Instance => _instance;
-
     private void Awake()
     {
-        if (_instance != null && _instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        _instance = this;
-        DontDestroyOnLoad(gameObject);
+        // todo get song from PlayerPrefs
     }
 
     private void Start()
