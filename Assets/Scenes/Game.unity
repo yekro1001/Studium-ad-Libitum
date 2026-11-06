@@ -1394,8 +1394,17 @@ MonoBehaviour:
       Data3: 196278957
       Data4: 193502537
     Path: event:/Music/Stages/TestStageTrack - JMHBM
-  playingMusic: 0
+  testMusicEvent:
+    Guid:
+      Data1: 1940325573
+      Data2: 1105114323
+      Data3: -1165592653
+      Data4: -801161498
+    Path: event:/Music/Stages/TestStageTrack2 - ODYB(CityTheme)
   currentTimeInSeconds: 0
+  fadeParameterValue: 0
+  playMusic: 0
+  changeTrack: 0
 --- !u!4 &1531745555
 Transform:
   m_ObjectHideFlags: 0
