@@ -1329,9 +1329,7 @@ MonoBehaviour:
       Data4: -801161498
     Path: event:/Music/Stages/TestStageTrack2 - ODYB(CityTheme)
   currentTimeInSeconds: 0
-  fadeParameterValue: 0
-  playMusic: 0
-  changeTrack: 0
+  fadeParameterValue: 0.8
 --- !u!4 &1531745555
 Transform:
   m_ObjectHideFlags: 0
