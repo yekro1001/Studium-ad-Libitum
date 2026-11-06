@@ -1,0 +1,91 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class SettingsUIController : MonoBehaviour
+{
+    [SerializeField]
+    private Slider noteFramePositionSlider, noteSpeedSlider;
+    [SerializeField]
+    private TMP_InputField noteFramePositionInput, noteSpeedInput;
+    [SerializeField]
+    private Transform songButtonsContainer;
+    [SerializeField]
+    private Button songButtonPrefab;
+
+    private void Start()
+    {
+        // assign initial values
+        noteFramePositionSlider.value = SettingsManager.Settings.noteFramePosition;
+        noteSpeedSlider.value = SettingsManager.Settings.noteSpeed;
+        noteFramePositionInput.text = SettingsManager.Settings.noteFramePosition.ToString();
+        noteSpeedInput.text = SettingsManager.Settings.noteSpeed.ToString();
+
+        // add slider listeners
+        noteFramePositionSlider.onValueChanged.AddListener((value) =>
+        {
+            GameSettings settings = SettingsManager.Settings;
+            settings.noteFramePosition = value;
+            SettingsManager.Instance.UpdateSettings(settings);
+            noteFramePositionInput.text = value.ToString();
+        });
+        noteSpeedSlider.onValueChanged.AddListener((value) =>
+        {
+            GameSettings settings = SettingsManager.Settings;
+            settings.noteSpeed = value;
+            SettingsManager.Instance.UpdateSettings(settings);
+            noteSpeedInput.text = value.ToString();
+        });
+
+        // add input listeners
+        noteFramePositionInput.onEndEdit.AddListener((value) =>
+        {
+            if (float.TryParse(value, out float result))
+            {
+                result = Mathf.Clamp(result, noteFramePositionSlider.minValue, noteFramePositionSlider.maxValue);
+                GameSettings settings = SettingsManager.Settings;
+                settings.noteFramePosition = result;
+                SettingsManager.Instance.UpdateSettings(settings);
+                noteFramePositionSlider.value = result;
+            }
+            else
+            {
+                noteFramePositionInput.text = SettingsManager.Settings.noteFramePosition.ToString();
+            }
+        });
+        noteSpeedInput.onEndEdit.AddListener((value) =>
+        {
+            if (float.TryParse(value, out float result))
+            {
+                result = Mathf.Clamp(result, noteFramePositionSlider.minValue, noteFramePositionSlider.maxValue);
+                GameSettings settings = SettingsManager.Settings;
+                settings.noteSpeed = result;
+                SettingsManager.Instance.UpdateSettings(settings);
+                noteSpeedSlider.value = result;
+            }
+            else
+            {
+                noteSpeedInput.text = SettingsManager.Settings.noteSpeed.ToString();
+            }
+        });
+
+        // destroy test song buttons
+        for (int i = songButtonsContainer.childCount - 1; i >= 0; i--)
+        {
+            Destroy(songButtonsContainer.GetChild(i).gameObject);
+        }
+
+        // add song buttons
+        foreach (SongScriptable song in Resources.LoadAll<SongScriptable>("Songs"))
+        {
+            Button button = Instantiate(songButtonPrefab, songButtonsContainer);
+            button.GetComponentInChildren<TMP_Text>().text = $"{song.songArtist} - {song.songName}";
+            button.onClick.AddListener(() =>
+            {
+                PlayerPrefs.SetString("selectedSong", song.name);
+                SceneManager.LoadScene("Game");
+            });
+        }
+    }
+}

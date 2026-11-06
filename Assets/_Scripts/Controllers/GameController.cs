@@ -10,8 +10,6 @@ public class GameManager : MonoBehaviour // todo make into controller?
     [SerializeField]
     private NoteTracksController _noteTracksController;
     [SerializeField]
-    private SongScriptable song;
-    [SerializeField]
     private Dictionary<TimingType, TimingTypeInfo> timingTimesAndPoints;
     [SerializeField]
     [Min(0)]
@@ -20,17 +18,29 @@ public class GameManager : MonoBehaviour // todo make into controller?
     [Min(0)]
     private float missFocusLevelDrain;
 
+    private SongScriptable _song;
     private int _score;
     private float _focusLevel;
 
-    public SongScriptable Song => song;
+    public SongScriptable Song => _song;
     public float MaxDelay => timingTimesAndPoints.Values.Max(t => t.maxDelay);
     public int Score => _score;
     public float FocusLevel => _focusLevel;
 
     private void Awake()
     {
-        // todo get song from PlayerPrefs
+        string selectedSong = PlayerPrefs.GetString("selectedSong", null);
+        try
+        {
+            _song = Resources.Load<SongScriptable>("Songs/" + selectedSong);
+        }
+        catch
+        {
+            Debug.LogWarning("Song not found, choosing random...");
+            SongScriptable[] allSongs = Resources.LoadAll<SongScriptable>("Songs");
+            _song = allSongs[Random.Range(0, allSongs.Length)];
+        }
+        PlayerPrefs.DeleteKey("selectedSong");
     }
 
     private void Start()
