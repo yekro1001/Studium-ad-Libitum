@@ -11,7 +11,7 @@ public class MusicManager : MonoBehaviour
     private FMOD.Studio.EventInstance musicEventInstance;
 
     [Header("EventVariables")]
-    public int currentTimeInSeconds;
+    public float currentTimeInSeconds;
 
     [Range(0, 1)] public float fadeParameterValue = 0.8f; //Should be 0.8 by default, but can be changed in the inspector if needed
     FMOD.Studio.PARAMETER_ID fadeParameterId;
@@ -61,7 +61,7 @@ public class MusicManager : MonoBehaviour
     {
         //Get the current time of the music event in seconds
         musicEventInstance.getTimelinePosition(out int currentTimeInMilliseconds);
-        currentTimeInSeconds = currentTimeInMilliseconds / 1000;
+        currentTimeInSeconds = (float)currentTimeInMilliseconds / 1000f;
         Debug.Log("Current time in seconds: " + currentTimeInSeconds); //temp remove when done testing)
     }
 
