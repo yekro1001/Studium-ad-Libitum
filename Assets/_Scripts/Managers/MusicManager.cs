@@ -22,7 +22,6 @@ public class MusicManager : MonoBehaviour
 
     [Header("PlayVariables")]
     private bool playingMusic = false;
-    public bool changeTrack = false;
 
 
     [Header("Corutines")]
