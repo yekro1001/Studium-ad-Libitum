@@ -1228,6 +1228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fad931fdbb5f58245a326ce8f148c232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NoteTracksController
+  _gameManager: {fileID: 1743030288}
   tracks:
   - {fileID: 2074142517}
   - {fileID: 974750531}

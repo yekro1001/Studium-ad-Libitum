@@ -9,6 +9,8 @@ using static UnityEngine.EventSystems.EventTrigger;
 public class NoteTracksController : MonoBehaviour
 {
     [SerializeField]
+    private GameManager _gameManager;
+    [SerializeField]
     private Button[] tracks;
     [SerializeField]
     private NoteObject notePrefab;
@@ -41,7 +43,7 @@ public class NoteTracksController : MonoBehaviour
 
         // arrange notes by track and sort by time
         _mapByTracks = new Note[tracks.Length][];
-        foreach (IGrouping<int, Note> group in GameManager.Instance.Song.notes.GroupBy(note => note.track).OrderBy(group => group.Key))
+        foreach (IGrouping<int, Note> group in _gameManager.Song.notes.GroupBy(note => note.track).OrderBy(group => group.Key))
         {
             _mapByTracks[group.Key - 1] = group.OrderBy(note => note.time).ToArray();
         }
@@ -82,9 +84,9 @@ public class NoteTracksController : MonoBehaviour
         {
             return;
         }
-        if (SongTime - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > GameManager.Instance.MaxDelay)
+        if (SongTime - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > _gameManager.MaxDelay)
         {
-            GameManager.Instance.RegisterNote(new(), float.PositiveInfinity);
+            _gameManager.RegisterNote(new(), float.PositiveInfinity);
             _nextNoteToCheck[trackIndex]++;
             CheckForMissedNotes(trackIndex);
         }
@@ -94,11 +96,11 @@ public class NoteTracksController : MonoBehaviour
     {
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
-            GameManager.Instance.RegisterNote(new(), float.PositiveInfinity);
+            _gameManager.RegisterNote(new(), float.PositiveInfinity);
             return;
         }
         Note nextNote = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
-        GameManager.Instance.RegisterNote(nextNote, nextNote.time - SongTime); // todo get from FMOD!!!!
+        _gameManager.RegisterNote(nextNote, nextNote.time - SongTime); // todo get from FMOD!!!!
     }
 
     public void SkipNote(int trackIndex)
