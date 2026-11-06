@@ -9,7 +9,7 @@ using static UnityEngine.EventSystems.EventTrigger;
 public class NoteTracksController : MonoBehaviour
 {
     [SerializeField]
-    private GameController _gameManager;
+    private GameController _gameController;
     [SerializeField]
     private Button[] tracks;
     [SerializeField]
@@ -22,7 +22,8 @@ public class NoteTracksController : MonoBehaviour
     private Dictionary<NoteType, Sprite> noteSprites;
 
     private Note[][] _mapByTracks;
-    private readonly int[] _nextNoteToCheck = new int[4];
+    private int[] _nextNoteToCheck;
+    private RectTransform[] _currentHoldPanel;
 
     public float SongTime { get; private set; } // todo remove and get from FMOD!!!!
     public Image HoldPanelPrefab => holdPanelPrefab;
@@ -30,6 +31,11 @@ public class NoteTracksController : MonoBehaviour
 
     private void Start()
     {
+        // init arrays
+        _mapByTracks = new Note[tracks.Length][];
+        _nextNoteToCheck = new int[tracks.Length];
+        _currentHoldPanel = new RectTransform[tracks.Length];
+
         // adjust note frames height
         foreach (Transform noteFrame in noteFrames)
         {
@@ -43,18 +49,17 @@ public class NoteTracksController : MonoBehaviour
 
             // add pointer down listener
             Entry pointerDownEntry = new() { eventID = EventTriggerType.PointerDown };
-            pointerDownEntry.callback.AddListener(data => OnTrackClicked(trackIndex));
+            pointerDownEntry.callback.AddListener(data => OnTrackPressed(trackIndex));
             tracks[trackIndex].GetComponent<EventTrigger>().triggers.Add(pointerDownEntry);
 
             // add pointer up listener
             Entry pointerUpEntry = new() { eventID = EventTriggerType.PointerUp };
-            pointerUpEntry.callback.AddListener(data => { }); // todo track releasing line for long notes
+            pointerUpEntry.callback.AddListener(data => OnTrackReleased(trackIndex)); // todo track releasing line for long notes
             tracks[trackIndex].GetComponent<EventTrigger>().triggers.Add(pointerUpEntry);
         }
 
         // arrange notes by track and sort by time
-        _mapByTracks = new Note[tracks.Length][];
-        foreach (IGrouping<int, Note> group in _gameManager.Song.notes.GroupBy(note => note.track).OrderBy(group => group.Key))
+        foreach (IGrouping<int, Note> group in _gameController.Song.notes.GroupBy(note => note.track).OrderBy(group => group.Key))
         {
             _mapByTracks[group.Key - 1] = group.OrderBy(note => note.time).ToArray();
         }
@@ -76,7 +81,14 @@ public class NoteTracksController : MonoBehaviour
                 noteObject.controller = this;
                 if (_mapByTracks[i][j].type == NoteType.Long)
                 {
-                    noteObject.holdTime = _mapByTracks[i][j + 1].time - _mapByTracks[i][j].time;
+                    if (j < _mapByTracks[i].Length - 1)
+                    {
+                        noteObject.holdTime = _mapByTracks[i][j + 1].time - _mapByTracks[i][j].time;
+                    }
+                    else
+                    {
+                        _mapByTracks[i][j].type = NoteType.Normal;
+                    }
                 }
             }
         }
@@ -91,6 +103,17 @@ public class NoteTracksController : MonoBehaviour
         {
             CheckForMissedNotes(i);
         }
+
+        // adjust hold panels heights
+        for (int i = 0; i < _currentHoldPanel.Length; i++)
+        {
+            if (_currentHoldPanel[i])
+            {
+                // todo get from FMOD!!!!
+                _currentHoldPanel[i].SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, (_mapByTracks[i][_nextNoteToCheck[i]].time - SongTime) * SettingsManager.Settings.noteSpeed);
+                Debug.Log($"Track {i + 1}: Size {_currentHoldPanel[i].sizeDelta.y} (calculated {_mapByTracks[i][_nextNoteToCheck[i]].time - SongTime})");
+            }
+        }
     }
 
     private void CheckForMissedNotes(int trackIndex)
@@ -99,28 +122,68 @@ public class NoteTracksController : MonoBehaviour
         {
             return;
         }
-        if (SongTime - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > _gameManager.MaxDelay)
+        if (SongTime - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > _gameController.MaxDelay)
         {
-            _gameManager.RegisterNote(new(), float.PositiveInfinity);
+            _gameController.RegisterNote(new(), float.PositiveInfinity);
+            _currentHoldPanel[trackIndex] = null;
             _nextNoteToCheck[trackIndex]++;
             CheckForMissedNotes(trackIndex);
         }
     }
 
-    private void OnTrackClicked(int trackIndex)
+    private void OnTrackPressed(int trackIndex)
     {
-        // todo register holds
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
-            _gameManager.RegisterNote(new(), float.PositiveInfinity);
+            _gameController.RegisterNote(new(), float.PositiveInfinity);
             return;
         }
         Note nextNote = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
-        _gameManager.RegisterNote(nextNote, nextNote.time - SongTime); // todo get from FMOD!!!!
+
+        // if not miss - adjust note track visual part
+        if (_gameController.RegisterNote(nextNote, nextNote.time))
+        {
+            NoteObject noteObj = FindObjectsByType<NoteObject>().First(obj => obj.note == nextNote);
+            noteObj.GetComponent<Image>().color = new();
+            _nextNoteToCheck[trackIndex]++;
+
+            // if hold note - ender hold mode (applies a miss if released too early)
+            if (nextNote.type == NoteType.Long)
+            {
+                _currentHoldPanel[trackIndex] = noteObj.transform.GetChild(0).GetComponent<RectTransform>();
+                _currentHoldPanel[trackIndex].SetParent(noteFrames[trackIndex], false);
+            }
+        }
     }
 
-    public void SkipNote(int trackIndex)
+    private void OnTrackReleased(int trackIndex)
     {
-        _nextNoteToCheck[trackIndex]++;
+        if (!_currentHoldPanel[trackIndex])
+        {
+            return;
+        }
+        RectTransform holdPanel = _currentHoldPanel[trackIndex];
+        _currentHoldPanel[trackIndex] = null;
+        if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
+        {
+            _gameController.RegisterNote(new(), float.PositiveInfinity);
+            return;
+        }
+        Note nextNote = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
+
+        NoteObject noteObj = FindObjectsByType<NoteObject>().First(obj => obj.note == nextNote);
+        if (_gameController.RegisterNote(nextNote, nextNote.time))
+        {
+            noteObj.GetComponent<Image>().color = new();
+            holdPanel.GetComponent<Image>().color = new();
+            _nextNoteToCheck[trackIndex]++;
+        }
+        else
+        {
+            Color newColor = holdPanel.GetComponent<Image>().color;
+            newColor.a *= 0.25f;
+            holdPanel.GetComponent<Image>().color = newColor;
+            holdPanel.transform.SetParent(noteObj.transform, true);
+        }
     }
 }

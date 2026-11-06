@@ -58,8 +58,9 @@ public class GameController : MonoBehaviour
         timingTimesAndPoints = timingTimesAndPoints.OrderBy(pair => pair.Value.maxDelay).ToDictionary(pair => pair.Key, pair => pair.Value);
     }
 
-    public void RegisterNote(Note note, float delay)
+    public bool RegisterNote(Note note, float time)
     {
+        float delay = _noteTracksController.SongTime - time; // todo get from FMOD!!!!
         float absDelay = Mathf.Abs(delay);
         bool isValid = false;
         foreach (KeyValuePair<TimingType, TimingTypeInfo> pair in timingTimesAndPoints)
@@ -68,10 +69,8 @@ public class GameController : MonoBehaviour
             {
                 _score += pair.Value.points;
                 _focusLevel += pair.Value.focusLevelGrowth;
-                FindObjectsByType<NoteObject>().First(obj => obj.note == note).GetComponent<Image>().color = new();
-                _noteTracksController.SkipNote(note.track - 1);
                 isValid = true;
-                Debug.Log(pair.Key);
+                Debug.Log(pair.Key); // todo ui
                 break;
             }
         }
@@ -80,11 +79,13 @@ public class GameController : MonoBehaviour
             // register miss
             _focusLevel -= missFocusLevelDrain;
             _score -= missScorePenalty;
-            Debug.Log("Miss");
+            Debug.Log("Miss"); // todo ui
         }
 
         // update UI
         _gameUIController.UpdateScore(_score);
         // todo more UI
+
+        return isValid;
     }
 }

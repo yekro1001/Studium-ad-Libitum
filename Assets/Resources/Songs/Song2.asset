@@ -17,7 +17,7 @@ MonoBehaviour:
   songClip: {fileID: 0}
   mapper: Liza
   notes:
-  - track: 3
+  - track: 2
     time: 2
     type: 0
   - track: 2

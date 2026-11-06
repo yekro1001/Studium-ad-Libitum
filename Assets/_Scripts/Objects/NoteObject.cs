@@ -39,7 +39,7 @@ public class NoteObject : MonoBehaviour
     {
         // todo get SongTime from FMOD!!!!
         transform.localPosition = (SettingsManager.Settings.noteSpeed * (note.time - controller.SongTime) + SettingsManager.Settings.noteFramePosition) * Vector3.up;
-        if (_holdPanelTransform)
+        if (_holdPanelTransform && GetComponent<Image>().color.a > 0)
         {
             _holdPanelTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, holdTime * SettingsManager.Settings.noteSpeed);
         }
