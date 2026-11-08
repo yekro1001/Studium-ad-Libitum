@@ -8,5 +8,5 @@ public class SongScriptable : ScriptableObject
     public string songArtist;
     public EventReference songEvent; // todo make into FMOD event
     public string mapper;
-    public Note[] notes;
+    public TextAsset map;
 }

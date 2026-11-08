@@ -2,29 +2,30 @@ using NaughtyAttributes;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json.Serialization;
 using UnityEngine;
 
 [Serializable]
 public class Node
 {
-        public NoteType nodeType;
-        public int lane;
-        public float timePlacement;
+    [JsonPropertyName(nameof(Note.type))] public NoteType nodeType;
+    [JsonPropertyName(nameof(Note.track))] public int lane;
+    [JsonPropertyName(nameof(Note.time))] public float timePlacement;
 
-        private int[] laneNumber = { 51, 153, 358, 460 };
-        public Node(NoteType nodeType, int lane, float timePlacement)
+    private int[] laneNumber = { 51, 153, 358, 460 };
+    public Node(NoteType nodeType, int lane, float timePlacement)
+    {
+        this.nodeType = nodeType;
+        for (int i = 0; i < laneNumber.Length; i++)
         {
-            this.nodeType = nodeType;
-            for (int i = 0; i < laneNumber.Length; i++)
+            if (laneNumber[i] == lane)
             {
-                if (laneNumber[i] == lane)
-                {
-                    this.lane = i;
-                    break;
-                }
+                this.lane = i;
+                break;
             }
-            this.timePlacement = timePlacement;
         }
+        this.timePlacement = timePlacement;
+    }
 }
 [Serializable]
 public class NodeWrapper

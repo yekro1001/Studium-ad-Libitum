@@ -4,7 +4,7 @@ using UnityEngine;
 [Serializable]
 public struct Note
 {
-    [Range(1, 4)]
+    [Min(0)]
     public int track;
     [Min(0)]
     public float time;

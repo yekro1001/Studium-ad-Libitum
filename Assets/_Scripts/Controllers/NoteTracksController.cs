@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
@@ -66,9 +67,9 @@ public class NoteTracksController : MonoBehaviour
         }
 
         // arrange notes by track and sort by time
-        foreach (IGrouping<int, Note> group in _gameController.Song.notes.GroupBy(note => note.track).OrderBy(group => group.Key))
+        foreach (IGrouping<int, Note> group in JsonConvert.DeserializeObject<Note[]>(_gameController.Song.map.text).GroupBy(note => note.track).OrderBy(group => group.Key))
         {
-            _mapByTracks[group.Key - 1] = group.OrderBy(note => note.time).ToArray();
+            _mapByTracks[group.Key] = group.OrderBy(note => note.time).ToArray();
         }
 
         for (int i = 0; i < _mapByTracks.Length; i++)

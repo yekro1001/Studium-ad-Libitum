@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8c9280710c94ff4195b99cf08467a6b, type: 3}
-  m_Name: LongNoteSong
+  m_Name: TestSong
   m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
-  songName: Long Notes Test
-  songArtist: TestArtist
+  songName: Test Song
+  songArtist: Test Artist
   songEvent:
     Guid:
       Data1: -1288273535
@@ -22,25 +22,4 @@ MonoBehaviour:
       Data4: 193502537
     Path: event:/Music/Stages/TestStageTrack - JMHBM
   mapper: Liza
-  notes:
-  - track: 2
-    time: 2
-    type: 1
-  - track: 2
-    time: 3
-    type: 0
-  - track: 3
-    time: 4
-    type: 1
-  - track: 3
-    time: 5
-    type: 0
-  - track: 4
-    time: 6
-    type: 1
-  - track: 4
-    time: 8
-    type: 0
-  - track: 1
-    time: 9
-    type: 1
+  map: {fileID: 4900000, guid: 5554692ac378e884195a7f0945715420, type: 3}
