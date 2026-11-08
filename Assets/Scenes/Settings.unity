@@ -1408,13 +1408,6 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  testMusicEvent:
-    Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
   currentTimeInSeconds: 0
   fadeParameterValue: 0.8
 --- !u!4 &1246957962
