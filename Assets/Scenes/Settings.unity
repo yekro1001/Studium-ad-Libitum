@@ -2187,7 +2187,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7947926443100232325, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_MaxValue
-      value: 2500
+      value: 5000
       objectReference: {fileID: 0}
     - target: {fileID: 7947926443100232325, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_MinValue

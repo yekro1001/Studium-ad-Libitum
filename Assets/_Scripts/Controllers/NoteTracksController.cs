@@ -8,19 +8,25 @@ using static UnityEngine.EventSystems.EventTrigger;
 
 public class NoteTracksController : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField]
     private GameController _gameController;
     [SerializeField]
-    private Button[] tracks;
+    private EventTrigger[] tracks;
     [SerializeField]
     private Transform[] noteFrames;
+    [Header("Prefabs")]
     [SerializeField]
     private NoteObject notePrefab;
     [SerializeField]
     private Image holdPanelPrefab;
+    [Header("Values")]
     [SerializeField]
     private Dictionary<NoteType, Sprite> noteSprites;
+    [SerializeField]
+    private Color highlightedColor;
 
+    private Color _normalColor;
     private Note[][] _mapByTracks;
     private int[] _nextNoteToCheck;
     private RectTransform[] _currentHoldPanel;
@@ -30,6 +36,8 @@ public class NoteTracksController : MonoBehaviour
 
     private void Start()
     {
+        _normalColor = tracks[0].GetComponent<Image>().color;
+
         // init arrays
         _mapByTracks = new Note[tracks.Length][];
         _nextNoteToCheck = new int[tracks.Length];
@@ -49,12 +57,12 @@ public class NoteTracksController : MonoBehaviour
             // add pointer down listener
             Entry pointerDownEntry = new() { eventID = EventTriggerType.PointerDown };
             pointerDownEntry.callback.AddListener(data => OnTrackPressed(trackIndex));
-            tracks[trackIndex].GetComponent<EventTrigger>().triggers.Add(pointerDownEntry);
+            tracks[trackIndex].triggers.Add(pointerDownEntry);
 
             // add pointer up listener
             Entry pointerUpEntry = new() { eventID = EventTriggerType.PointerUp };
             pointerUpEntry.callback.AddListener(data => OnTrackReleased(trackIndex)); // todo track releasing line for long notes
-            tracks[trackIndex].GetComponent<EventTrigger>().triggers.Add(pointerUpEntry);
+            tracks[trackIndex].triggers.Add(pointerUpEntry);
         }
 
         // arrange notes by track and sort by time
@@ -145,6 +153,9 @@ public class NoteTracksController : MonoBehaviour
 
     private void OnTrackPressed(int trackIndex)
     {
+        tracks[trackIndex].GetComponent<Image>().color = highlightedColor;
+
+        // if no notes - register miss
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
             _gameController.RegisterNote(new(), float.PositiveInfinity);
@@ -175,6 +186,7 @@ public class NoteTracksController : MonoBehaviour
 
     private void OnTrackReleased(int trackIndex)
     {
+        tracks[trackIndex].GetComponent<Image>().color = _normalColor;
         if (!_currentHoldPanel[trackIndex])
         {
             return;

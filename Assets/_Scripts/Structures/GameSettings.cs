@@ -9,7 +9,6 @@ public struct GameSettings
     public float musicVolume;
 
     [Header("In-game Variables")]
-    [Range(-1080, 1080)]
     public float noteFramePosition;
     [Min(0)]
     public float noteSpeed;

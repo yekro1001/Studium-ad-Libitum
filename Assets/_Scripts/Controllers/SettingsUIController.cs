@@ -58,7 +58,7 @@ public class SettingsUIController : MonoBehaviour
         {
             if (float.TryParse(value, out float result))
             {
-                result = Mathf.Clamp(result, noteFramePositionSlider.minValue, noteFramePositionSlider.maxValue);
+                result = Mathf.Clamp(result, noteSpeedSlider.minValue, noteSpeedSlider.maxValue);
                 GameSettings settings = SettingsManager.Settings;
                 settings.noteSpeed = result;
                 SettingsManager.Instance.UpdateSettings(settings);

@@ -2,13 +2,12 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 using static UnityEngine.InputSystem.InputAction;
 
 public class PCKeybindsController : MonoBehaviour
 {
     [SerializeField]
-    private Button[] tracks;
+    private GameObject[] tracks;
 
     private Action<CallbackContext>[] pointerDownFuncs;
     private Action<CallbackContext>[] pointerUpFuncs;
