@@ -99,9 +99,11 @@ public class GameController : MonoBehaviour
             Debug.Log("Miss"); // todo ui
         }
 
+        // clamp focus
+        _focusLevel = Mathf.Clamp01(_focusLevel);
+
         // update UI
-        _gameUIController.UpdateScore(_score);
-        // todo more UI
+        _gameUIController.UpdateUI();
 
         return isValid;
     }

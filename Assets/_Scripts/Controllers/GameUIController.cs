@@ -6,7 +6,11 @@ using UnityEngine.UI;
 public class GameUIController : MonoBehaviour
 {
     [SerializeField]
+    private GameController gameController;
+    [SerializeField]
     private TMP_Text scoreText;
+    [SerializeField]
+    private Slider focusBar;
     [SerializeField]
     private Button leaveButton;
 
@@ -17,10 +21,13 @@ public class GameUIController : MonoBehaviour
             MusicManager.Instance.StopTrack();
             SceneManager.LoadScene("Settings"); // todo change scene to main menu or parametrize
         });
+
+        UpdateUI();
     }
 
-    public void UpdateScore(int score)
+    public void UpdateUI()
     {
-        scoreText.text = $"Score: {score}";
+        scoreText.text = $"Score: {gameController.Score}";
+        focusBar.value = gameController.FocusLevel;
     }
 }
