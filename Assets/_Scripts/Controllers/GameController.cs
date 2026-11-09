@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -29,13 +30,16 @@ public class GameController : MonoBehaviour
     private int _combo;
     private int _maxCombo;
     private float _focusLevel;
+    private List<Vector2> _pressLogs = new();
 
     public SongScriptable Song => _song;
+    public ImmutableDictionary<TimingType, TimingTypeInfo> TimingTimesAndPoints => timingTimesAndPoints.ToImmutableDictionary();
     public float MaxDelay => timingTimesAndPoints.Values.Max(t => t.maxDelay);
     public int Score => _score;
     public int Combo => _combo;
     public int MaxCombo => _maxCombo;
     public float FocusLevel => _focusLevel;
+    public ImmutableList<Vector2> PressLogs => _pressLogs.ToImmutableList();
 
     private void Awake()
     {
@@ -76,6 +80,8 @@ public class GameController : MonoBehaviour
     public bool RegisterNote(Note note, float time)
     {
         float delay = MusicManager.Instance.currentTimeInSeconds - time;
+        _pressLogs.Add(new(MusicManager.Instance.currentTimeInSeconds, delay));
+
         float absDelay = Mathf.Abs(delay);
         bool isValid = false;
         foreach (KeyValuePair<TimingType, TimingTypeInfo> pair in timingTimesAndPoints)
