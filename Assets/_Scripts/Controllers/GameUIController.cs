@@ -8,7 +8,7 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private GameController gameController;
     [SerializeField]
-    private TMP_Text scoreText;
+    private TMP_Text scoreText, comboText, maxComboText;
     [SerializeField]
     private Slider focusBar;
     [SerializeField]
@@ -28,6 +28,8 @@ public class GameUIController : MonoBehaviour
     public void UpdateUI()
     {
         scoreText.text = $"Score: {gameController.Score}";
+        comboText.text = $"C: {gameController.Combo}";
+        maxComboText.text = $"MC: {gameController.MaxCombo}";
         focusBar.value = gameController.FocusLevel;
     }
 }

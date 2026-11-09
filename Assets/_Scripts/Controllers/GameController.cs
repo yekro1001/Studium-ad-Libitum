@@ -6,10 +6,12 @@ using Random = UnityEngine.Random;
 
 public class GameController : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField]
     private GameUIController _gameUIController;
     [SerializeField]
     private NoteTracksController _noteTracksController;
+    [Header("Values")]
     [SerializeField]
     private Dictionary<TimingType, TimingTypeInfo> timingTimesAndPoints;
     [SerializeField]
@@ -18,6 +20,9 @@ public class GameController : MonoBehaviour
     [SerializeField]
     [Min(0)]
     private float missFocusLevelDrain, distractionFocusDrain;
+    [SerializeField]
+    [Min(1)]
+    private float maxFocusScoreScale;
 
     private SongScriptable _song;
     private int _score;
@@ -28,6 +33,8 @@ public class GameController : MonoBehaviour
     public SongScriptable Song => _song;
     public float MaxDelay => timingTimesAndPoints.Values.Max(t => t.maxDelay);
     public int Score => _score;
+    public int Combo => _combo;
+    public int MaxCombo => _maxCombo;
     public float FocusLevel => _focusLevel;
 
     private void Awake()
@@ -74,7 +81,7 @@ public class GameController : MonoBehaviour
                 isValid = true;
                 if (note.type != NoteType.Distraction)
                 {
-                    _score += pair.Value.points;
+                    _score += pair.Value.points + Mathf.RoundToInt(pair.Value.points * (maxFocusScoreScale - 1) * FocusLevel);
                     _focusLevel += pair.Value.focusLevelGrowth;
                     _combo++;
                     _maxCombo = Mathf.Max(_maxCombo, _combo);
