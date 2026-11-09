@@ -851,7 +851,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 66.85
+  m_fontSize: 62.7
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1058,6 +1058,7 @@ MonoBehaviour:
   leaveButton: {fileID: 1226187203}
   endGamePanel: {fileID: 842196601}
   graphPanel: {fileID: 276889898}
+  resultText: {fileID: 1849391362}
   finalScoreText: {fileID: 917284922}
   greatText: {fileID: 1437522428}
   goodText: {fileID: 1030726445}
@@ -1073,6 +1074,7 @@ MonoBehaviour:
     value: {r: 1, g: 0.78431374, b: 0, a: 1}
   - key: 1
     value: {r: 0, g: 0.78431374, b: 0, a: 1}
+  missColor: {r: 1, g: 0, b: 0, a: 1}
   Missed: {fileID: 984352106}
   Okay: {fileID: 1559217570}
   Good: {fileID: 1641665550}
@@ -2543,7 +2545,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 119.7
+  m_fontSize: 112.2
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

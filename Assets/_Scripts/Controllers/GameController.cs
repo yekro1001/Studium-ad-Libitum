@@ -30,7 +30,7 @@ public class GameController : MonoBehaviour
     private int _combo;
     private int _maxCombo;
     private float _focusLevel;
-    private List<Vector2> _pressLogs = new();
+    private readonly List<Tuple<Note, float>> _pressLogs = new();
 
     public SongScriptable Song => _song;
     public ImmutableDictionary<TimingType, TimingTypeInfo> TimingTimesAndPoints => timingTimesAndPoints.ToImmutableDictionary();
@@ -39,7 +39,7 @@ public class GameController : MonoBehaviour
     public int Combo => _combo;
     public int MaxCombo => _maxCombo;
     public float FocusLevel => _focusLevel;
-    public ImmutableList<Vector2> PressLogs => _pressLogs.ToImmutableList();
+    public ImmutableList<Tuple<Note, float>> PressLogs => _pressLogs.ToImmutableList();
     [SerializeField]
     GameUIController gameUIController;
     
@@ -82,7 +82,7 @@ public class GameController : MonoBehaviour
     public bool RegisterNote(Note note, float time)
     {
         float delay = MusicManager.Instance.currentTimeInSeconds - time;
-        _pressLogs.Add(new(MusicManager.Instance.currentTimeInSeconds, note.type == NoteType.Distraction ? float.NegativeInfinity : delay));
+        _pressLogs.Add(new(note, -delay));
 
         float absDelay = Mathf.Abs(delay);
         bool isValid = false;
@@ -109,7 +109,7 @@ public class GameController : MonoBehaviour
                 break;
             }
         }
-        if (!isValid && note.type != NoteType.Distraction)
+        if (!isValid && (note.type != NoteType.Distraction || time != float.PositiveInfinity))
         {
             // register miss
             _focusLevel -= missFocusLevelDrain;

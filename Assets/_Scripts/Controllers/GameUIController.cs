@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -22,12 +23,14 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private GameObject endGamePanel, graphPanel;
     [SerializeField]
-    private TMP_Text finalScoreText, greatText, goodText, okayText, missText, distractionText;
+    private TMP_Text resultText, finalScoreText, greatText, goodText, okayText, missText, distractionText;
     [SerializeField]
     private GameObject graphPointPrefab, graphMissSeparatorPrefab;
     [Header("Values")]
     [SerializeField]
-    private Dictionary<TimingType, Color> pointColors; // todo get from note tracks controller? (when feedback is added)
+    private Dictionary<TimingType, Color> pointColors;
+    [SerializeField]
+    private Color missColor;
     [SerializeField]
     TMP_Text Missed;
     [SerializeField]
@@ -43,6 +46,7 @@ public class GameUIController : MonoBehaviour
 
         endGameButton.onClick.AddListener(() =>
         {
+            resultText.text = "Ended early";
             InitiateEndGameSequence();
         });
         leaveButton.onClick.AddListener(() =>
@@ -73,56 +77,61 @@ public class GameUIController : MonoBehaviour
 
     private IEnumerator DrawGraph(float maxTime, float maxDelay)
     {
-        foreach (Vector2 point in gameController.PressLogs)
+        foreach (Tuple<Note, float> noteLogs in gameController.PressLogs)
         {
-            if (Mathf.Abs(point.y) > maxDelay)
+            if (Mathf.Abs(noteLogs.Item2) > maxDelay)
             {
                 GameObject missSeparator = Instantiate(graphMissSeparatorPrefab, graphPanel.transform);
-                float relativeTime = Mathf.InverseLerp(0, maxTime, point.x);
+                float relativeTime = Mathf.InverseLerp(0, maxTime, noteLogs.Item1.time);
                 missSeparator.GetComponent<RectTransform>().anchorMin = new(relativeTime, 0);
                 missSeparator.GetComponent<RectTransform>().anchorMax = new(relativeTime, 1);
-                switch (point.y)
-                {
-                    case float.NegativeInfinity:
-                        _distraction++;
-                        distractionText.text = $"Distraction: {_distraction}";
-                        break;
-                    default:
-                        _miss++;
-                        missText.text = $"Miss: {_miss}";
-                        break;
-                }
+                missSeparator.GetComponent<Image>().color = missColor;
+                _miss++;
+                missText.text = $"Miss: {_miss}";
             }
             else
             {
                 GameObject graphPoint = Instantiate(graphPointPrefab, graphPanel.transform);
-                float relativeTime = Mathf.InverseLerp(0, maxTime, point.x);
-                float relativeDelay = Mathf.InverseLerp(-maxDelay, maxDelay, point.y);
+                float relativeTime = Mathf.InverseLerp(0, maxTime, noteLogs.Item1.time);
+                float relativeDelay = Mathf.InverseLerp(-maxDelay, maxDelay, noteLogs.Item2);
                 Vector2 relativePosition = new(relativeTime, relativeDelay);
                 graphPoint.GetComponent<RectTransform>().SetAnchors(relativePosition);
-                foreach (KeyValuePair<TimingType, TimingTypeInfo> pair in gameController.TimingTimesAndPoints)
+                if (noteLogs.Item1.type == NoteType.Distraction)
                 {
-                    if (Mathf.Abs(point.y) <= pair.Value.maxDelay)
+                    GameObject missSeparator = Instantiate(graphMissSeparatorPrefab, graphPanel.transform);
+                    missSeparator.GetComponent<RectTransform>().anchorMin = new(relativeTime, 0);
+                    missSeparator.GetComponent<RectTransform>().anchorMax = new(relativeTime, 1);
+                    missSeparator.GetComponent<Image>().color = missColor;
+                    graphPoint.GetComponent<Image>().color = missColor;
+                    _distraction++;
+                    distractionText.text = $"Distraction: {_distraction}";
+                }
+                else
+                {
+                    foreach (KeyValuePair<TimingType, TimingTypeInfo> pair in gameController.TimingTimesAndPoints)
                     {
-                        graphPoint.GetComponent<Image>().color = pointColors[pair.Key];
-                        switch (pair.Key)
+                        if (Mathf.Abs(noteLogs.Item2) <= pair.Value.maxDelay)
                         {
-                            case TimingType.Great:
-                                _great++;
-                                greatText.text = $"Great: {_great}";
-                                break;
-                            case TimingType.Good:
-                                _good++;
-                                goodText.text = $"Good: {_great}";
-                                GoodTextActive();
-                                break;
-                            case TimingType.Ok:
-                                _okay++;
-                                okayText.text = $"Okay: {_okay}";
-                                OkayTextActive();
-                                break;
+                            graphPoint.GetComponent<Image>().color = pointColors[pair.Key];
+                            switch (pair.Key)
+                            {
+                                case TimingType.Great:
+                                    _great++;
+                                    greatText.text = $"Great: {_great}";
+                                    break;
+                                case TimingType.Good:
+                                    _good++;
+                                    goodText.text = $"Good: {_good}";
+                                    GoodTextActive();
+                                    break;
+                                case TimingType.Ok:
+                                    _okay++;
+                                    okayText.text = $"Okay: {_okay}";
+                                    OkayTextActive();
+                                    break;
+                            }
+                            break;
                         }
-                        break;
                     }
                 }
             }
