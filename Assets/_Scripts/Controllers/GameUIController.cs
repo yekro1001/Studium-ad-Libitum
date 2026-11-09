@@ -22,12 +22,15 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private GameObject endGamePanel, graphPanel;
     [SerializeField]
-    private TMP_Text finalScoreText;
+    private TMP_Text finalScoreText, greatText, goodText, okayText, missText, distractionText;
     [SerializeField]
     private GameObject graphPointPrefab, graphMissSeparatorPrefab;
     [Header("Values")]
     [SerializeField]
     private Dictionary<TimingType, Color> pointColors; // todo get from note tracks controller? (when feedback is added)
+
+    private int _great, _good, _okay, _miss, _distraction;
+
     private void Start()
     {
         endGamePanel.SetActive(false);
@@ -72,6 +75,17 @@ public class GameUIController : MonoBehaviour
                 float relativeTime = Mathf.InverseLerp(0, maxTime, point.x);
                 missSeparator.GetComponent<RectTransform>().anchorMin = new(relativeTime, 0);
                 missSeparator.GetComponent<RectTransform>().anchorMax = new(relativeTime, 1);
+                switch (point.y)
+                {
+                    case float.NegativeInfinity:
+                        _distraction++;
+                        distractionText.text = $"Distraction: {_distraction}";
+                        break;
+                    default:
+                        _miss++;
+                        missText.text = $"Miss: {_miss}";
+                        break;
+                }
             }
             else
             {
@@ -85,6 +99,21 @@ public class GameUIController : MonoBehaviour
                     if (Mathf.Abs(point.y) <= pair.Value.maxDelay)
                     {
                         graphPoint.GetComponent<Image>().color = pointColors[pair.Key];
+                        switch (pair.Key)
+                        {
+                            case TimingType.Great:
+                                _great++;
+                                greatText.text = $"Great: {_great}";
+                                break;
+                            case TimingType.Good:
+                                _good++;
+                                goodText.text = $"Good: {_great}";
+                                break;
+                            case TimingType.Ok:
+                                _okay++;
+                                okayText.text = $"Okay: {_okay}";
+                                break;
+                        }
                         break;
                     }
                 }

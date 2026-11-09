@@ -80,7 +80,7 @@ public class GameController : MonoBehaviour
     public bool RegisterNote(Note note, float time)
     {
         float delay = MusicManager.Instance.currentTimeInSeconds - time;
-        _pressLogs.Add(new(MusicManager.Instance.currentTimeInSeconds, delay));
+        _pressLogs.Add(new(MusicManager.Instance.currentTimeInSeconds, note.type == NoteType.Distraction ? float.NegativeInfinity : delay));
 
         float absDelay = Mathf.Abs(delay);
         bool isValid = false;
