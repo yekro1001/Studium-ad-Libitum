@@ -40,7 +40,9 @@ public class GameController : MonoBehaviour
     public int MaxCombo => _maxCombo;
     public float FocusLevel => _focusLevel;
     public ImmutableList<Vector2> PressLogs => _pressLogs.ToImmutableList();
-
+    [SerializeField]
+    GameUIController gameUIController;
+    
     private void Awake()
     {
         // set default focus
@@ -114,6 +116,8 @@ public class GameController : MonoBehaviour
             _score -= missScorePenalty;
             _combo = 0;
             Debug.Log("Miss"); // todo ui
+            gameUIController.MissedTextActive();
+            
         }
 
         // clamp focus

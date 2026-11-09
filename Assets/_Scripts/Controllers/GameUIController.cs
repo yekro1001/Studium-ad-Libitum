@@ -28,6 +28,12 @@ public class GameUIController : MonoBehaviour
     [Header("Values")]
     [SerializeField]
     private Dictionary<TimingType, Color> pointColors; // todo get from note tracks controller? (when feedback is added)
+    [SerializeField]
+    TMP_Text Missed;
+    [SerializeField]
+    TMP_Text Okay;
+    [SerializeField]
+    TMP_Text Good;
 
     private int _great, _good, _okay, _miss, _distraction;
 
@@ -108,10 +114,12 @@ public class GameUIController : MonoBehaviour
                             case TimingType.Good:
                                 _good++;
                                 goodText.text = $"Good: {_great}";
+                                GoodTextActive();
                                 break;
                             case TimingType.Ok:
                                 _okay++;
                                 okayText.text = $"Okay: {_okay}";
+                                OkayTextActive();
                                 break;
                         }
                         break;
@@ -120,5 +128,32 @@ public class GameUIController : MonoBehaviour
             }
             yield return null;
         }
+    }
+    public void MissedTextActive()
+    {
+        Missed.gameObject.SetActive(true);
+        Invoke("HideText", 1);
+    }
+    public void OkayTextActive()
+    {
+        Okay.gameObject.SetActive(true);
+        Invoke("HideOKtext", 1);
+    }
+    public void GoodTextActive()
+    {
+        Good.gameObject.SetActive(true);
+        Invoke("HideGoodText", 1);
+    }
+    public void HideGoodText()
+    {
+        Good.gameObject.SetActive(false);
+    }
+    public void HideOKtext()
+    {
+        Okay.gameObject.SetActive(false);
+    }
+    public void HideText()
+    {
+        Missed.gameObject.SetActive(false);
     }
 }
