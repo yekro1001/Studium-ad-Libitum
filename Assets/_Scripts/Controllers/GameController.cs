@@ -19,7 +19,7 @@ public class GameController : MonoBehaviour
     private int missScorePenalty, distractionScorePenalty;
     [SerializeField]
     [Min(0)]
-    private float missFocusLevelDrain, distractionFocusDrain;
+    private float missFocusLevelDrain, distractionFocusDrain, defaultFocusLevel;
     [SerializeField]
     [Min(1)]
     private float maxFocusScoreScale;
@@ -39,6 +39,10 @@ public class GameController : MonoBehaviour
 
     private void Awake()
     {
+        // set default focus
+        _focusLevel = defaultFocusLevel;
+
+        // load song and map
         string selectedSong = PlayerPrefs.GetString("selectedSong", null);
         try
         {
