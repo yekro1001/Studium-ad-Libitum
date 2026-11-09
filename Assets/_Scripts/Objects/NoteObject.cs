@@ -27,10 +27,12 @@ public class NoteObject : MonoBehaviour
                 GetComponent<Image>().sprite = controller.NoteSprites[NoteType.Normal];
                 Image holdPanel = Instantiate(controller.HoldPanelPrefab, transform);
                 holdPanel.sprite = controller.NoteSprites[NoteType.Long];
+                holdPanel.color = controller.NoteColors[NoteType.Long];
                 _holdPanelTransform = holdPanel.GetComponent<RectTransform>();
                 break;
             default:
                 GetComponent<Image>().sprite = controller.NoteSprites[note.type];
+                GetComponent<Image>().color = controller.NoteColors[note.type];
                 break;
         }
     }

@@ -25,6 +25,8 @@ public class NoteTracksController : MonoBehaviour
     [SerializeField]
     private Dictionary<NoteType, Sprite> noteSprites;
     [SerializeField]
+    private Dictionary<NoteType, Color> noteColors;
+    [SerializeField]
     private Color highlightedColor;
 
     private Color _normalColor;
@@ -34,6 +36,7 @@ public class NoteTracksController : MonoBehaviour
 
     public Image HoldPanelPrefab => holdPanelPrefab;
     public ImmutableDictionary<NoteType, Sprite> NoteSprites => noteSprites.ToImmutableDictionary();
+    public ImmutableDictionary<NoteType, Color> NoteColors => noteColors.ToImmutableDictionary();
 
     private void Start()
     {

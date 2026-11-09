@@ -12,13 +12,19 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private Slider focusBar;
     [SerializeField]
-    private Button leaveButton;
+    private Button endGameButton, leaveButton;
+    [SerializeField]
+    private GameObject endGamePanel;
 
     private void Start()
     {
-        leaveButton.onClick.AddListener(() =>
+        endGameButton.onClick.AddListener(() =>
         {
             MusicManager.Instance.StopTrack();
+            endGamePanel.SetActive(true);
+        });
+        leaveButton.onClick.AddListener(() =>
+        {
             SceneManager.LoadScene("Settings"); // todo change scene to main menu or parametrize
         });
 
