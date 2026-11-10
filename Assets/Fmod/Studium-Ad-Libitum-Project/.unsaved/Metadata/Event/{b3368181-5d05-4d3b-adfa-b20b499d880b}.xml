@@ -84,6 +84,7 @@
 		<relationship name="markers">
 			<destination>{4f13ffc7-168a-470e-85ee-8e09030e8fb1}</destination>
 			<destination>{4669ea46-cec6-4efe-9e40-a2ad05210e4d}</destination>
+			<destination>{22759028-c83b-4c45-b3a5-221f9c6023c2}</destination>
 		</relationship>
 	</object>
 	<object class="ParameterProxy" id="{db4e8854-f1ca-416b-9351-9b850c7e43d5}">
@@ -169,6 +170,20 @@
 		</property>
 		<property name="name">
 			<value>Start</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{5a809654-1e71-4e72-a169-6a44983709fd}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{a81782f4-90db-4f89-8c06-0130901d7a39}</destination>
+		</relationship>
+	</object>
+	<object class="NamedMarker" id="{22759028-c83b-4c45-b3a5-221f9c6023c2}">
+		<property name="position">
+			<value>270</value>
+		</property>
+		<property name="name">
+			<value>End</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{5a809654-1e71-4e72-a169-6a44983709fd}</destination>

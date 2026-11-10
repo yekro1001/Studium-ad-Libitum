@@ -1,11 +1,21 @@
-using UnityEngine;
 using FMODUnity;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
+using System;
 using System.Collections;
+using System.Runtime.InteropServices;
+using Unity.Collections.Tests.CoreCLR.TestJobs;
+using UnityEngine;
 using UnityEngine.Rendering;
 
 public class MusicManager : MonoBehaviour
 {
+    class TimelineInfo
+    {
+        public FMOD.StringWrapper LastMarker = new FMOD.StringWrapper();
+    }
+
+
+
+
     [Header("MusicEvent")]
     public FMODUnity.EventReference musicEvent;
     private FMOD.Studio.EventInstance musicEventInstance;
@@ -14,7 +24,11 @@ public class MusicManager : MonoBehaviour
     public float currentTimeInSeconds;
 
     [Range(0, 1)] public float fadeParameterValue = 0.8f; //Should be 0.8 by default, but can be changed in the inspector if needed
-    FMOD.Studio.PARAMETER_ID fadeParameterId;
+    private FMOD.Studio.PARAMETER_ID fadeParameterId;
+
+    private TimelineInfo timelineInfo;
+    private GCHandle timelineHandle;
+    private FMOD.Studio.EVENT_CALLBACK beatCallback;
 
 
     [Header("PlayVariables")]
@@ -42,9 +56,7 @@ public class MusicManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-
-
-
+        timelineInfo = new TimelineInfo();
 
 
         //Get the parameter ID for the fade parameter (every music event should have a Fade parameter if they don't inform the relevant person)
@@ -54,15 +66,32 @@ public class MusicManager : MonoBehaviour
         musicEventDescription.getParameterDescriptionByName("Fade", out fadeParameterDescription);
         fadeParameterId = fadeParameterDescription.id;
         musicEventInstance.setParameterByID(fadeParameterId, fadeParameterValue); // set the fade parameter to the value specified in the inspector
+        
+
+
+        beatCallback = new FMOD.Studio.EVENT_CALLBACK(BeatEventCallback);
+
+        timelineHandle = GCHandle.Alloc(timelineInfo);
+        // Pass the object through the userdata of the instance
+        musicEventInstance.setUserData(GCHandle.ToIntPtr(timelineHandle));
+
+        musicEventInstance.setCallback(beatCallback, FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_BEAT | FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
+
+
 
     }
 
     private void Update()
     {
+        if(HasTrackEnded())
+        {
+            Debug.Log("Track has ended");
+        }
+
+
         //Get the current time of the music event in seconds
         musicEventInstance.getTimelinePosition(out int currentTimeInMilliseconds);
         currentTimeInSeconds = (float)currentTimeInMilliseconds / 1000f;
-        // Debug.Log("Current time in seconds: " + currentTimeInSeconds); //temp remove when done testing)
     }
 
 
@@ -80,6 +109,14 @@ public class MusicManager : MonoBehaviour
     {
         musicEvent = newSong;
         musicEventInstance = RuntimeManager.CreateInstance(musicEvent);
+
+
+        timelineHandle = GCHandle.Alloc(timelineInfo);
+        // Pass the object through the userdata of the instance
+        musicEventInstance.setUserData(GCHandle.ToIntPtr(timelineHandle));
+
+        musicEventInstance.setCallback(beatCallback, FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_BEAT | FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_MARKER);
+
     }
 
     //This function is used to start the current track
@@ -163,6 +200,54 @@ public class MusicManager : MonoBehaviour
 
         yield return null;
 
+    }
+
+
+    public bool HasTrackEnded()
+    {
+        return timelineInfo.LastMarker == "End";
+    }
+
+
+
+
+    //This is the callback function that will be called when a beat or marker is hit in the music event (Taken fresh from the Fmod Unity api)
+    [AOT.MonoPInvokeCallback(typeof(FMOD.Studio.EVENT_CALLBACK))]
+    static FMOD.RESULT BeatEventCallback(FMOD.Studio.EVENT_CALLBACK_TYPE type, IntPtr instancePtr, IntPtr parameterPtr)
+    {
+        FMOD.Studio.EventInstance instance = new FMOD.Studio.EventInstance(instancePtr);
+
+        // Retrieve the user data
+        IntPtr timelineInfoPtr;
+        FMOD.RESULT result = instance.getUserData(out timelineInfoPtr);
+        if (result != FMOD.RESULT.OK)
+        {
+            Debug.LogError("Timeline Callback error: " + result);
+        }
+        else if (timelineInfoPtr != IntPtr.Zero)
+        {
+            // Get the object to store beat and marker details
+            GCHandle timelineHandle = GCHandle.FromIntPtr(timelineInfoPtr);
+            TimelineInfo timelineInfo = (TimelineInfo)timelineHandle.Target;
+
+            switch (type)
+            {
+                case FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_MARKER:
+                    {
+                        var parameter = (FMOD.Studio.TIMELINE_MARKER_PROPERTIES)Marshal.PtrToStructure(parameterPtr, typeof(FMOD.Studio.TIMELINE_MARKER_PROPERTIES));
+                        timelineInfo.LastMarker = parameter.name;
+
+                        break;
+                    }
+                case FMOD.Studio.EVENT_CALLBACK_TYPE.DESTROYED:
+                    {
+                        // Now the event has been destroyed, unpin the timeline memory so it can be garbage collected
+                        timelineHandle.Free();
+                        break;
+                    }
+            }
+        }
+        return FMOD.RESULT.OK;
     }
 
 
