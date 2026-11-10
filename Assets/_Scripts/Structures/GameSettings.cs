@@ -22,7 +22,7 @@ public struct GameSettings
         return new()
         {
             musicVolume = 0.5f,
-            noteFramePosition = -600,
+            noteFramePosition = -320,
             noteSpeed = 1000,
             //spawnDistance = 1920,
             //despawnDistance = 500,
