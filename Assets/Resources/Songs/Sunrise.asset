@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8c9280710c94ff4195b99cf08467a6b, type: 3}
-  m_Name: TestSong
+  m_Name: Sunrise
   m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
-  songName: Test Song
-  songArtist: Test Artist
+  songName: Sunrise
+  songArtist: JMHBM
   songEvent:
     Guid:
       Data1: -1288273535
