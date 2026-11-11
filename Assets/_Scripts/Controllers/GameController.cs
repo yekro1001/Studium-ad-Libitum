@@ -24,6 +24,7 @@ public class GameController : MonoBehaviour
     [SerializeField]
     [Min(1)]
     private float maxFocusScoreScale;
+   public GameUIController gameUIController;
 
     private SongScriptable _song;
     private int _score;
@@ -110,6 +111,22 @@ public class GameController : MonoBehaviour
                     _combo++;
                     _maxCombo = Mathf.Max(_maxCombo, _combo);
                     Debug.Log(pair.Key); // todo ui
+                    switch (pair.Key)
+                  {
+                        case TimingType.Ok:
+                        Debug.Log("OK");
+                            gameUIController.OkayTextActive();
+                            break;
+                        case TimingType.Good:
+                        Debug.Log("good");
+                            gameUIController.GoodTextActive();
+                            break;
+                        case TimingType.Great:
+                            gameUIController.GreatTextActive();
+                         Debug.Log("great");
+                            break;
+                    }
+
                 }
                 else
                 {
@@ -118,6 +135,7 @@ public class GameController : MonoBehaviour
                     _combo = 0;
                     _gameUIController.CatShake();
                     Debug.Log("Distraction"); // todo ui
+
                 }
                 break;
             }

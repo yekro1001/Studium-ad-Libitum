@@ -39,6 +39,8 @@ public class GameUIController : MonoBehaviour
     TMP_Text Okay;
     [SerializeField]
     TMP_Text Good;
+    [SerializeField]
+    TMP_Text Great;
 
     private PlayableDirector _director;
     private int _great, _good, _okay, _miss, _distraction;
@@ -165,6 +167,15 @@ public class GameUIController : MonoBehaviour
     {
         Good.gameObject.SetActive(true);
         Invoke("HideGoodText", 1);
+    }
+    public void GreatTextActive()
+    {
+        Great.gameObject.SetActive(true);
+        Invoke("HideGreatText", 1);
+    }
+    public void HideGreatText()
+    {
+        Great.gameObject.SetActive(false);
     }
     public void HideGoodText()
     {
