@@ -704,7 +704,7 @@ MonoBehaviour:
   m_MaskingMode: 0
   m_AlphaHitTest: 0
   m_SoftnessRange:
-    m_Min: 0.75
+    m_Min: 0.7
     m_Max: 1
   m_DownSamplingRate: 0
   m_AntiAliasingThreshold: 0
