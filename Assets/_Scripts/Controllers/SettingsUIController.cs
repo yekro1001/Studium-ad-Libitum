@@ -89,4 +89,9 @@ public class SettingsUIController : MonoBehaviour
         noteFramePositionSlider.value = defaultSettings.noteFramePosition;
         noteSpeedSlider.value = defaultSettings.noteSpeed;
     }
+
+    public void GoToScene(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
+    }
 }

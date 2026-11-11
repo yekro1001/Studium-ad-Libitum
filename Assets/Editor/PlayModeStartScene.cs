@@ -6,7 +6,7 @@ public static class PlayModeStartScene
 {
     static PlayModeStartScene()
     {
-        string scenePath = "Assets/Scenes/Settings.unity";
+        string scenePath = "Assets/Scenes/MainMenu.unity";
 
         SceneAsset startScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath);
 
