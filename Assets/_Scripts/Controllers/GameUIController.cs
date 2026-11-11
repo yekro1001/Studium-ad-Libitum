@@ -3,9 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(PlayableDirector))]
 public class GameUIController : MonoBehaviour
 {
     [Header("Live Game UI")]
@@ -38,7 +40,13 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     TMP_Text Good;
 
+    private PlayableDirector _director;
     private int _great, _good, _okay, _miss, _distraction;
+
+    private void Awake()
+    {
+        _director = GetComponent<PlayableDirector>();
+    }
 
     private void Start()
     {
@@ -73,6 +81,11 @@ public class GameUIController : MonoBehaviour
         finalScoreText.text = $"Final Score: {gameController.Score}";
         endGamePanel.SetActive(true);
         StartCoroutine(DrawGraph(maxTime, gameController.MaxDelay));
+    }
+
+    public void CatShake() // todo parametrize distractions
+    {
+        _director.Play();
     }
 
     private IEnumerator DrawGraph(float maxTime, float maxDelay)

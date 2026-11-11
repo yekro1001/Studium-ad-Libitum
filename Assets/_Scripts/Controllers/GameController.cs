@@ -116,6 +116,7 @@ public class GameController : MonoBehaviour
                     _score -= distractionScorePenalty;
                     _focusLevel -= distractionFocusDrain;
                     _combo = 0;
+                    _gameUIController.CatShake();
                     Debug.Log("Distraction"); // todo ui
                 }
                 break;
