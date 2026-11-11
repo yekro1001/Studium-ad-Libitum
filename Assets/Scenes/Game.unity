@@ -568,7 +568,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5427538078342790435, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8516200771596074863, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
 --- !u!224 &289702217 stripped
 RectTransform:
@@ -587,6 +593,7 @@ GameObject:
   - component: {fileID: 327373254}
   - component: {fileID: 327373253}
   - component: {fileID: 327373255}
+  - component: {fileID: 327373256}
   m_Layer: 5
   m_Name: Notes overlay
   m_TagString: Untagged
@@ -602,7 +609,6 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 327373251}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -631,14 +637,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 5518295567950507356, guid: 567a947dfce7dd440b3a37a70aa29d25, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -682,6 +688,29 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &327373256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327373251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 385b7d1277b6c4007a84c065696e0f8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Coffee.SoftMaskForUGUI::Coffee.UISoftMask.SoftMask
+  m_ShowMaskGraphic: 0
+  m_MaskingMode: 0
+  m_AlphaHitTest: 0
+  m_SoftnessRange:
+    m_Min: 0
+    m_Max: 1
+  m_DownSamplingRate: 1
+  m_AntiAliasingThreshold: 0
+  m_Alpha: -1
+  m_Softness: -1
+  m_PartOfParent: 0
 --- !u!1 &327609568 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5427538078342790435, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
@@ -744,7 +773,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.6852849, b: 0, a: 1}
+  m_Color: {r: 1, g: 0.64705884, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -943,7 +972,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50.15
+  m_fontSize: 47
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1279,7 +1308,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.7490196, g: 0.7490196, b: 0.7490196, a: 0}
+  m_BackGroundColor: {r: 1, g: 0.64705884, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -3381,8 +3410,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 327373252}
   - {fileID: 389325199}
+  - {fileID: 327373252}
   - {fileID: 7160053}
   - {fileID: 848273037}
   - {fileID: 645177898}
@@ -3593,7 +3622,7 @@ MonoBehaviour:
     value: {r: 1, g: 0, b: 0, a: 1}
   - key: 1
     value: {r: 1, g: 1, b: 1, a: 0.5019608}
-  highlightedColor: {r: 0.39215687, g: 0.78431374, b: 1, a: 0.39215687}
+  highlightedColor: {r: 1, g: 0.78431374, b: 0.39215687, a: 0.78431374}
 --- !u!4 &1517285662
 Transform:
   m_ObjectHideFlags: 0
@@ -3708,7 +3737,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5427538078342790435, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8516200771596074863, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
 --- !u!224 &1521159546 stripped
 RectTransform:
@@ -4049,7 +4084,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5427538078342790435, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8516200771596074863, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
 --- !u!224 &1637974597 stripped
 RectTransform:
@@ -4775,7 +4816,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5427538078342790435, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8516200771596074863, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
 --- !u!224 &4182902471515354191 stripped
 RectTransform:
