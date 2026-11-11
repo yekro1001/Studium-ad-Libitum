@@ -40,6 +40,7 @@ public class GameController : MonoBehaviour
     public int Combo => _combo;
     public int MaxCombo => _maxCombo;
     public float FocusLevel => _focusLevel;
+    public float ScoreScale => _focusLevel * maxFocusScoreScale;
     public ImmutableList<Tuple<Note, float>> PressLogs => _pressLogs.ToImmutableList();
     
     private void Awake()
@@ -106,7 +107,7 @@ public class GameController : MonoBehaviour
                 isValid = true;
                 if (note.type != NoteType.Distraction)
                 {
-                    _score += pair.Value.points + Mathf.RoundToInt(pair.Value.points * (maxFocusScoreScale - 1) * FocusLevel);
+                    _score += Mathf.RoundToInt(pair.Value.points * maxFocusScoreScale * FocusLevel);
                     _focusLevel += pair.Value.focusLevelGrowth;
                     _combo++;
                     _maxCombo = Mathf.Max(_maxCombo, _combo);
