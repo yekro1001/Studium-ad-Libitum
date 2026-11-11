@@ -40,8 +40,6 @@ public class GameController : MonoBehaviour
     public int MaxCombo => _maxCombo;
     public float FocusLevel => _focusLevel;
     public ImmutableList<Tuple<Note, float>> PressLogs => _pressLogs.ToImmutableList();
-    [SerializeField]
-    GameUIController gameUIController;
     
     private void Awake()
     {
@@ -77,6 +75,17 @@ public class GameController : MonoBehaviour
 
         // sort dictionary in case timings are not in order
         timingTimesAndPoints = timingTimesAndPoints.OrderBy(pair => pair.Value.maxDelay).ToDictionary(pair => pair.Key, pair => pair.Value);
+    }
+
+    private void Update()
+    {
+        // end level when song has played
+        if (MusicManager.Instance.HasTrackEnded())
+        {
+            MusicManager.Instance.StopTrack();
+            _gameUIController.InitiateEndGameSequence();
+            Debug.Log("Game end");
+        }
     }
 
     public bool RegisterNote(Note note, float time)
@@ -119,7 +128,7 @@ public class GameController : MonoBehaviour
             _score -= missScorePenalty;
             _combo = 0;
             Debug.Log("Miss"); // todo ui
-            gameUIController.MissedTextActive();
+            _gameUIController.MissedTextActive();
             
         }
 

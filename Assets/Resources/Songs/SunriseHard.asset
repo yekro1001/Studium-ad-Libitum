@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8c9280710c94ff4195b99cf08467a6b, type: 3}
-  m_Name: Sunrise
+  m_Name: SunriseHard
   m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
   songName: Sunrise
   songArtist: JMHBM
@@ -23,3 +23,4 @@ MonoBehaviour:
     Path: event:/Music/Stages/TestStageTrack - JMHBM
   mapper: Gudjon
   map: {fileID: 4900000, guid: 5554692ac378e884195a7f0945715420, type: 3}
+  mapDifficulty: 2

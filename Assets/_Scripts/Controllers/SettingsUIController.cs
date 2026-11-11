@@ -74,7 +74,7 @@ public class SettingsUIController : MonoBehaviour
         foreach (SongScriptable song in Resources.LoadAll<SongScriptable>("Songs"))
         {
             Button button = Instantiate(songButtonPrefab, songButtonsContainer);
-            button.GetComponentInChildren<TMP_Text>().text = $"{song.songArtist} - {song.songName}";
+            button.GetComponentInChildren<TMP_Text>().text = $"{song.songArtist} - {song.songName} ({song.mapDifficulty})";
             button.onClick.AddListener(() =>
             {
                 PlayerPrefs.SetString("selectedSong", song.name);

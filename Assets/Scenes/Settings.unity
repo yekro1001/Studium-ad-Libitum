@@ -1924,11 +1924,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7145742052321776081, guid: f2cdab95adb474e4caa0aff662f523d1, type: 3}
       propertyPath: m_fontSize
-      value: 36.65
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 8547547825797189469, guid: f2cdab95adb474e4caa0aff662f523d1, type: 3}
       propertyPath: m_fontSize
-      value: 36.65
+      value: 72
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2183,11 +2183,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4385304139529230456, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4385304139529230456, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 96
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7947926443100232325, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_Value
@@ -2453,11 +2453,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7145742052321776081, guid: f2cdab95adb474e4caa0aff662f523d1, type: 3}
       propertyPath: m_fontSize
-      value: 36.65
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 8547547825797189469, guid: f2cdab95adb474e4caa0aff662f523d1, type: 3}
       propertyPath: m_fontSize
-      value: 36.65
+      value: 72
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2566,19 +2566,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4385304139529230456, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4385304139529230456, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4385304139529230456, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4385304139529230456, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 96
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7947926443100232325, guid: 44bc55879e08bf447a1df2ec62d620fe, type: 3}
       propertyPath: m_MaxValue
