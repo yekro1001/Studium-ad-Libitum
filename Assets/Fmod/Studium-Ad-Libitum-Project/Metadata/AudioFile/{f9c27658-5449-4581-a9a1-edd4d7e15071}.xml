@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{f9c27658-5449-4581-a9a1-edd4d7e15071}">
+		<property name="note">
+			<value>medium</value>
+		</property>
+		<property name="assetPath">
+			<value>Sfx/Distractions/Vehicles, Horn, Car, Audi Q5, Various Lenghts, Exterior, Multiple SND3346.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.63541666666666663</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{6bbfa213-82b7-4bb8-ad40-fe390f9f28e1}</destination>
+		</relationship>
+	</object>
+</objects>
