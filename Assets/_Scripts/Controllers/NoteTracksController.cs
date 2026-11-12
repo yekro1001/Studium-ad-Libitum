@@ -38,6 +38,11 @@ public class NoteTracksController : MonoBehaviour
     public ImmutableDictionary<NoteType, Sprite> NoteSprites => noteSprites.ToImmutableDictionary();
     public ImmutableDictionary<NoteType, Color> NoteColors => noteColors.ToImmutableDictionary();
 
+    [Header("Audio")]
+    [SerializeField]
+    private AudioPressFeedback audioPressFeedback;
+
+
     private void Start()
     {
         _normalColor = tracks[0].GetComponent<Image>().color;
@@ -159,6 +164,11 @@ public class NoteTracksController : MonoBehaviour
     {
         tracks[trackIndex].GetComponent<Image>().color = highlightedColor;
 
+        // Audio
+        audioPressFeedback.PlayPressSoundEffect();
+
+
+
         // if no notes - register miss
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
@@ -186,6 +196,8 @@ public class NoteTracksController : MonoBehaviour
                 noteObj.transform.GetChild(0).GetComponent<Image>().color = new();
             }
         }
+
+
     }
 
     private void OnTrackReleased(int trackIndex)
@@ -197,6 +209,10 @@ public class NoteTracksController : MonoBehaviour
         }
         RectTransform holdPanel = _currentHoldPanel[trackIndex];
         _currentHoldPanel[trackIndex] = null;
+
+        //audio
+        audioPressFeedback.PlayPressSoundEffect();
+
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
             _gameController.RegisterNote(new(), float.PositiveInfinity);
