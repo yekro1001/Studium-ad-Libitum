@@ -7,7 +7,6 @@ public class SongScriptable : ScriptableObject
 {
     public string songName;
     public string songArtist;
-    [Required]
     public EventReference songEvent;
     public string mapper;
     [Required]
