@@ -12,7 +12,7 @@ public class HowToPlayUIController : MonoBehaviour
 
     private void Start()
     {
-        LayoutRebuilder.ForceRebuildLayoutImmediate(FindAnyObjectByType<VerticalLayoutGroup>().GetComponent<RectTransform>()); // to prevent spacing lag
+        ReloadTutorialPanel();
     }
 
     public void DisplayTitle(string title)
@@ -30,6 +30,7 @@ public class HowToPlayUIController : MonoBehaviour
     {
         image.gameObject.SetActive(true);
         image.sprite = sprite;
+        ReloadTutorialPanel();
     }
 
     public void HideImage()
@@ -40,5 +41,10 @@ public class HowToPlayUIController : MonoBehaviour
     public void GoToScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
+    }
+
+    private void ReloadTutorialPanel() // to prevent spacing lag
+    {
+        LayoutRebuilder.ForceRebuildLayoutImmediate(FindAnyObjectByType<VerticalLayoutGroup>().GetComponent<RectTransform>());
     }
 }

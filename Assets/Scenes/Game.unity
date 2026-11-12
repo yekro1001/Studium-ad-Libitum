@@ -3761,7 +3761,7 @@ MonoBehaviour:
     value: {r: 1, g: 0, b: 0, a: 1}
   - key: 1
     value: {r: 1, g: 1, b: 1, a: 0.5019608}
-  highlightedColor: {r: 1, g: 0.78431374, b: 0.39215687, a: 0.78431374}
+  highlightedColor: {r: 0.9411765, g: 0.7058824, b: 0.3137255, a: 1}
 --- !u!4 &1517285662
 Transform:
   m_ObjectHideFlags: 0
