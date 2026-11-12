@@ -41,6 +41,12 @@ public class GameUIController : MonoBehaviour
     TMP_Text Good;
     [SerializeField]
     TMP_Text Great;
+    [SerializeField]
+    Image Meow;
+    [SerializeField]
+    Image OutsideDistractionImage;
+    [SerializeField]
+    Image DistractionImage;
 
     private PlayableDirector _director;
     private int _great, _good, _okay, _miss, _distraction;
@@ -88,9 +94,22 @@ public class GameUIController : MonoBehaviour
 
     public void CatShake() // todo parametrize distractions
     {
-        _director.Play();
+        Meow.gameObject.SetActive(true);
+        Invoke("MeowOff", 1);
     }
-
+    public void MeowOff()
+    {
+        Meow.gameObject.SetActive(false);
+    }
+    public void OutsideDistraction()
+    {
+        OutsideDistractionImage.gameObject.SetActive(true);
+        Invoke("HideOutsideImage", 2);
+    }
+    public void HideOutsideImage()
+    {
+        OutsideDistractionImage.gameObject.SetActive(false);
+    }
     private IEnumerator DrawGraph(float maxTime, float maxDelay)
     {
         foreach (Tuple<Note, float> noteLogs in gameController.PressLogs)
@@ -190,4 +209,5 @@ public class GameUIController : MonoBehaviour
     {
         Missed.gameObject.SetActive(false);
     }
+   
 }

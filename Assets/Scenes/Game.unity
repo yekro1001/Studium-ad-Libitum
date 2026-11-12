@@ -2059,6 +2059,57 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7163464103979122753, guid: 9fc0adfa36219b3408df238cf3d08c05, type: 3}
   m_PrefabInstance: {fileID: 1521159545}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &787559847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 787559849}
+  - component: {fileID: 787559848}
+  m_Layer: 0
+  m_Name: AudioPressFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &787559848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787559847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e8aebd3e977536488b79e0ebe07ef3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioPressFeedback
+  SoundEvent:
+    Guid:
+      Data1: 467475465
+      Data2: 1149420517
+      Data3: -88187259
+      Data4: -190463995
+    Path: event:/SFX/Player/Player pressed track
+--- !u!4 &787559849
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787559847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -176.4838, y: 944.1728, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &788523046
 GameObject:
   m_ObjectHideFlags: 0
@@ -3762,6 +3813,7 @@ MonoBehaviour:
   - key: 1
     value: {r: 1, g: 1, b: 1, a: 0.5019608}
   highlightedColor: {r: 0.9411765, g: 0.7058824, b: 0.3137255, a: 1}
+  audioPressFeedback: {fileID: 787559848}
 --- !u!4 &1517285662
 Transform:
   m_ObjectHideFlags: 0
@@ -4980,3 +5032,4 @@ SceneRoots:
   - {fileID: 516838132}
   - {fileID: 1517285662}
   - {fileID: 704727904}
+  - {fileID: 787559849}
