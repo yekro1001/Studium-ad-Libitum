@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Distraction Notes
   m_EditorClassIdentifier: Assembly-CSharp::TutorialData
   order: 2
-  content: Distraction notes are notes that move and function in the same way as tap notes, but upon pressing they take the points away and drain your focus. Avoid pressing them to stay on track.
-  hasImage: 1
-  sprite: {fileID: 21300000, guid: 3c4022f7fa6cf58429723a42011cc6b2, type: 3}
+  content: 'Distraction notes are notes that move and function in the same way as tap notes, but upon pressing they take the points away and drain your focus.
+
+    Avoid pressing them to stay on track.'
+  sprites:
+  - {fileID: 21300000, guid: 3c4022f7fa6cf58429723a42011cc6b2, type: 3}

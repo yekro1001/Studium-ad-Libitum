@@ -31,14 +31,14 @@ public class HowToPlayUIController : MonoBehaviour
         // set values
         titleText.text = data.name;
         contentText.text = data.content;
-        if (data.hasImage)
+        if (data.sprites.Length > 0)
         {
-            image.sprite = data.sprite;
+            image.sprite = data.sprites[0];
         }
 
         // hide unused elements
         contentText.gameObject.SetActive(!string.IsNullOrEmpty(data.content));
-        image.gameObject.SetActive(data.hasImage);
+        image.gameObject.SetActive(data.sprites.Length > 0);
         ReloadTutorialPanel();
     }
 

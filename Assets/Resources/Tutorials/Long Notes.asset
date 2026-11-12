@@ -16,5 +16,5 @@ MonoBehaviour:
   content: 'When a note with a tail is approaching - keep holding it after pressing. At the end of the tail there will be another note - that is a mark for when the note should be released.
 
     Releasing the long note at the right time also awards you points.'
-  hasImage: 1
-  sprite: {fileID: 21300000, guid: 8bddff3e488bd8c41b61da87fd20dce7, type: 3}
+  sprites:
+  - {fileID: 21300000, guid: 8bddff3e488bd8c41b61da87fd20dce7, type: 3}

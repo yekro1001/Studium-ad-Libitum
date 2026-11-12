@@ -7,8 +7,5 @@ public class TutorialData : ScriptableObject
     public int order;
     [ResizableTextArea]
     public string content;
-    public bool hasImage;
-    [ShowIf("hasImage")]
-    [Required]
-    public Sprite sprite;
+    public Sprite[] sprites;
 }
