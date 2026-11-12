@@ -1,18 +1,28 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.U2D;
 using UnityEngine.UI;
 
 public class HowToPlayUIController : MonoBehaviour
 {
     [SerializeField]
+    private RectTransform tutorialButtonsContainer;
+    [SerializeField]
     private TMP_Text titleText, contentText;
     [SerializeField]
     private Image image;
+    [SerializeField]
+    private Button tutorialButtonPrefab;
 
     private void Start()
     {
+        foreach (TutorialData data in Resources.LoadAll<TutorialData>("Tutorials").OrderBy(t => t.order))
+        {
+            Button button = Instantiate(tutorialButtonPrefab, tutorialButtonsContainer);
+            button.GetComponentInChildren<TMP_Text>().text = data.name;
+            button.onClick.AddListener(() => DisplayTutorial(data));
+        }
         ReloadTutorialPanel();
     }
 
