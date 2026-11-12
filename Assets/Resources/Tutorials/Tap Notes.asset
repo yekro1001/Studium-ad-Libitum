@@ -16,5 +16,4 @@ MonoBehaviour:
   content: 'Throughout the level, notes will appear and move down the screen.  They should be pressed when they overlap with the conveniently shaped frames below. The more accurate you press the note, the more points you get.
 
     Listen to the beat of the song to help you time the taps.'
-  sprites:
-  - {fileID: 21300000, guid: 3c0600c2aefaf83458b02aacd4ab9fe8, type: 3}
+  sprites: []
