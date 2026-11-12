@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(PlayableDirector))]
 public class GameUIController : MonoBehaviour
@@ -34,19 +35,11 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private Color missColor;
     [SerializeField]
-    TMP_Text Missed;
+    private PlayableAsset[] distractionCutscenes;
     [SerializeField]
-    TMP_Text Okay;
-    [SerializeField]
-    TMP_Text Good;
-    [SerializeField]
-    TMP_Text Great;
-    [SerializeField]
-    Image Meow;
-    [SerializeField]
-    Image OutsideDistractionImage;
-    [SerializeField]
-    Image DistractionImage;
+    TMP_Text Missed, Okay, Good, Great;
+    //[SerializeField]
+    //Image Meow, OutsideDistractionImage, DistractionImage;
 
     private PlayableDirector _director;
     private int _great, _good, _okay, _miss, _distraction;
@@ -92,24 +85,32 @@ public class GameUIController : MonoBehaviour
         StartCoroutine(DrawGraph(maxTime, gameController.MaxDelay));
     }
 
-    public void CatShake() // todo parametrize distractions
+    public void PlayDistractionCutscene()
     {
-        Meow.gameObject.SetActive(true);
-        Invoke("MeowOff", 1);
+        _director.Stop();
+        _director.playableAsset = distractionCutscenes[Random.Range(0, distractionCutscenes.Length)];
+        _director.Play();
     }
-    public void MeowOff()
-    {
-        Meow.gameObject.SetActive(false);
-    }
-    public void OutsideDistraction()
-    {
-        OutsideDistractionImage.gameObject.SetActive(true);
-        Invoke("HideOutsideImage", 2);
-    }
-    public void HideOutsideImage()
-    {
-        OutsideDistractionImage.gameObject.SetActive(false);
-    }
+
+    //public void CatShake() // todo parametrize distractions
+    //{
+    //    Meow.gameObject.SetActive(true);
+    //    Invoke("MeowOff", 1);
+    //}
+    //public void MeowOff()
+    //{
+    //    Meow.gameObject.SetActive(false);
+    //}
+    //public void OutsideDistraction()
+    //{
+    //    OutsideDistractionImage.gameObject.SetActive(true);
+    //    Invoke("HideOutsideImage", 2);
+    //}
+    //public void HideOutsideImage()
+    //{
+    //    OutsideDistractionImage.gameObject.SetActive(false);
+    //}
+
     private IEnumerator DrawGraph(float maxTime, float maxDelay)
     {
         foreach (Tuple<Note, float> noteLogs in gameController.PressLogs)

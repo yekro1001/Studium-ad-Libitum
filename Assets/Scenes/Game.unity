@@ -1198,6 +1198,8 @@ MonoBehaviour:
   - key: 1
     value: {r: 0, g: 0.78431374, b: 0, a: 1}
   missColor: {r: 1, g: 0, b: 0, a: 1}
+  distractionCutscenes:
+  - {fileID: 11400000, guid: 6aa0496d8ebf90548a111fc8cd362472, type: 2}
   Missed: {fileID: 984352106}
   Okay: {fileID: 1559217570}
   Good: {fileID: 1641665550}
