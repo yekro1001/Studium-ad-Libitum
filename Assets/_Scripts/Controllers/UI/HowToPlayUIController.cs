@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.U2D;
 using UnityEngine.UI;
 
 public class HowToPlayUIController : MonoBehaviour
@@ -15,27 +16,20 @@ public class HowToPlayUIController : MonoBehaviour
         ReloadTutorialPanel();
     }
 
-    public void DisplayTitle(string title)
+    public void DisplayTutorial(TutorialData data)
     {
-        titleText.text = title;
-    }
+        // set values
+        titleText.text = data.name;
+        contentText.text = data.content;
+        if (data.hasImage)
+        {
+            image.sprite = data.sprite;
+        }
 
-    public void DisplayContent(string content)
-    {
-        contentText.gameObject.SetActive(!string.IsNullOrEmpty(content)); // remove text if empty so there's more space for image
-        contentText.text = content;
-    }
-
-    public void DisplayImage(Sprite sprite)
-    {
-        image.gameObject.SetActive(true);
-        image.sprite = sprite;
+        // hide unused elements
+        contentText.gameObject.SetActive(!string.IsNullOrEmpty(data.content));
+        image.gameObject.SetActive(data.hasImage);
         ReloadTutorialPanel();
-    }
-
-    public void HideImage()
-    {
-        image.gameObject.SetActive(false); // remove image if empty so there's more space for text
     }
 
     public void GoToScene(string sceneName)

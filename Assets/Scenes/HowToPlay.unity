@@ -699,15 +699,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
@@ -739,11 +739,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: DisplayTitle
+      value: DisplayTutorial
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: DisplayContent
+      value: DisplayImage
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
@@ -762,12 +762,20 @@ PrefabInstance:
       value: HowToPlayUIController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: 921c23a281108cc49adc81a3e26a04c1, type: 2}
+    - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: Long Notes
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 21300000, guid: 8bddff3e488bd8c41b61da87fd20dce7, type: 3}
+    - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
-      value: When a note with a tail is approaching - keep holding it after pressing. At the end of the tail there will be another note - that is a mark for when the note should be released. Releasing the long note at the right time also awards you points.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
@@ -775,11 +783,11 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 8bddff3e488bd8c41b61da87fd20dce7, type: 3}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: TutorialData, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: UnityEngine.Sprite, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1474,15 +1482,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
@@ -1514,11 +1522,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: DisplayTitle
+      value: DisplayTutorial
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: DisplayContent
+      value: DisplayImage
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
@@ -1537,12 +1545,20 @@ PrefabInstance:
       value: HowToPlayUIController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: 9722384373cbc4145914f568bd49303a, type: 2}
+    - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: Tap Notes
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 21300000, guid: 3c0600c2aefaf83458b02aacd4ab9fe8, type: 3}
+    - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
-      value: Throughout the level, notes will appear and move down the screen.  They should be pressed when they overlap with the conveniently shaped frames below. The more accurate you press the note, the more points you get. Listen to the beat of the song to help you time the taps.
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
@@ -1550,11 +1566,11 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 3c0600c2aefaf83458b02aacd4ab9fe8, type: 3}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: TutorialData, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: UnityEngine.Sprite, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6714882615122254114, guid: d0e55418338a8394db67c76cdf437af1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
