@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -38,8 +39,7 @@ public class GameUIController : MonoBehaviour
     private PlayableAsset[] distractionCutscenes;
     [SerializeField]
     TMP_Text Missed, Okay, Good, Great;
-    //[SerializeField]
-    //Image Meow, OutsideDistractionImage, DistractionImage;
+
 
     private PlayableDirector _director;
     private int _great, _good, _okay, _miss, _distraction;
