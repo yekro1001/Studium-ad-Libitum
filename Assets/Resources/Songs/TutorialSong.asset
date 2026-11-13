@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8c9280710c94ff4195b99cf08467a6b, type: 3}
+  m_Name: TutorialSong
+  m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
+  songName: Sunrise (Tutorial)
+  songArtist: JMHBM
+  songEvent:
+    Guid:
+      Data1: -1288273535
+      Data2: 1295736069
+      Data3: 196278957
+      Data4: 193502537
+    Path: event:/Music/Stages/TestStageTrack - JMHBM
+  mapper: Gudjon
+  map: {fileID: 4900000, guid: 1f87ce40a1741dd4fb94e3d2af101f20, type: 3}
+  mapDifficulty: 0
+  timesAndTutorials: []

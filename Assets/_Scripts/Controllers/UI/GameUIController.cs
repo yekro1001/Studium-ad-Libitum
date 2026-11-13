@@ -92,25 +92,6 @@ public class GameUIController : MonoBehaviour
         _director.Play();
     }
 
-    //public void CatShake() // todo parametrize distractions
-    //{
-    //    Meow.gameObject.SetActive(true);
-    //    Invoke("MeowOff", 1);
-    //}
-    //public void MeowOff()
-    //{
-    //    Meow.gameObject.SetActive(false);
-    //}
-    //public void OutsideDistraction()
-    //{
-    //    OutsideDistractionImage.gameObject.SetActive(true);
-    //    Invoke("HideOutsideImage", 2);
-    //}
-    //public void HideOutsideImage()
-    //{
-    //    OutsideDistractionImage.gameObject.SetActive(false);
-    //}
-
     private IEnumerator DrawGraph(float maxTime, float maxDelay)
     {
         foreach (Tuple<Note, float> noteLogs in gameController.PressLogs)
