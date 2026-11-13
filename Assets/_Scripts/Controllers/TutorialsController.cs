@@ -14,7 +14,7 @@ public class TutorialsController : MonoBehaviour
     private void Start()
     {
         timesAndTutorials = timesAndTutorials.OrderBy(pair => pair.Key).ToDictionary(pair => pair.Key, pair => pair.Value);
-        // tutorialPanel.onClose = MusicManager.Instance.Resume();
+        tutorialPanel.onClose = MusicManager.Instance.ResumeTrack;
 
         if (timesAndTutorials.Count == 0)
         {
@@ -28,7 +28,7 @@ public class TutorialsController : MonoBehaviour
     {
         if (MusicManager.Instance.currentTimeInSeconds >= _nextTime)
         {
-            // MusicManager.Instance.Pause();
+            MusicManager.Instance.PauseTrack();
             tutorialPanel.ShowPopup(timesAndTutorials[_nextTime]);
             timesAndTutorials.Remove(_nextTime);
             if (timesAndTutorials.Count > 0)
