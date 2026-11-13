@@ -22,6 +22,6 @@ MonoBehaviour:
       Data4: -1586260369
     Path: event:/Music/Stages/TestStageTrack - Swiss Alps - 1000 Handz
   mapper: Gudjon
-  map: {fileID: 4900000, guid: 51346f481a3cbf04fac2f91a6c235fc6, type: 3}
+  map: {fileID: 4900000, guid: 75ff896ab7366e7498f51d5171cf450b, type: 3}
   mapDifficulty: 0
   timesAndTutorials: []
