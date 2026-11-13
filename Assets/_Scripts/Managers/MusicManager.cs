@@ -155,6 +155,15 @@ public class MusicManager : MonoBehaviour
         }
     }
 
+    public void ResumeTrack()
+    {
+        if (!playingMusic)
+        {
+            musicEventInstance.setPaused(false);
+            playingMusic = true;
+        }
+    }
+
 
 
     //this function is used to fade in the current track over a specified time, it will start the fade in coroutine
