@@ -17,4 +17,6 @@ MonoBehaviour:
 
     Avoid pressing them to stay on track.'
   sprites:
+  - {fileID: 21300000, guid: 3c0600c2aefaf83458b02aacd4ab9fe8, type: 3}
   - {fileID: 21300000, guid: 3c4022f7fa6cf58429723a42011cc6b2, type: 3}
+  - {fileID: -1049905130231807685, guid: 6d826f7e9c9188b4c86779f442ef07eb, type: 3}
