@@ -1507,10 +1507,10 @@ MonoBehaviour:
     value: {r: 0, g: 0.78431374, b: 0, a: 1}
   missColor: {r: 1, g: 0, b: 0, a: 1}
   distractionCutscenes:
-  - {fileID: 11400000, guid: 4bfe73a61b434d548952b03344389b91, type: 2}
-  - {fileID: 11400000, guid: c02b993c377e73b40976055f445f2756, type: 2}
-  - {fileID: 11400000, guid: 33186a9d79166c940bd71872b933e8bf, type: 2}
-  - {fileID: 11400000, guid: 8c1fba831bf14d142975e56c483b744c, type: 2}
+  - {fileID: 11400000, guid: 360b681729eb80d49bd0bebdceb7978f, type: 2}
+  - {fileID: 11400000, guid: b4c1f61aae720af4db51200369861bfe, type: 2}
+  - {fileID: 11400000, guid: 55102d2d0e115874d8f76f8d02f0fd05, type: 2}
+  - {fileID: 11400000, guid: 6f18bbac96e79dd449b7ec1c71e05336, type: 2}
   Missed: {fileID: 984352106}
   Okay: {fileID: 1559217570}
   Good: {fileID: 1641665550}
