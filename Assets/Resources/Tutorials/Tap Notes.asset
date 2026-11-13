@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Tap Notes
   m_EditorClassIdentifier: Assembly-CSharp::TutorialData
   order: 0
-  content: 'Throughout the level, notes will appear and move down the screen.  They should be pressed when they overlap with the conveniently shaped frames below. The more accurate you press the note, the more points you get.
+  content: 'tap the notes to the beat of the song when they reach the frames below.
 
-    Listen to the beat of the song to help you time the taps.'
+    the more accurate you are the better your score.
+
+'
   sprites: []
