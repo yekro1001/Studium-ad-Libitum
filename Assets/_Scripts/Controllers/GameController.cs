@@ -24,7 +24,7 @@ public class GameController : MonoBehaviour
     [SerializeField]
     [Min(1)]
     private float maxFocusScoreScale;
-   public GameUIController gameUIController;
+    public GameUIController gameUIController;
 
     private SongScriptable _song;
     private int _score;

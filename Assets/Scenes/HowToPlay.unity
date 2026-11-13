@@ -408,7 +408,7 @@ MonoBehaviour:
   m_ChildControlWidth: 1
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 1
+  m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
 --- !u!1 &409745629
 GameObject:
@@ -715,6 +715,7 @@ GameObject:
   - component: {fileID: 561328659}
   - component: {fileID: 561328661}
   - component: {fileID: 561328660}
+  - component: {fileID: 561328662}
   m_Layer: 5
   m_Name: Tutorial Image
   m_TagString: Untagged
@@ -736,10 +737,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 369301673}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 384}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 351, y: -779.345}
+  m_SizeDelta: {x: 702, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &561328660
 MonoBehaviour:
@@ -779,6 +780,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 561328658}
   m_CullTransparentMesh: 1
+--- !u!114 &561328662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561328658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &586539406
 GameObject:
   m_ObjectHideFlags: 0
