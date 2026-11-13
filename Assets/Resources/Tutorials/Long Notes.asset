@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: Long Notes
   m_EditorClassIdentifier: Assembly-CSharp::TutorialData
   order: 1
-  contents:
-  - Press and hold long notes.
-  - Press and hold long notes.
-  - Release the note right at the end to get more points.
-  sprites:
-  - {fileID: 21300000, guid: 0610b948665ab7d40adac8404565b881, type: 3}
-  - {fileID: 21300000, guid: 4b742bf3d30249f4ab6c75c05731a5e7, type: 3}
-  - {fileID: 21300000, guid: ce65fc5bb6a879c4bb0d0d1771874ee5, type: 3}
+  pages:
+  - content: Press and hold long notes.
+    sprite: {fileID: 21300000, guid: 0610b948665ab7d40adac8404565b881, type: 3}
+  - content: Press and hold long notes.
+    sprite: {fileID: 21300000, guid: 4b742bf3d30249f4ab6c75c05731a5e7, type: 3}
+  - content: Release the note right at the end to get more points.
+    sprite: {fileID: 21300000, guid: ce65fc5bb6a879c4bb0d0d1771874ee5, type: 3}

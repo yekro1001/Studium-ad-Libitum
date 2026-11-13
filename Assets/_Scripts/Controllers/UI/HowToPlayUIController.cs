@@ -40,13 +40,10 @@ public class HowToPlayUIController : MonoBehaviour
         // set values
         _currentTutorial = data;
         titleText.text = data.name;
-        if (data.sprites.Length > 0)
-        {
-            SetPage(0);
-        }
+        SetPage(0);
 
         // hide unused elements
-        pageInfoContainer.gameObject.SetActive(data.sprites.Length > 0);
+        pageInfoContainer.gameObject.SetActive(data.pages.Length > 0);
     }
 
     private void PreviousPage()
@@ -62,11 +59,11 @@ public class HowToPlayUIController : MonoBehaviour
     private void SetPage(int index)
     {
         _currentIndex = index;
-        contentText.text = _currentTutorial.contents[index];
-        image.sprite = _currentTutorial.sprites[index];
-        pageText.text = $"{index + 1}/{_currentTutorial.sprites.Length}";
+        contentText.text = _currentTutorial.pages[index].content;
+        image.sprite = _currentTutorial.pages[index].sprite;
+        pageText.text = $"{index + 1}/{_currentTutorial.pages.Length}";
         previousButton.interactable = index != 0;
-        nextButton.interactable = index != _currentTutorial.sprites.Length - 1;
+        nextButton.interactable = index != _currentTutorial.pages.Length - 1;
         image.SetNativeSize();
         ReloadTutorialPanel();
     }

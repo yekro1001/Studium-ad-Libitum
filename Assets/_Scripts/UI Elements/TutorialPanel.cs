@@ -57,7 +57,7 @@ public class TutorialPanel : MonoBehaviour
         _currentIndex = index;
 
         // close panel if out of images
-        if (index >= _currentTutorial.sprites.Length && index > 0)
+        if (index >= _currentTutorial.pages.Length && index > 0)
         {
             HidePopup();
             StopAllCoroutines();
@@ -65,19 +65,19 @@ public class TutorialPanel : MonoBehaviour
             return;
         }
         // special case: one image
-        else if (_currentTutorial.sprites.Length == 1)
+        else if (_currentTutorial.pages.Length == 1)
         {
-            image.sprite = _currentTutorial.sprites[0];
+            image.sprite = _currentTutorial.pages[0].sprite;
             pageText.text = string.Empty;
         }
         else
         {
             // set image according to page
-            image.sprite = _currentTutorial.sprites[index];
-            pageText.text = $"{index + 1}/{_currentTutorial.sprites.Length}";
+            image.sprite = _currentTutorial.pages[index].sprite;
+            pageText.text = $"{index + 1}/{_currentTutorial.pages.Length}";
         }
 
-        contentText.text = _currentTutorial.contents[index];
+        contentText.text = _currentTutorial.pages[index].content;
         image.SetNativeSize();
         ReloadTutorialPanel();
     }
