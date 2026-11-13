@@ -55,7 +55,6 @@ public class TutorialPanel : MonoBehaviour
     private void SetPage(int index)
     {
         _currentIndex = index;
-        contentText.text = _currentTutorial.contents[index];
 
         // close panel if out of images
         if (index >= _currentTutorial.sprites.Length && index > 0)
@@ -78,7 +77,7 @@ public class TutorialPanel : MonoBehaviour
             pageText.text = $"{index + 1}/{_currentTutorial.sprites.Length}";
         }
 
-        // refresh spacings
+        contentText.text = _currentTutorial.contents[index];
         image.SetNativeSize();
         ReloadTutorialPanel();
     }
