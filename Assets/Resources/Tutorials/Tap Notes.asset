@@ -13,11 +13,9 @@ MonoBehaviour:
   m_Name: Tap Notes
   m_EditorClassIdentifier: Assembly-CSharp::TutorialData
   order: 0
-  content: 'tap the notes to the beat of the song when they reach the frames below.
-
-    the more accurate you are the better your score.
-
-'
+  contents:
+  - Tap the notes to the beat of the song when they reach the frames below.
+  - The more accurate you are the better your score.
   sprites:
   - {fileID: 21300000, guid: ff97bb1fb82e27d48a920cba895121ae, type: 3}
   - {fileID: 21300000, guid: b0a8d429e6b067b4cbdbea5bed83d798, type: 3}
