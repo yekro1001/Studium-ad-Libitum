@@ -18,4 +18,6 @@ MonoBehaviour:
     the more accurate you are the better your score.
 
 '
-  sprites: []
+  sprites:
+  - {fileID: 8944186449634525592, guid: 832c407e78158e34eb6c43c684577196, type: 3}
+  - {fileID: 1307100961606081855, guid: 14a94f59faf2a08418941bb971713886, type: 3}

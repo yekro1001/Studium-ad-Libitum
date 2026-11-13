@@ -10,6 +10,8 @@ public class TutorialsController : MonoBehaviour
     private PCKeybindsController pcKeybindsController;
     [SerializeField]
     private TutorialPanel tutorialPanel;
+    [SerializeField]
+    private float timePerPage;
 
     private Dictionary<float, TutorialData> _timesAndTutorials = new();
 
@@ -29,10 +31,8 @@ public class TutorialsController : MonoBehaviour
             return;
         }
 
-        // todo assign times and tutorials
-        _timesAndTutorials = _timesAndTutorials.OrderBy(pair => pair.Key).ToDictionary(pair => pair.Key, pair => pair.Value);
         tutorialPanel.onClose += pcKeybindsController.EnableKeybinds;
-        tutorialPanel.onClose += MusicManager.Instance.ResumeTrack;
+        _timesAndTutorials = _timesAndTutorials.OrderBy(pair => pair.Key).ToDictionary(pair => pair.Key, pair => pair.Value);
         _nextTime = _timesAndTutorials.First().Key;
     }
 
@@ -40,9 +40,8 @@ public class TutorialsController : MonoBehaviour
     {
         if (MusicManager.Instance.currentTimeInSeconds >= _nextTime)
         {
-            MusicManager.Instance.PauseTrack();
             pcKeybindsController.DisableKeybinds();
-            tutorialPanel.ShowPopup(_timesAndTutorials[_nextTime]);
+            tutorialPanel.ShowPopup(_timesAndTutorials[_nextTime], timePerPage);
             _timesAndTutorials.Remove(_nextTime);
             if (_timesAndTutorials.Count > 0)
             {

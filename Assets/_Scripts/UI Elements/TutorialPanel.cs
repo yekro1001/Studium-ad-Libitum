@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,11 +8,11 @@ public class TutorialPanel : MonoBehaviour
 {
     [SerializeField]
     private TMP_Text titleText, contentText, pageText;
-    [SerializeField]
-    private Button previousButton, nextButton;
 
     [SerializeField]
     private Image image;
+    [SerializeField]
+    private Slider timeSlider;
     [HideInInspector]
     public Action onClose;
 
@@ -20,18 +21,18 @@ public class TutorialPanel : MonoBehaviour
 
     private void Start()
     {
-        previousButton.onClick.AddListener(PreviousPage);
-        nextButton.onClick.AddListener(NextPage);
         ReloadTutorialPanel();
     }
 
-    public void ShowPopup(TutorialData data)
+    public void ShowPopup(TutorialData data, float timePerPage)
     {
         _currentTutorial = data;
+
         titleText.text = data.name;
         contentText.text = data.content;
         gameObject.SetActive(true);
         SetPage(0);
+        StartCoroutine(PageTimerCoroutine(timePerPage));
 
         // hide unused elements
         contentText.gameObject.SetActive(!string.IsNullOrEmpty(data.content));
@@ -44,12 +45,12 @@ public class TutorialPanel : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private void PreviousPage()
+    public void PreviousPage()
     {
         SetPage(_currentIndex - 1);
     }
 
-    private void NextPage()
+    public void NextPage()
     {
         SetPage(_currentIndex + 1);
     }
@@ -62,6 +63,7 @@ public class TutorialPanel : MonoBehaviour
         if (index >= _currentTutorial.sprites.Length && index > 0)
         {
             HidePopup();
+            StopAllCoroutines();
             onClose();
             return;
         }
@@ -70,36 +72,42 @@ public class TutorialPanel : MonoBehaviour
         if (_currentTutorial.sprites.Length == 0)
         {
             pageText.text = string.Empty;
-            nextButton.GetComponentInChildren<TMP_Text>().text = "Got it";
-
-            image.gameObject.SetActive(false);
-            previousButton.gameObject.SetActive(false);
-            ReloadTutorialPanel();
-            return;
         }
-
         // special case: one image
-        if (_currentTutorial.sprites.Length == 1)
+        else if (_currentTutorial.sprites.Length == 1)
         {
             image.sprite = _currentTutorial.sprites[0];
             pageText.text = string.Empty;
-            nextButton.GetComponentInChildren<TMP_Text>().text = "Got it";
-
-            image.gameObject.SetActive(true);
-            previousButton.gameObject.SetActive(false);
-            ReloadTutorialPanel();
-            return;
+        }
+        else
+        {
+            // set image according to page
+            image.sprite = _currentTutorial.sprites[index];
+            pageText.text = $"{index + 1}/{_currentTutorial.sprites.Length}";
         }
 
-        // set image according to page
-        image.sprite = _currentTutorial.sprites[index];
-        pageText.text = $"{index + 1}/{_currentTutorial.sprites.Length}";
-        previousButton.interactable = index != 0;
-        nextButton.GetComponentInChildren<TMP_Text>().text = (index >= _currentTutorial.sprites.Length - 1) ? "Got it" : ">";
-
-        image.gameObject.SetActive(true);
-        previousButton.gameObject.SetActive(true);
+        // refresh spacings
+        image.gameObject.SetActive(_currentTutorial.sprites.Length > 0);
         ReloadTutorialPanel();
+    }
+
+    private IEnumerator PageTimerCoroutine(float timePerPage)
+    {
+        timeSlider.value = 0;
+        timeSlider.maxValue = timePerPage;
+        float startTime = MusicManager.Instance.currentTimeInSeconds;
+        while (true)
+        {
+            float time = MusicManager.Instance.currentTimeInSeconds - startTime;
+            timeSlider.value = time;
+            if (time >= timePerPage)
+            {
+                NextPage();
+                timeSlider.value = 0;
+                startTime = MusicManager.Instance.currentTimeInSeconds;
+            }
+            yield return null;
+        }
     }
 
     private void ReloadTutorialPanel() // to prevent spacing lag
