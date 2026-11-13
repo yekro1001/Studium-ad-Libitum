@@ -25,5 +25,5 @@ MonoBehaviour:
   map: {fileID: 4900000, guid: 5554692ac378e884195a7f0945715420, type: 3}
   mapDifficulty: 2
   timesAndTutorials:
-  - key: 1
+  - key: 0.5
     value: {fileID: 11400000, guid: 9722384373cbc4145914f568bd49303a, type: 2}
