@@ -10,6 +10,8 @@ public class SettingsUIController : MonoBehaviour
     [SerializeField]
     private TMP_InputField noteFramePositionInput, noteSpeedInput;
     [SerializeField]
+    private Toggle tutorialToggle;
+    [SerializeField]
     private Transform songButtonsContainer;
     [SerializeField]
     private Button songButtonPrefab;
@@ -23,14 +25,14 @@ public class SettingsUIController : MonoBehaviour
         noteSpeedInput.text = SettingsManager.Settings.noteSpeed.ToString();
 
         // add slider listeners
-        noteFramePositionSlider.onValueChanged.AddListener((value) =>
+        noteFramePositionSlider.onValueChanged.AddListener(value =>
         {
             GameSettings settings = SettingsManager.Settings;
             settings.noteFramePosition = value;
             SettingsManager.Instance.UpdateSettings(settings);
             noteFramePositionInput.text = value.ToString();
         });
-        noteSpeedSlider.onValueChanged.AddListener((value) =>
+        noteSpeedSlider.onValueChanged.AddListener(value =>
         {
             GameSettings settings = SettingsManager.Settings;
             settings.noteSpeed = value;
@@ -39,7 +41,7 @@ public class SettingsUIController : MonoBehaviour
         });
 
         // add input listeners
-        noteFramePositionInput.onEndEdit.AddListener((value) =>
+        noteFramePositionInput.onEndEdit.AddListener(value =>
         {
             if (float.TryParse(value, out float result))
             {
@@ -54,7 +56,7 @@ public class SettingsUIController : MonoBehaviour
                 noteFramePositionInput.text = SettingsManager.Settings.noteFramePosition.ToString();
             }
         });
-        noteSpeedInput.onEndEdit.AddListener((value) =>
+        noteSpeedInput.onEndEdit.AddListener(value =>
         {
             if (float.TryParse(value, out float result))
             {
@@ -69,6 +71,21 @@ public class SettingsUIController : MonoBehaviour
                 noteSpeedInput.text = SettingsManager.Settings.noteSpeed.ToString();
             }
         });
+
+        // add toggle listeners
+        tutorialToggle.onValueChanged.AddListener(value => // todo when song overview is done, enable/disable toggle if song has tutorial
+        {
+            if (value)
+            {
+                PlayerPrefs.SetInt("includeTutorials", 1);
+            }
+            else
+            {
+                PlayerPrefs.DeleteKey("includeTutorials");
+            }
+        });
+        // reftesh toggle container because ANNOYING SPACING LAG
+        LayoutRebuilder.ForceRebuildLayoutImmediate(tutorialToggle.GetComponent<RectTransform>());
 
         // add song buttons
         foreach (SongScriptable song in Resources.LoadAll<SongScriptable>("Songs"))

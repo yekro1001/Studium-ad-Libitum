@@ -9,9 +9,9 @@ public class GameController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField]
-    private GameUIController _gameUIController;
+    private GameUIController gameUIController;
     [SerializeField]
-    private NoteTracksController _noteTracksController;
+    private NoteTracksController noteTracksController;
     [Header("Values")]
     [SerializeField]
     private Dictionary<TimingType, TimingTypeInfo> timingTimesAndPoints;
@@ -24,7 +24,6 @@ public class GameController : MonoBehaviour
     [SerializeField]
     [Min(1)]
     private float maxFocusScoreScale;
-    public GameUIController gameUIController;
 
     private SongScriptable _song;
     private int _score;
@@ -85,8 +84,7 @@ public class GameController : MonoBehaviour
         if (MusicManager.Instance.HasTrackEnded())
         {
             MusicManager.Instance.StopTrack();
-            _gameUIController.InitiateEndGameSequence();
-            Debug.Log("Game end");
+            gameUIController.InitiateEndGameSequence();
         }
     }
 
@@ -111,20 +109,16 @@ public class GameController : MonoBehaviour
                     _focusLevel += pair.Value.focusLevelGrowth;
                     _combo++;
                     _maxCombo = Mathf.Max(_maxCombo, _combo);
-                    Debug.Log(pair.Key); // todo ui
                     switch (pair.Key)
-                  {
+                    {
                         case TimingType.Ok:
-                        Debug.Log("OK");
                             gameUIController.OkayTextActive();
                             break;
                         case TimingType.Good:
-                        Debug.Log("good");
                             gameUIController.GoodTextActive();
                             break;
                         case TimingType.Great:
                             gameUIController.GreatTextActive();
-                         Debug.Log("great");
                             break;
                     }
 
@@ -134,8 +128,7 @@ public class GameController : MonoBehaviour
                     _score -= distractionScorePenalty;
                     _focusLevel -= distractionFocusDrain;
                     _combo = 0;
-                    _gameUIController.PlayDistractionCutscene();
-                    Debug.Log("Distraction"); // todo ui
+                    gameUIController.PlayDistractionCutscene();
 
                 }
                 break;
@@ -147,8 +140,7 @@ public class GameController : MonoBehaviour
             _focusLevel -= missFocusLevelDrain;
             _score -= missScorePenalty;
             _combo = 0;
-            Debug.Log("Miss"); // todo ui
-            _gameUIController.MissedTextActive();
+            gameUIController.MissedTextActive();
             
         }
 
@@ -156,7 +148,7 @@ public class GameController : MonoBehaviour
         _focusLevel = Mathf.Clamp01(_focusLevel);
 
         // update UI
-        _gameUIController.UpdateUI();
+        gameUIController.UpdateUI();
 
         return isValid;
     }

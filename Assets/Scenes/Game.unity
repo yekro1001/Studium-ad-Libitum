@@ -1246,7 +1246,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 47
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4447,13 +4447,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cf1b59a0cb389b4e87238b65d85dc92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialsController
-  timesAndTutorials:
-  - key: 3
-    value: {fileID: 11400000, guid: 9722384373cbc4145914f568bd49303a, type: 2}
-  - key: 6
-    value: {fileID: 11400000, guid: 921c23a281108cc49adc81a3e26a04c1, type: 2}
-  - key: 9
-    value: {fileID: 11400000, guid: 5475dee5a9d9db845ae94ea816b76b14, type: 2}
+  gameController: {fileID: 1743030288}
+  pcKeybindsController: {fileID: 704727903}
   tutorialPanel: {fileID: 1428350926}
 --- !u!4 &1278647304
 Transform:
@@ -5728,8 +5723,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: effab9a4346387a43a21ce265e232363, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  _gameUIController: {fileID: 516838131}
-  _noteTracksController: {fileID: 1517285661}
+  gameUIController: {fileID: 516838131}
+  noteTracksController: {fileID: 1517285661}
   timingTimesAndPoints:
   - key: 0
     value:
@@ -5755,7 +5750,6 @@ MonoBehaviour:
   distractionFocusDrain: 0.3
   defaultFocusLevel: 0.5
   maxFocusScoreScale: 2
-  gameUIController: {fileID: 516838131}
 --- !u!4 &1743030289
 Transform:
   m_ObjectHideFlags: 0

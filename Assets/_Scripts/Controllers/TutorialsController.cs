@@ -5,23 +5,35 @@ using UnityEngine;
 public class TutorialsController : MonoBehaviour
 {
     [SerializeField]
-    private Dictionary<float, TutorialData> timesAndTutorials; // todo get from song data? or make new level data????
+    private GameController gameController;
+    [SerializeField]
+    private PCKeybindsController pcKeybindsController;
     [SerializeField]
     private TutorialPanel tutorialPanel;
+
+    private Dictionary<float, TutorialData> _timesAndTutorials = new();
 
     private float _nextTime;
 
     private void Start()
     {
-        timesAndTutorials = timesAndTutorials.OrderBy(pair => pair.Key).ToDictionary(pair => pair.Key, pair => pair.Value);
-        tutorialPanel.onClose = MusicManager.Instance.ResumeTrack;
+        if (PlayerPrefs.HasKey("includeTutorials"))
+        {
+            _timesAndTutorials = new(gameController.Song.timesAndTutorials);
+            PlayerPrefs.DeleteKey("includeTutorials");
+        }
 
-        if (timesAndTutorials.Count == 0)
+        if (_timesAndTutorials.Count == 0)
         {
             gameObject.SetActive(false);
             return;
         }
-        _nextTime = timesAndTutorials.First().Key;
+
+        // todo assign times and tutorials
+        _timesAndTutorials = _timesAndTutorials.OrderBy(pair => pair.Key).ToDictionary(pair => pair.Key, pair => pair.Value);
+        tutorialPanel.onClose += pcKeybindsController.EnableKeybinds;
+        tutorialPanel.onClose += MusicManager.Instance.ResumeTrack;
+        _nextTime = _timesAndTutorials.First().Key;
     }
 
     private void Update()
@@ -29,11 +41,12 @@ public class TutorialsController : MonoBehaviour
         if (MusicManager.Instance.currentTimeInSeconds >= _nextTime)
         {
             MusicManager.Instance.PauseTrack();
-            tutorialPanel.ShowPopup(timesAndTutorials[_nextTime]);
-            timesAndTutorials.Remove(_nextTime);
-            if (timesAndTutorials.Count > 0)
+            pcKeybindsController.DisableKeybinds();
+            tutorialPanel.ShowPopup(_timesAndTutorials[_nextTime]);
+            _timesAndTutorials.Remove(_nextTime);
+            if (_timesAndTutorials.Count > 0)
             {
-                _nextTime = timesAndTutorials.First().Key;
+                _nextTime = _timesAndTutorials.First().Key;
             }
             // if no more tutorials - stop wasting resources
             else

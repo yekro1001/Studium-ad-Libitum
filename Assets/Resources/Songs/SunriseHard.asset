@@ -24,3 +24,10 @@ MonoBehaviour:
   mapper: Gudjon
   map: {fileID: 4900000, guid: 5554692ac378e884195a7f0945715420, type: 3}
   mapDifficulty: 2
+  timesAndTutorials:
+  - key: 9
+    value: {fileID: 11400000, guid: 9722384373cbc4145914f568bd49303a, type: 2}
+  - key: 11
+    value: {fileID: 11400000, guid: 5475dee5a9d9db845ae94ea816b76b14, type: 2}
+  - key: 30
+    value: {fileID: 11400000, guid: 921c23a281108cc49adc81a3e26a04c1, type: 2}

@@ -21,12 +21,28 @@ public class PCKeybindsController : MonoBehaviour
         for (int i = 1; i <= 4; i++)
         {
             int num = i;
-            void pointerDownAction(CallbackContext ctx) => ExecuteEvents.Execute(tracks[num - 1].gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerDownHandler);
-            void pointerUpAction(CallbackContext ctx) => ExecuteEvents.Execute(tracks[num - 1].gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerUpHandler);
+            void pointerDownAction(CallbackContext ctx) => ExecuteEvents.Execute(tracks[num - 1], new PointerEventData(EventSystem.current), ExecuteEvents.pointerDownHandler);
+            void pointerUpAction(CallbackContext ctx) => ExecuteEvents.Execute(tracks[num - 1], new PointerEventData(EventSystem.current), ExecuteEvents.pointerUpHandler);
             InputSystem.actions[$"Track {num}"].started += pointerDownAction;
             InputSystem.actions[$"Track {num}"].canceled += pointerUpAction;
             pointerDownFuncs[num - 1] = pointerDownAction;
             pointerUpFuncs[num - 1] = pointerUpAction;
+        }
+    }
+
+    public void DisableKeybinds()
+    {
+        for (int i = 1; i <= 4; i++)
+        {
+            InputSystem.actions[$"Track {i}"].Disable();
+        }
+    }
+
+    public void EnableKeybinds()
+    {
+        for (int i = 1; i <= 4; i++)
+        {
+            InputSystem.actions[$"Track {i}"].Enable();
         }
     }
 
