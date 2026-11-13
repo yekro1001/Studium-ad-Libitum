@@ -1,6 +1,7 @@
-using NaughtyAttributes;
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Utilities;
 using UnityEngine.UI;
 
 [Serializable]
@@ -25,7 +26,9 @@ public class CutsceneManager : MonoBehaviour
     private float frameDelay = 3f;
     private int cutsceneIndex;
     private int frameIndex;
-    private void Start()
+    private System.IDisposable eventTrigerAnyButton;
+
+private void Start()
     {
         if(instance != null && instance == this)
         {
@@ -36,9 +39,26 @@ public class CutsceneManager : MonoBehaviour
 
         cutsceneImage = transform.GetChild(0).GetComponent<Image>();
         cutsceneImage.enabled = false;
+        eventTrigerAnyButton = InputSystem.onAnyButtonPress.Call(ctrl =>SkipCutscene());
 
     }
 
+    private void SkipCutscene()
+    {
+        if (isPlayingCutscene)
+        {
+            CancelInvoke();
+            if(frameIndex < cutscene[cutsceneIndex].frames.Length - 1)
+            {
+                NextCutScene();
+            }
+            else
+            {
+                EndCutscene();
+            }
+        }
+      
+    }
     public void PlayCutscene(int cutsceneIndex)
     {
         cutsceneImage.enabled = true;
