@@ -30,7 +30,15 @@ public class Node
 [Serializable]
 public class NodeWrapper
 {
-    public List<Node> nodes;
+    public Node[] nodes;
+    public NodeWrapper(List<Node> nodeList)
+    {
+        nodes = new Node[nodeList.Count];
+        for(int i= 0; i< nodeList.Count;i++)
+        {
+            nodes[i] = nodeList[i];
+        }
+    }
 }
 public class OsuFileConvert : MonoBehaviour
 {
@@ -71,12 +79,12 @@ public class OsuFileConvert : MonoBehaviour
                     {
                         ConvertOsuObject(content[i]);
                     }
-                    NodeWrapper nodeWrapper = new NodeWrapper();
-                    nodeWrapper.nodes = nodesList;
+                    NodeWrapper nodeWrapper = new NodeWrapper(nodesList);
+                    
 
                     string fileName = Path.GetFileNameWithoutExtension(osuFilePath[k]);
-                    string json = JsonUtility.ToJson(nodeWrapper);
-                    File.WriteAllText(Application.dataPath + $"/{beatmapEndFolder}/{fileName}.txt", json);
+                    string json = JsonUtility.ToJson(nodeWrapper,true);
+                    File.WriteAllText(Application.dataPath + $"/{beatmapEndFolder}/{fileName}.Json", json);
                     Debug.Log(json);
                     Debug.Log("covert succeful");
 

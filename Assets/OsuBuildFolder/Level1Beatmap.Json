@@ -1,0 +1,447 @@
+[
+        {
+            "nodeType": 1,
+            "lane": 3,
+            "timePlacement": 0.5520000457763672
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 1.5520000457763672
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 3.3650002479553223
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 4.177000045776367
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 5.115000247955322
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 5.927000045776367
+        },
+        {
+            "nodeType": 1,
+            "lane": 3,
+            "timePlacement": 7.740000247955322
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 8.552000045776367
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 10.61500072479248
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 11.177000999450684
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 14.802000999450684
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 15.74000072479248
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 16.552000045776367
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 17.490001678466797
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 18.302000045776367
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 19.177000045776367
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 21.865001678466797
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 22.740001678466797
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 23.427001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 24.490001678466797
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 25.177001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 26.240001678466797
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 26.927001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 28.052001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 28.490001678466797
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 28.927001953125
+        },
+        {
+            "nodeType": 1,
+            "lane": 3,
+            "timePlacement": 30.240001678466797
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 30.990001678466797
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 31.740001678466797
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 32.427001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 35.9900016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 36.8650016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 37.6150016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 38.6150016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 39.302001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 40.3650016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 41.052001953125
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 42.6150016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 42.927001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 43.3650016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 43.9900016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 45.052001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 45.677001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 46.802001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 47.427001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 48.552001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 49.177001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 50.302001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 50.9900016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 52.052001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 52.7400016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 53.8650016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 54.4900016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 55.677001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 56.302001953125
+        },
+        {
+            "nodeType": 1,
+            "lane": 1,
+            "timePlacement": 57.1150016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 57.9900016784668
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 60.2400016784668
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 60.677001953125
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 63.552001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 64.177001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 64.49000549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 65.11500549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 66.177001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 66.86500549316406
+        },
+        {
+            "nodeType": 1,
+            "lane": 0,
+            "timePlacement": 67.86500549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 70.427001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 70.61500549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 71.052001953125
+        },
+        {
+            "nodeType": 1,
+            "lane": 3,
+            "timePlacement": 72.36500549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 72.927001953125
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 74.11500549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 74.74000549316406
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 75.99000549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 76.49000549316406
+        },
+        {
+            "nodeType": 1,
+            "lane": 1,
+            "timePlacement": 77.802001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 1,
+            "timePlacement": 78.24000549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 79.427001953125
+        },
+        {
+            "nodeType": 1,
+            "lane": 2,
+            "timePlacement": 80.99000549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 2,
+            "timePlacement": 81.802001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 85.36500549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 86.24000549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 86.74000549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 87.99000549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 88.927001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 3,
+            "timePlacement": 89.802001953125
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 90.24000549316406
+        },
+        {
+            "nodeType": 1,
+            "lane": 0,
+            "timePlacement": 92.49000549316406
+        },
+        {
+            "nodeType": 0,
+            "lane": 0,
+            "timePlacement": 102.86500549316406
+        }
+]
