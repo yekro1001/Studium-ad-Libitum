@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5310736234265436028}
   - component: {fileID: 3975036108334183890}
-  - component: {fileID: 4407492507051148501}
+  - component: {fileID: 4308896950868618688}
   m_Layer: 0
   m_Name: Cutscene
   m_TagString: Untagged
@@ -29,13 +29,14 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1625259135989121986}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3975036108334183890
 CanvasRenderer:
@@ -45,13 +46,128 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2002870781794392425}
   m_CullTransparentMesh: 1
---- !u!114 &4407492507051148501
+--- !u!114 &4308896950868618688
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2002870781794392425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33e40c3d40bf04643923c54ff8c1183a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneManager
+  isPlayingCutscene: 0
+  cutscene:
+  - nameOfCutscene: Prolouge
+    frames:
+    - {fileID: -3517880586719120065, guid: be72b1d927830ca4dbd76e1a085c0551, type: 3}
+    - {fileID: -2567845181909438816, guid: c98822474e819d2429adbae7c3ab9506, type: 3}
+    - {fileID: 7135264659797779279, guid: 0f976effe7ee75f499d28b3452bb043b, type: 3}
+    - {fileID: 5625545744822461773, guid: ceae3471637a9504fa7727ae2c7e2a04, type: 3}
+    - {fileID: 2200580747734336839, guid: b86b80ac92568074aafc6a5f3cc32ee9, type: 3}
+    - {fileID: -491820413726980603, guid: 5d595e0b789eaed4581497f97db2e9f1, type: 3}
+    - {fileID: 143926380142460262, guid: c69b686b38e4caf4ba677f26b08acdd0, type: 3}
+    - {fileID: 6515668740257726604, guid: bedcc2a92e58e414ca7678f7257c3243, type: 3}
+    - {fileID: 2871783265123038590, guid: 944bf5bb71bc5ab4fbf5b5607a95f8d8, type: 3}
+    - {fileID: -5538026682582320547, guid: 8a4d845703a83c143a220ece0878acaa, type: 3}
+    - {fileID: -1586272600283183547, guid: a6599ea428b76eb4d8e9dbfc60b82347, type: 3}
+    - {fileID: -4894723440735415381, guid: c989fdc03a6e3e84b8ed5c832174dfd1, type: 3}
+    - {fileID: -3963000496520162238, guid: a807ad5b924c24e4790d34c633301371, type: 3}
+    - {fileID: -721962605035250299, guid: 12e2f2615de492648936c93dc69c22f7, type: 3}
+    - {fileID: 1921132096715785735, guid: 32a997e50b7e11a4dbd82c6f239401aa, type: 3}
+    - {fileID: -59269565595131290, guid: 678bfe50d03aec848af05e2d839f92ca, type: 3}
+    - {fileID: -3388586581796669546, guid: f98da66942c240f42b4689bb0558b4a8, type: 3}
+    - {fileID: -8797113260023580413, guid: 9c08afb51416a0445b5cae56e6ff2833, type: 3}
+    - {fileID: -5126455610933464678, guid: 26568847267a0a04d98e6814f7f6fc0e, type: 3}
+    - {fileID: 5182790140854443466, guid: e4690599275b34742999d12182b1e905, type: 3}
+    - {fileID: 7530816641085339120, guid: 51d9154cde6fa6440ab82d2ec37b7248, type: 3}
+    - {fileID: -514481459132436368, guid: 7e8a88ccaf5e30442b85b72664111991, type: 3}
+  - nameOfCutscene: StartDay1
+    frames:
+    - {fileID: 1959256647016310192, guid: 6b666c08d0c915641952f3596498b879, type: 3}
+    - {fileID: 3373063153191104877, guid: 87b5a61a838e62a40b08c83a2236019b, type: 3}
+    - {fileID: 1837290227278311443, guid: 2ea549effdfb4824eb61c75f4c9ec796, type: 3}
+  - nameOfCutscene: FailedDay1
+    frames:
+    - {fileID: -2237042956660010841, guid: d93ae55ddd59b3b40af4817950b9b9ca, type: 3}
+  - nameOfCutscene: SuccesDay1
+    frames:
+    - {fileID: -2237042956660010841, guid: d93ae55ddd59b3b40af4817950b9b9ca, type: 3}
+  - nameOfCutscene: StartDay2
+    frames:
+    - {fileID: -6009437964064450970, guid: 94ee4887839bb3b429c2533c7ba9f4a7, type: 3}
+    - {fileID: -4596165474311112999, guid: c05e15fb9c9776c4d8b959295066c4f4, type: 3}
+  - nameOfCutscene: BadEnding
+    frames:
+    - {fileID: -878810334352888558, guid: c98ecefd2f0fb0a479138fa732069d05, type: 3}
+    - {fileID: 84006267857898395, guid: 9185ed791e128a244a2d6161e86ffc7b, type: 3}
+    - {fileID: 9215767806945029277, guid: 857b28b5d1450114ebd82aa1303c2470, type: 3}
+    - {fileID: 1133743651435837318, guid: b5242e11627290e44b16fa065912e19b, type: 3}
+  - nameOfCutscene: OkayEnding
+    frames:
+    - {fileID: 5211871595148590501, guid: d506d0e2648013c46a9a8438485984e8, type: 3}
+    - {fileID: 9215767806945029277, guid: 857b28b5d1450114ebd82aa1303c2470, type: 3}
+    - {fileID: 1133743651435837318, guid: b5242e11627290e44b16fa065912e19b, type: 3}
+  - nameOfCutscene: Good ending
+    frames:
+    - {fileID: -6257547252956577975, guid: 43210bf7ea305b04f97350e08ee762dd, type: 3}
+    - {fileID: 5371201184792176858, guid: f366c47b73a916f4aa6b6797baa74a96, type: 3}
+    - {fileID: 6509737202403297831, guid: c0258f4169cd46a4b9c2ea7ce5dbbe89, type: 3}
+  frameDelay: 3
+--- !u!1 &9065297763655238816
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1625259135989121986}
+  - component: {fileID: 4214432782276794591}
+  - component: {fileID: 3279015330948567578}
+  m_Layer: 0
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1625259135989121986
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9065297763655238816}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5310736234265436028}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &4214432782276794591
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9065297763655238816}
+  m_CullTransparentMesh: 1
+--- !u!114 &3279015330948567578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9065297763655238816}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
