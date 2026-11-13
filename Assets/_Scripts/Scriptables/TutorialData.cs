@@ -6,6 +6,6 @@ public class TutorialData : ScriptableObject
 {
     public int order;
     [ResizableTextArea]
-    public string content;
+    public string[] contents;
     public Sprite[] sprites;
 }

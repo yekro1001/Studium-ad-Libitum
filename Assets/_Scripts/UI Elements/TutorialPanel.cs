@@ -29,14 +29,11 @@ public class TutorialPanel : MonoBehaviour
         _currentTutorial = data;
 
         titleText.text = data.name;
-        contentText.text = data.content;
         gameObject.SetActive(true);
         SetPage(0);
         StartCoroutine(PageTimerCoroutine(timePerPage));
 
         // hide unused elements
-        contentText.gameObject.SetActive(!string.IsNullOrEmpty(data.content));
-        image.gameObject.SetActive(data.sprites.Length > 0);
         ReloadTutorialPanel();
     }
 
@@ -58,6 +55,7 @@ public class TutorialPanel : MonoBehaviour
     private void SetPage(int index)
     {
         _currentIndex = index;
+        contentText.text = _currentTutorial.contents[index];
 
         // close panel if out of images
         if (index >= _currentTutorial.sprites.Length && index > 0)
@@ -66,12 +64,6 @@ public class TutorialPanel : MonoBehaviour
             StopAllCoroutines();
             onClose();
             return;
-        }
-
-        // special case: no images
-        if (_currentTutorial.sprites.Length == 0)
-        {
-            pageText.text = string.Empty;
         }
         // special case: one image
         else if (_currentTutorial.sprites.Length == 1)
@@ -88,7 +80,6 @@ public class TutorialPanel : MonoBehaviour
 
         // refresh spacings
         image.SetNativeSize();
-        image.gameObject.SetActive(_currentTutorial.sprites.Length > 0);
         ReloadTutorialPanel();
     }
 
