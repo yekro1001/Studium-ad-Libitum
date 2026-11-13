@@ -34,6 +34,8 @@ public class MusicManager : MonoBehaviour
     [Header("PlayVariables")]
     private bool playingMusic = false;
 
+    public bool isPaused = false;
+
 
     [Header("Corutines")]
     private IEnumerator fadeIn;
@@ -83,7 +85,9 @@ public class MusicManager : MonoBehaviour
 
     private void Update()
     {
-        if(HasTrackEnded())
+
+
+            if (HasTrackEnded())
         {
             Debug.Log("Track has ended");
         }
@@ -139,6 +143,18 @@ public class MusicManager : MonoBehaviour
             playingMusic = false;
         }
     }
+
+
+
+    public void PauseTrack()
+    {
+        if (playingMusic)
+        {
+            musicEventInstance.setPaused(true);
+            playingMusic = false;
+        }
+    }
+
 
 
     //this function is used to fade in the current track over a specified time, it will start the fade in coroutine
