@@ -87,6 +87,7 @@ public class TutorialPanel : MonoBehaviour
         }
 
         // refresh spacings
+        image.SetNativeSize();
         image.gameObject.SetActive(_currentTutorial.sprites.Length > 0);
         ReloadTutorialPanel();
     }

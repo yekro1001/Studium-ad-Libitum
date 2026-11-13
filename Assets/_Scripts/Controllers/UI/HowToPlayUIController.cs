@@ -37,20 +37,24 @@ public class HowToPlayUIController : MonoBehaviour
 
     public void DisplayTutorial(TutorialData data)
     {
-        // set values
-        _currentTutorial = data;
-        titleText.text = data.name;
-        contentText.text = data.content;
-        if (data.sprites.Length > 0)
+        for (int i = 0; i < 2; i++) // for some reason running this twice fixes spacing issue
         {
-            SetPage(0);
-        }
+            // set values
+            _currentTutorial = data;
+            titleText.text = data.name;
+            contentText.text = data.content;
+            if (data.sprites.Length > 0)
+            {
+                SetPage(0);
+            }
 
-        // hide unused elements
-        contentText.gameObject.SetActive(!string.IsNullOrEmpty(data.content));
-        image.gameObject.SetActive(data.sprites.Length > 0);
-        pageInfoContainer.gameObject.SetActive(data.sprites.Length > 0);
-        ReloadTutorialPanel();
+            // hide unused elements
+            contentText.gameObject.SetActive(!string.IsNullOrEmpty(data.content));
+            image.gameObject.SetActive(data.sprites.Length > 0);
+            pageInfoContainer.gameObject.SetActive(data.sprites.Length > 0);
+            image.SetNativeSize();
+            ReloadTutorialPanel();
+        }
     }
 
     private void PreviousPage()

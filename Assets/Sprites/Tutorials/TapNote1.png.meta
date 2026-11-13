@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: 8bddff3e488bd8c41b61da87fd20dce7
+guid: ff97bb1fb82e27d48a920cba895121ae
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1453928109558594621
-    second: Long Notes Tutorial_0
-  - first:
-      213: 3397340068685696054
-    second: Long Notes Tutorial_1
-  - first:
-      213: -5255405930340551238
-    second: Long Notes Tutorial_2
+      213: 8775806549292054522
+    second: InstructionsNormal1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -57,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -134,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Long Notes Tutorial_0
+      name: InstructionsNormal1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 345
-        height: 597
+        width: 1000
+        height: 1500
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,52 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3c30ecc661c92dbe0800000000000000
-      internalID: -1453928109558594621
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Long Notes Tutorial_1
-      rect:
-        serializedVersion: 2
-        x: 367
-        y: 0
-        width: 346
-        height: 597
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 63c4637eac6c52f20800000000000000
-      internalID: 3397340068685696054
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Long Notes Tutorial_2
-      rect:
-        serializedVersion: 2
-        x: 736
-        y: 0
-        width: 344
-        height: 597
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ab5f193962c0117b0800000000000000
-      internalID: -5255405930340551238
+      spriteID: af779147f8de9c970800000000000000
+      internalID: 8775806549292054522
       vertices: []
       indices: 
       edges: []
@@ -213,9 +163,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Long Notes Tutorial_0: -1453928109558594621
-      Long Notes Tutorial_1: 3397340068685696054
-      Long Notes Tutorial_2: -5255405930340551238
+      InstructionsNormal1_0: 8775806549292054522
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

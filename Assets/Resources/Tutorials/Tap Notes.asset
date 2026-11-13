@@ -19,5 +19,5 @@ MonoBehaviour:
 
 '
   sprites:
-  - {fileID: 8944186449634525592, guid: 832c407e78158e34eb6c43c684577196, type: 3}
-  - {fileID: 1307100961606081855, guid: 14a94f59faf2a08418941bb971713886, type: 3}
+  - {fileID: 21300000, guid: ff97bb1fb82e27d48a920cba895121ae, type: 3}
+  - {fileID: 21300000, guid: b0a8d429e6b067b4cbdbea5bed83d798, type: 3}
