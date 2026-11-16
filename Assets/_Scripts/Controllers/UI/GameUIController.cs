@@ -94,8 +94,8 @@ public class GameUIController : MonoBehaviour
 
     public void PlayDistractionCutscene()
     {
-        _director.Stop();
-        _director.playableAsset = distractionCutscenes[Random.Range(0, 3)];
+       
+        _director.playableAsset = distractionCutscenes[Random.Range(0, distractionCutscenes.Length)];
         _director.Play();
     }
 

@@ -157,6 +157,7 @@ public class GameController : MonoBehaviour
             _score -= missScorePenalty;
             _combo = 0;
             gameUIController.MissedTextActive();
+            
 
             // log miss
             GameObjectTracker.Instance.Interacted($"{_song.name}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Miss").WithContextExtension($"https://{Application.identifier}/currentScore", _score);

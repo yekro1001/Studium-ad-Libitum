@@ -884,18 +884,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 389325198}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.41666666, y: 0.41666666, z: 0.41666666}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1565015780}
-  m_Father: {fileID: 1316089432}
+  m_Father: {fileID: 1649980473}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 648}
+  m_AnchoredPosition: {x: -30.374512, y: 159.56635}
+  m_SizeDelta: {x: 1152, y: 648}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &389325200
 MonoBehaviour:
@@ -1211,6 +1211,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1649980473}
     m_Modifications:
+    - target: {fileID: 499614200756151285, guid: b89168a98d5cac44a977afb8f6befbca, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 844507829676392460, guid: b89168a98d5cac44a977afb8f6befbca, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1507,8 +1511,10 @@ PlayableDirector:
   - key: {fileID: -6813892028659885594, guid: 8c1fba831bf14d142975e56c483b744c, type: 2}
     value: {fileID: 1649980474}
   - key: {fileID: -4895144501616370938, guid: c02b993c377e73b40976055f445f2756, type: 2}
-    value: {fileID: 0}
+    value: {fileID: 1649980474}
   - key: {fileID: 1725950126790447687, guid: 4bfe73a61b434d548952b03344389b91, type: 2}
+    value: {fileID: 1649980474}
+  - key: {fileID: 8350592772613661634, guid: ced47f286a095da4a91f6aa123519cd9, type: 2}
     value: {fileID: 0}
   m_ExposedReferences:
     m_References: []
@@ -4605,7 +4611,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1649980473}
-  - {fileID: 389325199}
   - {fileID: 327373252}
   - {fileID: 7160053}
   - {fileID: 848273037}
@@ -5592,6 +5597,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 479969357}
+  - {fileID: 389325199}
   m_Father: {fileID: 1316089432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &1649980474
