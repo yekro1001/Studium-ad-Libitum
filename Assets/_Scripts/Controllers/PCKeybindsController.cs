@@ -33,7 +33,11 @@ public class PCKeybindsController : MonoBehaviour
             InputSystem.actions[$"Track {num}"].RegisterAnalytics();
         }
 
-        InputSystem.actions["Click"].RegisterAnalytics(statement => statement.WithContextExtension("https://w3id.org/xapi/seriousgames/extensions/position", Mouse.current.position));
+        InputSystem.actions["Click"].RegisterAnalytics(statement => statement.WithContextExtensions(new()
+        {
+            { "https://w3id.org/xapi/seriousgames/extensions/position", Mouse.current.position },
+            { "http://activitystrea.ms/device", SystemInfo.deviceType },
+        }));
     }
 
     public void DisableKeybinds()
