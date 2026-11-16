@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using UnityEngine;
+using Xasu.HighLevel;
 using Random = UnityEngine.Random;
 
 public class GameController : MonoBehaviour
@@ -30,7 +31,9 @@ public class GameController : MonoBehaviour
     private int _combo;
     private int _maxCombo;
     private float _focusLevel;
+    private float _unscaledAccuracyPoints;
     private readonly List<Tuple<Note, float>> _pressLogs = new();
+    private bool _isGameOver;
 
     public SongScriptable Song => _song;
     public ImmutableDictionary<TimingType, TimingTypeInfo> TimingTimesAndPoints => timingTimesAndPoints.ToImmutableDictionary();
@@ -40,6 +43,7 @@ public class GameController : MonoBehaviour
     public int MaxCombo => _maxCombo;
     public float FocusLevel => _focusLevel;
     public float ScoreScale => _focusLevel * maxFocusScoreScale;
+    public float Accuracy => (_pressLogs.Count == 0) ? 0 : _unscaledAccuracyPoints / _pressLogs.Count;
     public ImmutableList<Tuple<Note, float>> PressLogs => _pressLogs.ToImmutableList();
     
     private void Awake()
@@ -81,10 +85,17 @@ public class GameController : MonoBehaviour
     private void Update()
     {
         // end level when song has played
-        if (MusicManager.Instance.HasTrackEnded())
+        if (!_isGameOver && MusicManager.Instance.HasTrackEnded())
         {
-            MusicManager.Instance.StopTrack();
+            _isGameOver = true;
             gameUIController.InitiateEndGameSequence();
+
+            // log song completion
+            CompletableTracker.Instance.Completed(_song.name).WithScoreRaw(_score).WithCompletion(true).WithResultExtensions(new()
+            {
+                { $"https://{Application.identifier}/maxCombo", _maxCombo },
+                { $"https://{Application.identifier}/accuracy", Accuracy },
+            });
         }
     }
 
@@ -109,6 +120,7 @@ public class GameController : MonoBehaviour
                     _focusLevel += pair.Value.focusLevelGrowth;
                     _combo++;
                     _maxCombo = Mathf.Max(_maxCombo, _combo);
+                    _unscaledAccuracyPoints += timingTimesAndPoints[pair.Key].percentage;
                     switch (pair.Key)
                     {
                         case TimingType.Ok:
@@ -122,6 +134,8 @@ public class GameController : MonoBehaviour
                             break;
                     }
 
+                    // log note
+                    GameObjectTracker.Instance.Interacted($"{_song.name}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse(pair.Key.ToString()).WithContextExtension($"https://{Application.identifier}/currentScore", _score);
                 }
                 else
                 {
@@ -130,6 +144,8 @@ public class GameController : MonoBehaviour
                     _combo = 0;
                     gameUIController.PlayDistractionCutscene();
 
+                    // log distraction
+                    GameObjectTracker.Instance.Interacted($"{_song.name}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Distraction").WithContextExtension($"https://{Application.identifier}/currentScore", _score);
                 }
                 break;
             }
@@ -141,7 +157,9 @@ public class GameController : MonoBehaviour
             _score -= missScorePenalty;
             _combo = 0;
             gameUIController.MissedTextActive();
-            
+
+            // log miss
+            GameObjectTracker.Instance.Interacted($"{_song.name}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Miss").WithContextExtension($"https://{Application.identifier}/currentScore", _score);
         }
 
         // clamp focus

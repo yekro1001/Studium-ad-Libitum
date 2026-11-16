@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Xasu.HighLevel;
 
 public class HowToPlayUIController : MonoBehaviour
 {
@@ -66,6 +67,9 @@ public class HowToPlayUIController : MonoBehaviour
         nextButton.interactable = index != _currentTutorial.pages.Length - 1;
         image.SetNativeSize();
         ReloadTutorialPanel();
+
+        // log tutorial selection
+        AccessibleTracker.Instance.Accessed(_currentTutorial.name).WithContextExtension($"https://{Application.identifier}/page", index);
     }
 
     public void GoToScene(string sceneName)

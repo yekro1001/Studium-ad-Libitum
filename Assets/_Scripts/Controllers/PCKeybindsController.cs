@@ -2,6 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using Xasu.HighLevel;
 using static UnityEngine.InputSystem.InputAction;
 
 public class PCKeybindsController : MonoBehaviour
@@ -27,7 +29,11 @@ public class PCKeybindsController : MonoBehaviour
             InputSystem.actions[$"Track {num}"].canceled += pointerUpAction;
             pointerDownFuncs[num - 1] = pointerDownAction;
             pointerUpFuncs[num - 1] = pointerUpAction;
+
+            InputSystem.actions[$"Track {num}"].RegisterAnalytics();
         }
+
+        InputSystem.actions["Click"].RegisterAnalytics(statement => statement.WithContextExtension("https://w3id.org/xapi/seriousgames/extensions/position", Mouse.current.position));
     }
 
     public void DisableKeybinds()
@@ -53,6 +59,8 @@ public class PCKeybindsController : MonoBehaviour
             int num = i;
             InputSystem.actions[$"Track {num}"].started -= pointerDownFuncs[num - 1];
             InputSystem.actions[$"Track {num}"].canceled -= pointerUpFuncs[num - 1];
+            InputSystem.actions[$"Track {num}"].UnregisterAnalytics();
         }
+        InputSystem.actions["Click"].UnregisterAnalytics();
     }
 }

@@ -2,6 +2,9 @@ using Newtonsoft.Json;
 using System;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using Xasu;
+using Xasu.HighLevel;
 
 public class SaveManager : MonoBehaviour
 {
@@ -25,8 +28,16 @@ public class SaveManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private void Start()
+    private async void Start()
     {
+        await XasuTracker.Instance.Init();
+
+        // log game open
+        _ = CompletableTracker.Instance.Initialized($"{Application.productName}", CompletableTracker.CompletableType.Game);
+
+        // start logging scene changes
+        SceneManager.sceneLoaded += (scene, mode) => AccessibleTracker.Instance.Accessed(scene.name, AccessibleTracker.AccessibleType.Screen);
+
         fileName = Path.Combine(Application.persistentDataPath, fileName);
         if (!File.Exists(fileName))
         {
@@ -48,8 +59,15 @@ public class SaveManager : MonoBehaviour
         }
     }
 
-    private void OnApplicationQuit()
+    private async void OnApplicationQuit()
     {
+        // log game quit
+        _ = CompletableTracker.Instance.Completed($"{Application.productName}", CompletableTracker.CompletableType.Game);
+
+        Progress<float> progress = new();
+        progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
+        await XasuTracker.Instance.Finalize(progress);
+
         SaveFile saveFile = CreateSaveFile();
         SaveSaveFile(saveFile);
     }

@@ -298,6 +298,14 @@
         "com.unity.modules.physics": "1.0.0"
       }
     },
+    "es.e-ucm.xasu": {
+      "version": "file:C:/xasu-unity",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.0.2"
+      }
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

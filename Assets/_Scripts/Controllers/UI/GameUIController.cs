@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Xasu.HighLevel;
 using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(PlayableDirector))]
@@ -57,6 +57,13 @@ public class GameUIController : MonoBehaviour
         {
             resultText.text = "Ended early";
             InitiateEndGameSequence();
+
+            // log song non-completion
+            CompletableTracker.Instance.Completed(gameController.Song.name).WithScoreRaw(gameController.Score).WithCompletion(false).WithResultExtensions(new()
+            {
+                { $"https://{Application.identifier}/maxCombo", gameController.MaxCombo },
+                { $"https://{Application.identifier}/accuracy", gameController.Accuracy },
+            });
         });
         leaveButton.onClick.AddListener(() =>
         {
@@ -77,7 +84,7 @@ public class GameUIController : MonoBehaviour
 
     public void InitiateEndGameSequence()
     {
-        float maxTime = MusicManager.Instance.currentTimeInSeconds; // todo change to total time of the song
+        float maxTime = MusicManager.Instance.currentTimeInSeconds; // todo change to total time of the song (mb)
         MusicManager.Instance.StopTrack();
 
         finalScoreText.text = $"Final Score: {gameController.Score}";
