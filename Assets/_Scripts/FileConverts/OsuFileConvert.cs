@@ -2,29 +2,30 @@ using NaughtyAttributes;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text.Json.Serialization;
 using UnityEngine;
 
 [Serializable]
 public class Node
 {
-    [JsonPropertyName(nameof(Note.type))] public NoteType nodeType;
-    [JsonPropertyName(nameof(Note.track))] public int lane;
-    [JsonPropertyName(nameof(Note.time))] public float timePlacement;
+    public NoteType type;
+    public int track;
+    public double time;
 
-    private int[] laneNumber = { 51, 153, 358, 460 };
-    public Node(NoteType nodeType, int lane, float timePlacement)
+    // private int[] laneNumber = { 51, 153, 358, 460 }; // 5 keys
+    private int[] laneNumber = { 64, 192, 320, 448 }; // 4 keys
+
+    public Node(NoteType nodeType, int lane, double timePlacement)
     {
-        this.nodeType = nodeType;
+        this.type = nodeType;
         for (int i = 0; i < laneNumber.Length; i++)
         {
             if (laneNumber[i] == lane)
             {
-                this.lane = i;
+                this.track = i;
                 break;
             }
         }
-        this.timePlacement = timePlacement;
+        this.time = timePlacement;
     }
 }
 [Serializable]
@@ -46,6 +47,9 @@ public class OsuFileConvert : MonoBehaviour
     private string osufileFolderName = "UncovertBeatmap";
     [SerializeField]
     private string beatmapEndFolder = "OsuBuildFolder";
+    [SerializeField]
+    private int timingOffset;
+
     private string osufolderPath = "UncovertBeatmap";
     private List<Node> nodesList;
 
@@ -83,7 +87,7 @@ public class OsuFileConvert : MonoBehaviour
                     
 
                     string fileName = Path.GetFileNameWithoutExtension(osuFilePath[k]);
-                    string json = JsonUtility.ToJson(nodeWrapper,true);
+                    string json = JsonUtility.ToJson(nodeWrapper, true);
                     File.WriteAllText(Application.dataPath + $"/{beatmapEndFolder}/{fileName}.Json", json);
                     Debug.Log(json);
                     Debug.Log("covert succeful");
@@ -103,10 +107,10 @@ public class OsuFileConvert : MonoBehaviour
             int laneNumber = int.Parse(textSpilt[0]);
 
             int timeAsMilisecondes = int.Parse(textSpilt[2]);
-            float timePlacement = timeAsMilisecondes * 0.001f;
+            double timePlacement = (timeAsMilisecondes - timingOffset) * 0.001;
 
             timeAsMilisecondes = int.Parse(textSpilt[5]);
-            float timePlacement2 = timeAsMilisecondes * 0.001f;
+            double timePlacement2 = (timeAsMilisecondes - timingOffset) * 0.001;
 
             if (timePlacement < timePlacement2)
             {

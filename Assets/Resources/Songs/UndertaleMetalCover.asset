@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8c9280710c94ff4195b99cf08467a6b, type: 3}
+  m_Name: UndertaleMetalCover
+  m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
+  songName: Undertale (Nirre's Metal Cover)
+  songArtist: Toby Fox
+  songEvent:
+    Guid:
+      Data1: 710788397
+      Data2: 1147918827
+      Data3: -1743193673
+      Data4: -369996537
+    Path: event:/Music/Stages/TobyFox - Undertale (Nirre's Heavy metal remix)
+  mapper: Liza
+  map: {fileID: 4900000, guid: 7047969f3e4333a4c83fb83240e4334f, type: 3}
+  mapDifficulty: 2
+  timesAndTutorials: []

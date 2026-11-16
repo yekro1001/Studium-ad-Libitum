@@ -11,8 +11,6 @@ public class GameController : MonoBehaviour
     [Header("References")]
     [SerializeField]
     private GameUIController gameUIController;
-    [SerializeField]
-    private NoteTracksController noteTracksController;
     [Header("Values")]
     [SerializeField]
     private Dictionary<TimingType, TimingTypeInfo> timingTimesAndPoints;
@@ -88,6 +86,7 @@ public class GameController : MonoBehaviour
         if (!_isGameOver && MusicManager.Instance.HasTrackEnded())
         {
             _isGameOver = true;
+            MusicManager.Instance.ResetMarker();
             gameUIController.InitiateEndGameSequence();
 
             // log song completion

@@ -150,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OsuFileConvert
   osufileFolderName: UncovertBeatmap
   beatmapEndFolder: OsuBuildFolder
+  timingOffset: 0
 --- !u!4 &1964414602
 Transform:
   m_ObjectHideFlags: 0

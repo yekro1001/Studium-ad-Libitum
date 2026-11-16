@@ -233,8 +233,10 @@ public class MusicManager : MonoBehaviour
         return timelineInfo.LastMarker == "End";
     }
 
-
-
+    public void ResetMarker()
+    {
+        timelineInfo.LastMarker = new();
+    }
 
     //This is the callback function that will be called when a beat or marker is hit in the music event (Taken fresh from the Fmod Unity api)
     [AOT.MonoPInvokeCallback(typeof(FMOD.Studio.EVENT_CALLBACK))]

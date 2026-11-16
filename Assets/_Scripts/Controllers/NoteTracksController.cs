@@ -11,7 +11,7 @@ public class NoteTracksController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField]
-    private GameController _gameController;
+    private GameController gameController;
     [SerializeField]
     private EventTrigger[] tracks;
     [SerializeField]
@@ -75,7 +75,7 @@ public class NoteTracksController : MonoBehaviour
         }
 
         // arrange notes by track and sort by time
-        foreach (IGrouping<int, Note> group in JsonConvert.DeserializeObject<Note[]>(_gameController.Song.map.text).GroupBy(note => note.track).OrderBy(group => group.Key))
+        foreach (IGrouping<int, Note> group in JsonConvert.DeserializeObject<Note[]>(gameController.Song.map.text).GroupBy(note => note.track).OrderBy(group => group.Key))
         {
             _mapByTracks[group.Key] = group.OrderBy(note => note.time).ToArray();
         }
@@ -135,9 +135,9 @@ public class NoteTracksController : MonoBehaviour
         {
             return;
         }
-        if (MusicManager.Instance.currentTimeInSeconds - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > _gameController.MaxDelay)
+        if (MusicManager.Instance.currentTimeInSeconds - _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]].time > gameController.MaxDelay)
         {
-            _gameController.RegisterNote(_mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]], float.PositiveInfinity);
+            gameController.RegisterNote(_mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]], float.PositiveInfinity);
             Note note = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
             NoteObject noteObj = FindObjectsByType<NoteObject>().First(obj => obj.note == note);
             Color newColor = noteObj.GetComponent<Image>().color;
@@ -172,13 +172,13 @@ public class NoteTracksController : MonoBehaviour
         // if no notes - register miss
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
-            _gameController.RegisterNote(new(), float.PositiveInfinity);
+            gameController.RegisterNote(new(), float.PositiveInfinity);
             return;
         }
         Note nextNote = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
 
         // if not miss - adjust note track visual part
-        if (_gameController.RegisterNote(nextNote, nextNote.time))
+        if (gameController.RegisterNote(nextNote, nextNote.time))
         {
             NoteObject noteObj = FindObjectsByType<NoteObject>().First(obj => obj.note == nextNote);
             noteObj.GetComponent<Image>().color = new();
@@ -215,13 +215,13 @@ public class NoteTracksController : MonoBehaviour
 
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
-            _gameController.RegisterNote(new(), float.PositiveInfinity);
+            gameController.RegisterNote(new(), float.PositiveInfinity);
             return;
         }
         Note nextNote = _mapByTracks[trackIndex][_nextNoteToCheck[trackIndex]];
 
         NoteObject noteObj = FindObjectsByType<NoteObject>().First(obj => obj.note == nextNote);
-        if (_gameController.RegisterNote(nextNote, nextNote.time))
+        if (gameController.RegisterNote(nextNote, nextNote.time))
         {
             noteObj.GetComponent<Image>().color = new();
             holdPanel.GetComponent<Image>().color = new();
