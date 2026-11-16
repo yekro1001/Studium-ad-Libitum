@@ -41,6 +41,11 @@ public class GameUIController : MonoBehaviour
     TMP_Text Missed, Okay, Good, Great;
 
 
+    [Header("Shader")]
+    [SerializeField]
+    private Material screenBorderMaterial;
+
+
     private PlayableDirector _director;
     private int _great, _good, _okay, _miss, _distraction;
 
@@ -70,6 +75,9 @@ public class GameUIController : MonoBehaviour
             SceneManager.LoadScene("Settings"); // todo change scene to main menu or parametrize
         });
 
+
+
+
         UpdateUI();
     }
 
@@ -79,6 +87,7 @@ public class GameUIController : MonoBehaviour
         comboText.text = $"C: {gameController.Combo}";
         maxComboText.text = $"MC: {gameController.MaxCombo}";
         focusBar.value = gameController.FocusLevel;
+        screenBorderMaterial.SetFloat("_BorderStrength", 9 * focusBar.value);
         scoreScaleText.text = $"x{gameController.ScoreScale:0.##}";
     }
 
