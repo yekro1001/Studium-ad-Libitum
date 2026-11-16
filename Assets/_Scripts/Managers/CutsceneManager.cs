@@ -41,6 +41,9 @@ private void Start()
         cutsceneImage.enabled = false;
         eventTrigerAnyButton = InputSystem.onAnyButtonPress.Call(ctrl =>SkipCutscene());
 
+        PlayCutscene(StoryManager.instance.GetCutscene());
+        
+
     }
 
     private void SkipCutscene()
@@ -84,7 +87,8 @@ private void Start()
     public void EndCutscene()
     {
         CancelInvoke();
-        cutsceneImage.enabled=false;
+        //cutsceneImage.enabled=false;
         isPlayingCutscene=false;
+        StoryManager.instance.NextScene();
     }
 }

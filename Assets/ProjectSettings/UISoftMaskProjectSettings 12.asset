@@ -13,6 +13,11 @@ ShaderVariantCollection:
       variants:
       - keywords: SOFTMASKABLE
         passType: 0
+  - first: {fileID: 4800000, guid: 2933b413a51fc4ff3a83c7ef4177ae84, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36,5 +41,6 @@ MonoBehaviour:
     m_Asset: {fileID: -5063453368430177177}
     m_RegisteredShaders:
     - {fileID: 4800000, guid: 9839189d918374a318d397a86e90aa73, type: 3}
+    - {fileID: 4800000, guid: 2933b413a51fc4ff3a83c7ef4177ae84, type: 3}
     m_ErrorOnUnregisteredVariant: 0
     m_UnregisteredVariants: []

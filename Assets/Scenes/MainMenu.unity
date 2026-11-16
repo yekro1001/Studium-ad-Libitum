@@ -1278,7 +1278,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 1358958449}
   m_OnClick:
     m_PersistentCalls:
@@ -1684,6 +1684,70 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1851544735}
   m_CullTransparentMesh: 1
+--- !u!1 &1863554972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1863554974}
+  - component: {fileID: 1863554973}
+  m_Layer: 0
+  m_Name: StoryManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1863554973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863554972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62a98065b9a3b4946a602738383a5f4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryManager
+  songOrder:
+  - song: {fileID: 0}
+    whichCutscene: 0
+  - song: {fileID: 11400000, guid: 699fbaa717179fa4d89d92fe6640e5d7, type: 2}
+    whichCutscene: 3
+  - song: {fileID: 0}
+    whichCutscene: 1
+  - song: {fileID: 11400000, guid: 8c659693563381c4a9e0a1f00f49ea9d, type: 2}
+    whichCutscene: 1
+  - song: {fileID: 0}
+    whichCutscene: 3
+  - song: {fileID: 0}
+    whichCutscene: 4
+  - song: {fileID: 11400000, guid: 9dddc085bc68b564a810c797f589a240, type: 2}
+    whichCutscene: 7
+  - song: {fileID: 0}
+    whichCutscene: 7
+  songIndex: 0
+  button: {fileID: 1358958448}
+  inStoryMode: 0
+--- !u!4 &1863554974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863554972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2279.0757, y: 658.2966, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2029445238
 GameObject:
   m_ObjectHideFlags: 0
@@ -1970,3 +2034,4 @@ SceneRoots:
   - {fileID: 332101238}
   - {fileID: 1615498594}
   - {fileID: 1500085278}
+  - {fileID: 1863554974}

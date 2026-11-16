@@ -70,9 +70,22 @@ public class GameUIController : MonoBehaviour
                 { $"https://{Application.identifier}/accuracy", gameController.Accuracy },
             });
         });
+
+        if (StoryManager.instance.inStoryMode)
+        {
+            leaveButton.GetComponentInChildren<TextMeshProUGUI>().text = "Next Song";
+        }
+
         leaveButton.onClick.AddListener(() =>
         {
-            SceneManager.LoadScene("Settings"); // todo change scene to main menu or parametrize
+            if (StoryManager.instance.inStoryMode)
+            {
+                StoryManager.instance.NextScene();
+            }
+            else
+            {
+                SceneManager.LoadScene("MainMenu"); // todo change scene to main menu or parametrize
+            }
         });
 
 

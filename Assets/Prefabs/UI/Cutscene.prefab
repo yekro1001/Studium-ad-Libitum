@@ -94,7 +94,7 @@ MonoBehaviour:
     - {fileID: -2237042956660010841, guid: d93ae55ddd59b3b40af4817950b9b9ca, type: 3}
   - nameOfCutscene: SuccesDay1
     frames:
-    - {fileID: -2237042956660010841, guid: d93ae55ddd59b3b40af4817950b9b9ca, type: 3}
+    - {fileID: -638671333915410740, guid: d8a76445848febf43a0ea63e1c72f986, type: 3}
   - nameOfCutscene: StartDay2
     frames:
     - {fileID: -6009437964064450970, guid: 94ee4887839bb3b429c2533c7ba9f4a7, type: 3}
@@ -115,7 +115,7 @@ MonoBehaviour:
     - {fileID: -6257547252956577975, guid: 43210bf7ea305b04f97350e08ee762dd, type: 3}
     - {fileID: 5371201184792176858, guid: f366c47b73a916f4aa6b6797baa74a96, type: 3}
     - {fileID: 6509737202403297831, guid: c0258f4169cd46a4b9c2ea7ce5dbbe89, type: 3}
-  frameDelay: 3
+  frameDelay: 10
 --- !u!1 &9065297763655238816
 GameObject:
   m_ObjectHideFlags: 0
