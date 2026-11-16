@@ -1109,7 +1109,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50.15
+  m_fontSize: 47
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4692,14 +4692,14 @@ RectTransform:
   - {fileID: 848273037}
   - {fileID: 645177898}
   - {fileID: 1108036031}
-  - {fileID: 601740417}
-  - {fileID: 842196602}
   - {fileID: 984352105}
   - {fileID: 1559217569}
   - {fileID: 1641665549}
   - {fileID: 2126962395}
   - {fileID: 1428350923}
   - {fileID: 1103281036}
+  - {fileID: 601740417}
+  - {fileID: 842196602}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
