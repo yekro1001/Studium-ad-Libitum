@@ -10,7 +10,11 @@ public class SaveManager : MonoBehaviour
 {
     [SerializeField]
     private string fileName = "save.json";
+    [SerializeField]
+    private bool enableXasu;
+
     public string FilePath => Path.Combine(Application.persistentDataPath, fileName);
+    public bool XasuEnabled => enableXasu;
 
     private static readonly JsonSerializerSettings _settings = new() { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
 
@@ -30,15 +34,17 @@ public class SaveManager : MonoBehaviour
 
     private async void Start()
     {
-#if !UNITY_WEBGL
-        await XasuTracker.Instance.Init();
+        if (enableXasu)
+        {
+            await XasuTracker.Instance.Init();
 
-        // log game open
-        _ = CompletableTracker.Instance.Initialized($"{Application.productName.Replace(" ","_")}", CompletableTracker.CompletableType.Game);
+            // log game open
+            _ = CompletableTracker.Instance.Initialized($"{Application.productName.Replace(" ", "_")}", CompletableTracker.CompletableType.Game).WithContextExtension("http://activitystrea.ms/device", SystemInfo.deviceType);
 
-        // start logging scene changes
-        SceneManager.sceneLoaded += (scene, mode) => AccessibleTracker.Instance.Accessed(scene.name, AccessibleTracker.AccessibleType.Screen);
-#endif
+            // start logging scene changes
+            SceneManager.sceneLoaded += (scene, mode) => AccessibleTracker.Instance.Accessed(scene.name.Replace(" ", "_"), AccessibleTracker.AccessibleType.Screen);
+        }
+
         fileName = Path.Combine(Application.persistentDataPath, fileName);
         if (!File.Exists(fileName))
         {
@@ -63,15 +69,14 @@ public class SaveManager : MonoBehaviour
     private async void OnApplicationQuit()
     {
         // log game quit
-#if !UNITY_WEBGL
-        // todo log progression
-        _ = CompletableTracker.Instance.Completed($"{Application.productName.Replace(" ","_")}", CompletableTracker.CompletableType.Game);
-#endif
-        Progress<float> progress = new();
-        progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
-#if !UNITY_WEBGL
-        await XasuTracker.Instance.Finalize(progress);
-#endif
+        if (enableXasu)
+        {
+            // todo log story progression (probably in %)
+            _ = CompletableTracker.Instance.Completed($"{Application.productName.Replace(" ","_")}", CompletableTracker.CompletableType.Game);
+        
+            Progress<float> progress = new();
+            progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
+        }
 
         SaveFile saveFile = CreateSaveFile();
         SaveSaveFile(saveFile);

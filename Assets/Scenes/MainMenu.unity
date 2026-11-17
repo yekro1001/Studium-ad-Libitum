@@ -282,6 +282,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuUIController
   quitButton: {fileID: 43841230}
+  soundForWeb:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!4 &74760358
 Transform:
   m_ObjectHideFlags: 0
@@ -1352,8 +1359,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: xasu::Xasu.XasuTracker
   AutoStart: 0
-  EnableDebugLogging: 1
-  CanLoadConfigFromURL: 1
+  EnableDebugLogging: 0
+  CanLoadConfigFromURL: 0
   processingLoopTime: 1
 --- !u!4 &1500085278
 Transform:
@@ -1400,6 +1407,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveManager
   fileName: save.json
+  enableXasu: 1
 --- !u!4 &1615498594
 Transform:
   m_ObjectHideFlags: 0
@@ -2032,6 +2040,6 @@ SceneRoots:
   - {fileID: 74760358}
   - {fileID: 696357106}
   - {fileID: 332101238}
+  - {fileID: 1863554974}
   - {fileID: 1615498594}
   - {fileID: 1500085278}
-  - {fileID: 1863554974}

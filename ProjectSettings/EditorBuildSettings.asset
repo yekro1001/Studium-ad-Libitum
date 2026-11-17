@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/XasuWarning/WarningScene.unity
+    guid: f8c07701ef708454c97eebeddf82facb
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 2fc359803c8256e4c8673e426b5196e0
   - enabled: 1

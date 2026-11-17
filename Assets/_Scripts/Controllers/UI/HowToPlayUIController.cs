@@ -69,9 +69,10 @@ public class HowToPlayUIController : MonoBehaviour
         ReloadTutorialPanel();
 
         // log tutorial selection
-#if !UNITY_WEBGL
-        AccessibleTracker.Instance.Accessed(_currentTutorial.name).WithContextExtension($"https://{Application.identifier}/page", index);
-#endif
+        if (SaveManager.Instance.XasuEnabled)
+        {
+            AccessibleTracker.Instance.Accessed(_currentTutorial.name.Replace(" ", "_")).WithContextExtension($"https://{Application.identifier}/page", index);
+        }
     }
 
     public void GoToScene(string sceneName)

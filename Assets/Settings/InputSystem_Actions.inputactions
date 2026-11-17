@@ -107,7 +107,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Track 1",
+                    "name": "Track_1",
                     "type": "Button",
                     "id": "d6699da2-a263-4581-8ddf-1f98918c1c5b",
                     "expectedControlType": "",
@@ -117,7 +117,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Track 2",
+                    "name": "Track_2",
                     "type": "Button",
                     "id": "fb5e25b3-16c4-4b30-84f0-d3266bdb0cf8",
                     "expectedControlType": "",
@@ -127,7 +127,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Track 3",
+                    "name": "Track_3",
                     "type": "Button",
                     "id": "a5dbc045-cf00-4057-9279-4584b568c2c6",
                     "expectedControlType": "",
@@ -137,7 +137,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Track 4",
+                    "name": "Track_4",
                     "type": "Button",
                     "id": "c63dbac5-ff52-4755-a2f0-d4f810b15422",
                     "expectedControlType": "",
@@ -573,7 +573,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Track 1",
+                    "action": "Track_1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -584,7 +584,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Track 2",
+                    "action": "Track_2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -595,7 +595,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Track 3",
+                    "action": "Track_3",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -606,7 +606,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Track 4",
+                    "action": "Track_4",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

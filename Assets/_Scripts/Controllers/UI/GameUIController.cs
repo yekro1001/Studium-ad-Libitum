@@ -64,14 +64,14 @@ public class GameUIController : MonoBehaviour
             InitiateEndGameSequence();
 
             // log song non-completion
-#if !UNITY_WEBGL
-            CompletableTracker.Instance.Completed(gameController.Song.name, CompletableTracker.CompletableType.Level).WithScoreRaw(gameController.Score).WithCompletion(false).WithResultExtensions(new()
+            if (SaveManager.Instance.XasuEnabled)
             {
-                { $"https://{Application.identifier}/maxCombo", gameController.MaxCombo },
-                { $"https://{Application.identifier}/accuracy", gameController.Accuracy },
-            });
-        
-#endif
+                CompletableTracker.Instance.Completed(gameController.Song.name.Replace(" ", "_"), CompletableTracker.CompletableType.Level).WithScoreRaw(gameController.Score).WithCompletion(false).WithResultExtensions(new()
+                {
+                    { $"https://{Application.identifier}/maxCombo", gameController.MaxCombo },
+                    { $"https://{Application.identifier}/accuracy", gameController.Accuracy },
+                });
+            }
         });
 
         if (StoryManager.instance.inStoryMode)
