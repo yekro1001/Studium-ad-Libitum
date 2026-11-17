@@ -22,6 +22,6 @@ MonoBehaviour:
       Data4: 193502537
     Path: event:/Music/Stages/TestStageTrack - JMHBM
   mapper: Gudjon
-  map: {fileID: 4900000, guid: 1f87ce40a1741dd4fb94e3d2af101f20, type: 3}
+  map: {fileID: 4900000, guid: 2e6c3e6e8fed5ad4db3173832a5fd552, type: 3}
   mapDifficulty: 0
   timesAndTutorials: []
