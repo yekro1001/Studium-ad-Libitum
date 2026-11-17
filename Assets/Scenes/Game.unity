@@ -5864,7 +5864,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameUIController: {fileID: 516838131}
-  noteTracksController: {fileID: 1517285661}
   timingTimesAndPoints:
   - key: 0
     value:

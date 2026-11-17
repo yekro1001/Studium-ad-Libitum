@@ -78,6 +78,11 @@ public class GameController : MonoBehaviour
 
         // sort dictionary in case timings are not in order
         timingTimesAndPoints = timingTimesAndPoints.OrderBy(pair => pair.Value.maxDelay).ToDictionary(pair => pair.Key, pair => pair.Value);
+
+        // log song start
+#if !UNITY_WEBGL
+        CompletableTracker.Instance.Initialized(gameController.Song.name, CompletableTracker.CompletableType.Level);
+#endif
     }
 
     private void Update()
@@ -90,11 +95,13 @@ public class GameController : MonoBehaviour
             gameUIController.InitiateEndGameSequence();
 
             // log song completion
+#if !UNITY_WEBGL
             CompletableTracker.Instance.Completed(_song.name).WithScoreRaw(_score).WithCompletion(true).WithResultExtensions(new()
             {
                 { $"https://{Application.identifier}/maxCombo", _maxCombo },
                 { $"https://{Application.identifier}/accuracy", Accuracy },
             });
+#endif
         }
     }
 
@@ -134,8 +141,10 @@ public class GameController : MonoBehaviour
                     }
 
                     // log note
+#if !UNITY_WEBGL
                     GameObjectTracker.Instance.Interacted($"{_song.name}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse(pair.Key.ToString()).WithContextExtension($"https://{Application.identifier}/currentScore", _score);
-                }
+#endif
+                    }
                 else
                 {
                     _score -= distractionScorePenalty;
@@ -144,8 +153,10 @@ public class GameController : MonoBehaviour
                     gameUIController.PlayDistractionCutscene();
 
                     // log distraction
+#if !UNITY_WEBGL
                     GameObjectTracker.Instance.Interacted($"{_song.name}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Distraction").WithContextExtension($"https://{Application.identifier}/currentScore", _score);
-                }
+#endif
+                    }
                 break;
             }
         }
@@ -156,11 +167,13 @@ public class GameController : MonoBehaviour
             _score -= missScorePenalty;
             _combo = 0;
             gameUIController.MissedTextActive();
-            
+
 
             // log miss
+#if !UNITY_WEBGL
             GameObjectTracker.Instance.Interacted($"{_song.name}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Miss").WithContextExtension($"https://{Application.identifier}/currentScore", _score);
-        }
+#endif
+            }
 
         // clamp focus
         _focusLevel = Mathf.Clamp01(_focusLevel);

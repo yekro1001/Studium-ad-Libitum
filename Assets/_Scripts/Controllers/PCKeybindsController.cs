@@ -30,14 +30,18 @@ public class PCKeybindsController : MonoBehaviour
             pointerDownFuncs[num - 1] = pointerDownAction;
             pointerUpFuncs[num - 1] = pointerUpAction;
 
+#if !UNITY_WEBGL
             InputSystem.actions[$"Track {num}"].RegisterAnalytics();
+#endif
         }
 
+#if !UNITY_WEBGL
         InputSystem.actions["Click"].RegisterAnalytics(statement => statement.WithContextExtensions(new()
         {
             { "https://w3id.org/xapi/seriousgames/extensions/position", Mouse.current.position },
             { "http://activitystrea.ms/device", SystemInfo.deviceType },
         }));
+#endif
     }
 
     public void DisableKeybinds()
@@ -63,8 +67,12 @@ public class PCKeybindsController : MonoBehaviour
             int num = i;
             InputSystem.actions[$"Track {num}"].started -= pointerDownFuncs[num - 1];
             InputSystem.actions[$"Track {num}"].canceled -= pointerUpFuncs[num - 1];
+#if !UNITY_WEBGL
             InputSystem.actions[$"Track {num}"].UnregisterAnalytics();
+#endif
         }
+#if !UNITY_WEBGL
         InputSystem.actions["Click"].UnregisterAnalytics();
+#endif
     }
 }

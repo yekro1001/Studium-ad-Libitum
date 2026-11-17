@@ -30,6 +30,7 @@ public class SaveManager : MonoBehaviour
 
     private async void Start()
     {
+#if !UNITY_WEBGL
         await XasuTracker.Instance.Init();
 
         // log game open
@@ -37,7 +38,7 @@ public class SaveManager : MonoBehaviour
 
         // start logging scene changes
         SceneManager.sceneLoaded += (scene, mode) => AccessibleTracker.Instance.Accessed(scene.name, AccessibleTracker.AccessibleType.Screen);
-
+#endif
         fileName = Path.Combine(Application.persistentDataPath, fileName);
         if (!File.Exists(fileName))
         {
@@ -62,11 +63,14 @@ public class SaveManager : MonoBehaviour
     private async void OnApplicationQuit()
     {
         // log game quit
+#if !UNITY_WEBGL
         _ = CompletableTracker.Instance.Completed($"{Application.productName}", CompletableTracker.CompletableType.Game);
-
+#endif
         Progress<float> progress = new();
         progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
+#if !UNITY_WEBGL
         await XasuTracker.Instance.Finalize(progress);
+#endif
 
         SaveFile saveFile = CreateSaveFile();
         SaveSaveFile(saveFile);
