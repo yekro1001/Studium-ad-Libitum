@@ -42,7 +42,7 @@ public class SaveManager : MonoBehaviour
             _ = CompletableTracker.Instance.Initialized($"{Application.productName.Replace(" ", "_")}", CompletableTracker.CompletableType.Game).WithContextExtension("http://activitystrea.ms/device", SystemInfo.deviceType);
 
             // start logging scene changes
-            SceneManager.sceneLoaded += (scene, mode) => AccessibleTracker.Instance.Accessed(scene.name.Replace(" ", "_"), AccessibleTracker.AccessibleType.Screen);
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
         fileName = Path.Combine(Application.persistentDataPath, fileName);
@@ -76,6 +76,8 @@ public class SaveManager : MonoBehaviour
         
             Progress<float> progress = new();
             progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
+
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
         SaveFile saveFile = CreateSaveFile();
@@ -121,5 +123,10 @@ public class SaveManager : MonoBehaviour
         SaveFile saveFile = new();
         SaveSaveFile(saveFile);
         ApplySaveFile(saveFile);
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        AccessibleTracker.Instance.Accessed(scene.name.Replace(" ", "_"), AccessibleTracker.AccessibleType.Screen);
     }
 }
