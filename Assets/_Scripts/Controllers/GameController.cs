@@ -81,7 +81,7 @@ public class GameController : MonoBehaviour
 
         // log song start
 #if !UNITY_WEBGL
-        CompletableTracker.Instance.Initialized(gameController.Song.name, CompletableTracker.CompletableType.Level);
+        CompletableTracker.Instance.Initialized(_song.name, CompletableTracker.CompletableType.Level);
 #endif
     }
 
