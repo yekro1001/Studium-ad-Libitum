@@ -100,3 +100,4 @@ fmod_editor.log
 /[Aa]ssets/StreamingAssets/**/*.bank
 /[Aa]ssets/StreamingAssets/**/*.bank.meta
 /[Aa]ssets/StreamingAssets/tracker_config.json
+/[Aa]ssets/StreamingAssets/tracker_config.json.meta
