@@ -12,9 +12,12 @@ public class SaveManager : MonoBehaviour
     private string fileName = "save.json";
     [SerializeField]
     private bool enableXasu;
+    [SerializeField]
+    private string identifierPlaceholder = "com.quiet-quokkas.studiom-ad-libitum"; // because identifier is null in web build
 
     public string FilePath => Path.Combine(Application.persistentDataPath, fileName);
     public bool XasuEnabled => enableXasu;
+    public string IdentifierPlaceholder => identifierPlaceholder;
 
     private static readonly JsonSerializerSettings _settings = new() { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
 

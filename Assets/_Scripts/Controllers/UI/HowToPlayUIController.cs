@@ -71,7 +71,7 @@ public class HowToPlayUIController : MonoBehaviour
         // log tutorial selection
         if (SaveManager.Instance.XasuEnabled)
         {
-            AccessibleTracker.Instance.Accessed(_currentTutorial.name.Replace(" ", "_")).WithContextExtension($"https://{Application.identifier}/page", index);
+            AccessibleTracker.Instance.Accessed(_currentTutorial.name.Replace(" ", "_")).WithContextExtension($"https://{SaveManager.Instance.IdentifierPlaceholder}/page", index);
         }
     }
 

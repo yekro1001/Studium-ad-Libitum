@@ -68,8 +68,8 @@ public class GameUIController : MonoBehaviour
             {
                 CompletableTracker.Instance.Completed(gameController.Song.name.Replace(" ", "_"), CompletableTracker.CompletableType.Level).WithScoreRaw(gameController.Score).WithCompletion(false).WithResultExtensions(new()
                 {
-                    { $"https://{Application.identifier}/maxCombo", gameController.MaxCombo },
-                    { $"https://{Application.identifier}/accuracy", gameController.Accuracy },
+                    { $"https://{SaveManager.Instance.IdentifierPlaceholder}/maxCombo", gameController.MaxCombo },
+                    { $"https://{SaveManager.Instance.IdentifierPlaceholder}/accuracy", gameController.Accuracy },
                 });
             }
         });

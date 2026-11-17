@@ -100,8 +100,8 @@ public class GameController : MonoBehaviour
             {
                 CompletableTracker.Instance.Completed(_song.name.Replace(" ", "_")).WithScoreRaw(_score).WithCompletion(true).WithResultExtensions(new()
                 {
-                    { $"https://{Application.identifier}/maxCombo", _maxCombo },
-                    { $"https://{Application.identifier}/accuracy", Accuracy },
+                    { $"https://{SaveManager.Instance.IdentifierPlaceholder}/maxCombo", _maxCombo },
+                    { $"https://{SaveManager.Instance.IdentifierPlaceholder}/accuracy", Accuracy },
                 });
             }
         }
@@ -145,7 +145,7 @@ public class GameController : MonoBehaviour
                     // log note
                     if (SaveManager.Instance.XasuEnabled)
                     {
-                        GameObjectTracker.Instance.Interacted($"{_song.name.Replace(" ", "_")}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse(pair.Key.ToString()).WithContextExtension($"https://{Application.identifier}/currentScore", _score);
+                        GameObjectTracker.Instance.Interacted($"{_song.name.Replace(" ", "_")}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse(pair.Key.ToString()).WithContextExtension($"https://{SaveManager.Instance.IdentifierPlaceholder}/currentScore", _score);
                     }
                 }
                 else
@@ -158,7 +158,7 @@ public class GameController : MonoBehaviour
                     // log distraction
                     if (SaveManager.Instance.XasuEnabled)
                     {
-                        GameObjectTracker.Instance.Interacted($"{_song.name.Replace(" ", "_")}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Distraction").WithContextExtension($"https://{Application.identifier}/currentScore", _score);
+                        GameObjectTracker.Instance.Interacted($"{_song.name.Replace(" ", "_")}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Distraction").WithContextExtension($"https://{SaveManager.Instance.IdentifierPlaceholder}/currentScore", _score);
                     }
                 }
                 break;
@@ -176,7 +176,7 @@ public class GameController : MonoBehaviour
             // log miss
             if (SaveManager.Instance.XasuEnabled)
             {
-                GameObjectTracker.Instance.Interacted($"{_song.name.Replace(" ", "_")}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Miss").WithContextExtension($"https://{Application.identifier}/currentScore", _score);
+                GameObjectTracker.Instance.Interacted($"{_song.name.Replace(" ", "_")}_note_{note.track}_{Mathf.RoundToInt(note.time * 1000)}").WithResponse("Miss").WithContextExtension($"https://{SaveManager.Instance.IdentifierPlaceholder}/currentScore", _score);
             }
         }
 
