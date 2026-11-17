@@ -34,7 +34,7 @@ public class SaveManager : MonoBehaviour
         await XasuTracker.Instance.Init();
 
         // log game open
-        _ = CompletableTracker.Instance.Initialized($"{Application.productName}", CompletableTracker.CompletableType.Game);
+        _ = CompletableTracker.Instance.Initialized($"{Application.productName.Replace(" ","_")}", CompletableTracker.CompletableType.Game);
 
         // start logging scene changes
         SceneManager.sceneLoaded += (scene, mode) => AccessibleTracker.Instance.Accessed(scene.name, AccessibleTracker.AccessibleType.Screen);
@@ -64,7 +64,8 @@ public class SaveManager : MonoBehaviour
     {
         // log game quit
 #if !UNITY_WEBGL
-        _ = CompletableTracker.Instance.Completed($"{Application.productName}", CompletableTracker.CompletableType.Game);
+        // todo log progression
+        _ = CompletableTracker.Instance.Completed($"{Application.productName.Replace(" ","_")}", CompletableTracker.CompletableType.Game);
 #endif
         Progress<float> progress = new();
         progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
