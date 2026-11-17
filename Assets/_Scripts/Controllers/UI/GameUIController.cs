@@ -100,7 +100,7 @@ public class GameUIController : MonoBehaviour
         comboText.text = $"C: {gameController.Combo}";
         maxComboText.text = $"MC: {gameController.MaxCombo}";
         focusBar.value = gameController.FocusLevel;
-        screenBorderMaterial.SetFloat("_BorderStrength", 9 * focusBar.value);
+        screenBorderMaterial.SetFloat("_BorderStrength", 14 * focusBar.value);
         scoreScaleText.text = $"x{gameController.ScoreScale:0.##}";
     }
 
