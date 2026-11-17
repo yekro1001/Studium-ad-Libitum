@@ -177,7 +177,7 @@ MonoBehaviour:
     - line: '|   bundleVersion: 0.2'
     - line: '|   preloadedAssets:'
     - line: '|   - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}'
-    - line: '|   - {fileID: 11400000, guid: 4a0aaabb8164a054ea3f8c503b8c3dd4, type: 2}'
+    - line: '|   - {fileID: 11400000, guid: aa092c2dcf6930c48a1197f2e96f7a43, type: 2}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   xboxOneDisableKinectGpuReservation: 1'
@@ -784,7 +784,7 @@ MonoBehaviour:
     - rid: 2628448751512715345
       type: {class: WebGLPlatformSettings, ns: UnityEditor.WebGL, asm: UnityEditor.WebGL.Extensions}
       data:
-        m_Development: 0
+        m_Development: 1
         m_ConnectProfiler: 0
         m_BuildWithDeepProfilingSupport: 0
         m_BuildWithCodeCoverage: 0
