@@ -7,6 +7,9 @@ public class MainMenuUIController : MonoBehaviour
     [SerializeField]
     private Button quitButton;
 
+    public FMODUnity.EventReference soundForWeb;
+
+
     private void Start()
     {
 #if UNITY_WEBGL
@@ -17,6 +20,10 @@ public class MainMenuUIController : MonoBehaviour
     public void GoToScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
+
+        // for web builds Fmod needs to be triggered to load the bank files, so we need to call this function to make sure the audio works
+        MusicManager.Instance.PlayTrack(soundForWeb);
+
     }
 
     public void LeaveGame()

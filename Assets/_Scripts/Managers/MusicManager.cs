@@ -2,9 +2,7 @@ using FMODUnity;
 using System;
 using System.Collections;
 using System.Runtime.InteropServices;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class MusicManager : MonoBehaviour
 {
