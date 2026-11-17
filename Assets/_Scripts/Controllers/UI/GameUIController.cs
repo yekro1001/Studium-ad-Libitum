@@ -64,11 +64,14 @@ public class GameUIController : MonoBehaviour
             InitiateEndGameSequence();
 
             // log song non-completion
-            CompletableTracker.Instance.Completed(gameController.Song.name).WithScoreRaw(gameController.Score).WithCompletion(false).WithResultExtensions(new()
+#if !UNITY_WEBGL
+            CompletableTracker.Instance.Completed(gameController.Song.name, CompletableTracker.CompletableType.Level).WithScoreRaw(gameController.Score).WithCompletion(false).WithResultExtensions(new()
             {
                 { $"https://{Application.identifier}/maxCombo", gameController.MaxCombo },
                 { $"https://{Application.identifier}/accuracy", gameController.Accuracy },
             });
+        
+#endif
         });
 
         if (StoryManager.instance.inStoryMode)
@@ -87,9 +90,6 @@ public class GameUIController : MonoBehaviour
                 SceneManager.LoadScene("MainMenu"); // todo change scene to main menu or parametrize
             }
         });
-
-
-
 
         UpdateUI();
     }
