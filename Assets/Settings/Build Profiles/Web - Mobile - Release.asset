@@ -177,7 +177,7 @@ MonoBehaviour:
     - line: '|   bundleVersion: 0.2.1'
     - line: '|   preloadedAssets:'
     - line: '|   - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}'
-    - line: '|   - {fileID: 11400000, guid: 6d7e41b1bf7e4b64ebbc26f24b9425b2, type: 2}'
+    - line: '|   - {fileID: 11400000, guid: e846d1171e6c3ed45a25241ddcaf04c4, type: 2}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   xboxOneDisableKinectGpuReservation: 1'
