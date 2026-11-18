@@ -13,6 +13,8 @@ public class NoteTracksController : MonoBehaviour
     [SerializeField]
     private GameController gameController;
     [SerializeField]
+    private DistractionsController distractionsController;
+    [SerializeField]
     private EventTrigger[] tracks;
     [SerializeField]
     private Transform[] noteFrames;
@@ -94,7 +96,8 @@ public class NoteTracksController : MonoBehaviour
             {
                 NoteObject noteObject = Instantiate(notePrefab, tracks[i].transform);
                 noteObject.note = _mapByTracks[i][j];
-                noteObject.controller = this;
+                noteObject.noteTracksController = this;
+                noteObject.distractionController = distractionsController;
                 if (_mapByTracks[i][j].type == NoteType.Long)
                 {
                     if (j < _mapByTracks[i].Length - 1)

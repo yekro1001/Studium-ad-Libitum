@@ -69,7 +69,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -107,5 +107,6 @@ MonoBehaviour:
     track: 0
     time: 0
     type: 0
-  controller: {fileID: 0}
+  noteTracksController: {fileID: 0}
+  distractionController: {fileID: 0}
   holdTime: 0

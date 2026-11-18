@@ -530,6 +530,60 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 191806456}
   m_CullTransparentMesh: 1
+--- !u!1 &267343865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 267343867}
+  - component: {fileID: 267343866}
+  m_Layer: 0
+  m_Name: DistractionsController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &267343866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267343865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2e20b2ccadf07c4abb51640fa6b9eea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DistractionsController
+  distractions:
+  - noteSprite: {fileID: -447190663710746459, guid: 17d40d25180ed274b9958780a6af40dc, type: 3}
+    loopingCutscene: {fileID: 0}
+    distractedCutscene: {fileID: 0}
+  - noteSprite: {fileID: 8944186449634525592, guid: 832c407e78158e34eb6c43c684577196, type: 3}
+    loopingCutscene: {fileID: 0}
+    distractedCutscene: {fileID: 0}
+  - noteSprite: {fileID: -4495608689327941874, guid: c9272035db9c22c4a8a2feb647ed6c44, type: 3}
+    loopingCutscene: {fileID: 0}
+    distractedCutscene: {fileID: 0}
+--- !u!4 &267343867
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267343865}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 676.25, y: -3226.4995, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &276889898
 GameObject:
   m_ObjectHideFlags: 0
@@ -1018,7 +1072,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50.15
+  m_fontSize: 47
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5332,6 +5386,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NoteTracksController
   gameController: {fileID: 1743030288}
+  distractionsController: {fileID: 267343866}
   tracks:
   - {fileID: 940976718}
   - {fileID: 538389805}
@@ -5355,7 +5410,7 @@ MonoBehaviour:
   - key: 0
     value: {r: 1, g: 1, b: 1, a: 1}
   - key: 2
-    value: {r: 1, g: 0, b: 0, a: 1}
+    value: {r: 1, g: 1, b: 1, a: 1}
   - key: 1
     value: {r: 1, g: 1, b: 1, a: 1}
   highlightedColor: {r: 0.9411765, g: 0.7058824, b: 0.3137255, a: 1}
@@ -6706,3 +6761,4 @@ SceneRoots:
   - {fileID: 704727904}
   - {fileID: 787559849}
   - {fileID: 1278647304}
+  - {fileID: 267343867}
