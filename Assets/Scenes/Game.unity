@@ -1109,7 +1109,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 47
+  m_fontSize: 50.15
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1604,10 +1604,10 @@ MonoBehaviour:
     value: {r: 0, g: 0.78431374, b: 0, a: 1}
   missColor: {r: 1, g: 0, b: 0, a: 1}
   distractionCutscenes:
-  - {fileID: 11400000, guid: 33186a9d79166c940bd71872b933e8bf, type: 2}
-  - {fileID: 11400000, guid: c02b993c377e73b40976055f445f2756, type: 2}
-  - {fileID: 11400000, guid: 4bfe73a61b434d548952b03344389b91, type: 2}
-  - {fileID: 11400000, guid: 8c1fba831bf14d142975e56c483b744c, type: 2}
+  - {fileID: 11400000, guid: 922be7ce5fdd04d48a452c8f78e8c0a6, type: 2}
+  - {fileID: 11400000, guid: 8bc403ee00c6ef84993d6cacfaeabc16, type: 2}
+  - {fileID: 11400000, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
+  - {fileID: 11400000, guid: 0d642bbbb07fdf24ea3470e5806417fe, type: 2}
   Missed: {fileID: 984352106}
   Okay: {fileID: 1559217570}
   Good: {fileID: 1641665550}
@@ -1637,7 +1637,7 @@ PlayableDirector:
   m_GameObject: {fileID: 516838130}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 8c1fba831bf14d142975e56c483b744c, type: 2}
+  m_PlayableAsset: {fileID: 0}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
@@ -1654,6 +1654,14 @@ PlayableDirector:
   - key: {fileID: 1725950126790447687, guid: 4bfe73a61b434d548952b03344389b91, type: 2}
     value: {fileID: 1649980474}
   - key: {fileID: 8350592772613661634, guid: ced47f286a095da4a91f6aa123519cd9, type: 2}
+    value: {fileID: 1649980474}
+  - key: {fileID: 6118911336829523148, guid: 922be7ce5fdd04d48a452c8f78e8c0a6, type: 2}
+    value: {fileID: 1649980474}
+  - key: {fileID: 735875109949563313, guid: 8bc403ee00c6ef84993d6cacfaeabc16, type: 2}
+    value: {fileID: 1649980474}
+  - key: {fileID: -8477644224346258744, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
+    value: {fileID: 1649980474}
+  - key: {fileID: -1381405936967339211, guid: 0d642bbbb07fdf24ea3470e5806417fe, type: 2}
     value: {fileID: 1649980474}
   m_ExposedReferences:
     m_References: []
