@@ -5029,7 +5029,7 @@ MonoBehaviour:
   - key: 2
     value: {r: 1, g: 0, b: 0, a: 1}
   - key: 1
-    value: {r: 1, g: 1, b: 1, a: 0.5019608}
+    value: {r: 1, g: 1, b: 1, a: 1}
   highlightedColor: {r: 0.9411765, g: 0.7058824, b: 0.3137255, a: 1}
   audioPressFeedback: {fileID: 787559848}
 --- !u!4 &1517285662
