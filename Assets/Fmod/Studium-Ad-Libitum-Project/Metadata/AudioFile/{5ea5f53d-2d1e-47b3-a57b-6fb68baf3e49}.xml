@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{5ea5f53d-2d1e-47b3-a57b-6fb68baf3e49}">
+		<property name="assetPath">
+			<value>Sfx/Player/Keyboard 1/Computers, Keyboard &amp; Mouse, PC, Fast Typing, Click, Input, Desk 01 SND133832 3.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.16663541666666667</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{6bbfa213-82b7-4bb8-ad40-fe390f9f28e1}</destination>
+		</relationship>
+	</object>
+</objects>
