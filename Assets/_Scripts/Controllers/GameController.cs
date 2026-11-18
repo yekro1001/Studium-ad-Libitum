@@ -82,6 +82,7 @@ public class GameController : MonoBehaviour
         // log song start
         if (SaveManager.Instance.XasuEnabled)
         {
+            // todo add game settings to context extension
             CompletableTracker.Instance.Initialized(_song.name.Replace(" ", "_"), CompletableTracker.CompletableType.Level);
         }
     }

@@ -23,7 +23,7 @@ public class GameUIController : MonoBehaviour
     private Button endGameButton;
     [Header("End Game UI")]
     [SerializeField]
-    private Button leaveButton;
+    private Button leaveButton, retryButton;
     [SerializeField]
     private GameObject endGamePanel, graphPanel;
     [SerializeField]
@@ -87,8 +87,14 @@ public class GameUIController : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("MainMenu"); // todo change scene to main menu or parametrize
+                SceneManager.LoadScene("MainMenu");
             }
+        });
+
+        retryButton.onClick.AddListener(() =>
+        {
+            PlayerPrefs.SetString("selectedSong", gameController.Song.name);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         });
 
         UpdateUI();
