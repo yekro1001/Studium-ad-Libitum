@@ -110,12 +110,19 @@ public class GameController : MonoBehaviour
     public bool RegisterNote(Note note, float time)
     {
         float delay = MusicManager.Instance.currentTimeInSeconds - time;
+        float absDelay = Mathf.Abs(delay);
+
+        // if track was pressed but no notes appeared before - forgive player
+        if (_pressLogs.Count == 0 && time != float.PositiveInfinity && absDelay > MaxDelay)
+        {
+            return false;
+        }
+
         if (note.type != NoteType.Distraction || time != float.PositiveInfinity)
         {
             _pressLogs.Add(new(note, -delay));
         }
 
-        float absDelay = Mathf.Abs(delay);
         bool isValid = false;
         foreach (KeyValuePair<TimingType, TimingTypeInfo> pair in timingTimesAndPoints)
         {
@@ -171,7 +178,6 @@ public class GameController : MonoBehaviour
             _score -= missScorePenalty;
             _combo = 0;
             gameUIController.MissedTextActive();
-
 
             // log miss
             if (SaveManager.Instance.XasuEnabled)

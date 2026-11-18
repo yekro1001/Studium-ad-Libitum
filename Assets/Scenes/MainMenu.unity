@@ -1407,7 +1407,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveManager
   fileName: save.json
-  enableXasu: 1
+  enableXasu: 0
   identifierPlaceholder: com.quiet-quokkas.studiom-ad-libitum
 --- !u!4 &1615498594
 Transform:

@@ -167,8 +167,6 @@ public class NoteTracksController : MonoBehaviour
         // Audio
         audioPressFeedback.PlayPressSoundEffect();
 
-
-
         // if no notes - register miss
         if (_nextNoteToCheck[trackIndex] >= _mapByTracks[trackIndex].Length)
         {
