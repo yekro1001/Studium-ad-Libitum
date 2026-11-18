@@ -127,10 +127,7 @@
 	</object>
 	<object class="SingleSound" id="{037037ef-943f-427d-b5bf-1b920b62037a}">
 		<property name="length">
-			<value>278.9650255102041</value>
-		</property>
-		<property name="timelockedOffset">
-			<value>1.09375</value>
+			<value>280.0587755102041</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{ae16265d-8aba-43b1-bec4-abed911417f4}</destination>

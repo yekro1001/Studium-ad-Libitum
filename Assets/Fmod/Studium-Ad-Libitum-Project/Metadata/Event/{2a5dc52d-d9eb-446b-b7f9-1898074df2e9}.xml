@@ -119,10 +119,7 @@
 	<object class="MixerBusPanner" id="{546ccaa9-dd83-4f8e-a627-bb8c0f516f52}" />
 	<object class="SingleSound" id="{b135dbb8-2dc1-46f1-a4ae-e29e2f145ae7}">
 		<property name="length">
-			<value>85.33879166666668</value>
-		</property>
-		<property name="timelockedOffset">
-			<value>1.0750000000000002</value>
+			<value>86.413791666666697</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{77eed2d7-d374-4789-a0cd-61532b0df9db}</destination>
@@ -172,7 +169,7 @@
 	</object>
 	<object class="NamedMarker" id="{4c59d2ea-beb8-4b16-bd10-c602a4562ff9}">
 		<property name="position">
-			<value>84.912499999999994</value>
+			<value>86.100000000000009</value>
 		</property>
 		<property name="name">
 			<value>End</value>
@@ -189,7 +186,7 @@
 			<value>0</value>
 		</property>
 		<property name="length">
-			<value>84.912499999999994</value>
+			<value>86.100000000000009</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{2d6505de-d7e4-406f-9c75-c5c013eec1c6}</destination>
