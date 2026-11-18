@@ -108,3 +108,4 @@ MonoBehaviour:
     time: 0
     type: 0
   controller: {fileID: 0}
+  holdTime: 0

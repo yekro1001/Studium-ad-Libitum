@@ -1,7 +1,9 @@
+using TMPro.EditorUtilities;
 using UnityEngine;
 using UnityEngine.UI;
-
 [RequireComponent(typeof(Image))]
+
+[RequireComponent(typeof(RectTransform))]
 public class NoteObject : MonoBehaviour
 {
     [HideInInspector]
@@ -30,6 +32,12 @@ public class NoteObject : MonoBehaviour
                 holdPanel.color = controller.NoteColors[NoteType.Long];
                 _holdPanelTransform = holdPanel.GetComponent<RectTransform>();
                 break;
+            case NoteType.Distraction:
+                BoxCollider2D collider = gameObject.AddComponent<BoxCollider2D>();
+                collider.isTrigger = true;
+                collider.size = new(262.5f, 262.5f); // todo parametrize
+                // todo assign random distraction
+                goto default;
             default:
                 GetComponent<Image>().sprite = controller.NoteSprites[note.type];
                 GetComponent<Image>().color = controller.NoteColors[note.type];
@@ -44,5 +52,17 @@ public class NoteObject : MonoBehaviour
         {
             _holdPanelTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, holdTime * SettingsManager.Settings.noteSpeed);
         }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        // todo start looping
+        Debug.Log("distraction note entered the chat");
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        // todo stop looping
+        Debug.Log("distraction note left the chat");
     }
 }
