@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{3e88e402-c343-4797-93a1-12d8afe80703}">
+		<property name="assetPath">
+			<value>Sfx/Player/Hit Distraction notes/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{6bbfa213-82b7-4bb8-ad40-fe390f9f28e1}</destination>
+		</relationship>
+	</object>
+</objects>

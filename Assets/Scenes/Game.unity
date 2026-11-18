@@ -3012,11 +3012,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioPressFeedback
   SoundEvent:
     Guid:
-      Data1: 467475465
-      Data2: 1149420517
-      Data3: -88187259
-      Data4: -190463995
-    Path: event:/SFX/Player/Player pressed track
+      Data1: -416739917
+      Data2: 1253140820
+      Data3: 634781100
+      Data4: 1191901490
+    Path: event:/SFX/Player/Player press feedback (Keyboard 1)
 --- !u!4 &787559849
 Transform:
   m_ObjectHideFlags: 0
