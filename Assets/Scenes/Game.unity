@@ -271,7 +271,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &14007710
 Transform:
   m_ObjectHideFlags: 0
@@ -697,12 +697,14 @@ PlayableDirector:
   m_GameObject: {fileID: 267343865}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 0}
+  m_PlayableAsset: {fileID: 11400000, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
   m_InitialState: 1
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
-  m_SceneBindings: []
+  m_SceneBindings:
+  - key: {fileID: -8477644224346258744, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
+    value: {fileID: 1649980474}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &276889898
@@ -1438,7 +1440,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 844507829676392460, guid: b89168a98d5cac44a977afb8f6befbca, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1672352444190207956, guid: b89168a98d5cac44a977afb8f6befbca, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 170
       objectReference: {fileID: 0}
     - target: {fileID: 1728756929268473172, guid: b89168a98d5cac44a977afb8f6befbca, type: 3}
       propertyPath: m_IsActive
