@@ -23,6 +23,7 @@ public class MainMenuUIController : MonoBehaviour
 
         // for web builds Fmod needs to be triggered to load the bank files, so we need to call this function to make sure the audio works
         MusicManager.Instance.PlayTrack(soundForWeb);
+        MusicManager.Instance.StopTrack();
 
     }
 

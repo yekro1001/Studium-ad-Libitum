@@ -1,3 +1,5 @@
+using FMOD.Studio;
+using FMODUnity;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -42,8 +44,15 @@ public class GameController : MonoBehaviour
     public float FocusLevel => _focusLevel;
     public float ScoreScale => _focusLevel * maxFocusScoreScale;
     public float Accuracy => (_pressLogs.Count == 0) ? 0 : _unscaledAccuracyPoints / _pressLogs.Count;
+    public float missMuteDuration;
     public ImmutableList<Tuple<Note, float>> PressLogs => _pressLogs.ToImmutableList();
-    
+
+
+    [Header("Fmod Events")]
+    public EventReference distractionNoteHit;
+    private EventInstance _distractionNoteHitInstance;
+
+
     private void Awake()
     {
         // set default focus
@@ -75,6 +84,9 @@ public class GameController : MonoBehaviour
     {
         // start playing the song
         MusicManager.Instance.PlayTrack(_song.songEvent);
+
+        // create fmod event instance
+        _distractionNoteHitInstance = RuntimeManager.CreateInstance(distractionNoteHit);
 
         // sort dictionary in case timings are not in order
         timingTimesAndPoints = timingTimesAndPoints.OrderBy(pair => pair.Value.maxDelay).ToDictionary(pair => pair.Key, pair => pair.Value);
@@ -137,6 +149,10 @@ public class GameController : MonoBehaviour
                     _combo++;
                     _maxCombo = Mathf.Max(_maxCombo, _combo);
                     _unscaledAccuracyPoints += timingTimesAndPoints[pair.Key].percentage;
+
+                    // audio feedback
+                    MusicManager.Instance.UnmuteTrack();
+
                     switch (pair.Key)
                     {
                         case TimingType.Ok:
@@ -163,6 +179,9 @@ public class GameController : MonoBehaviour
                     _combo = 0;
                     //gameUIController.PlayDistractionCutscene();
 
+                    // play distraction sound
+                    _distractionNoteHitInstance.start();
+
                     // log distraction
                     if (SaveManager.Instance.XasuEnabled)
                     {
@@ -179,6 +198,9 @@ public class GameController : MonoBehaviour
             _score -= missScorePenalty;
             _combo = 0;
             gameUIController.MissedTextActive();
+
+            // trigger miss sound effect
+            MusicManager.Instance.MuteTrack(missMuteDuration);
 
             // log miss
             if (SaveManager.Instance.XasuEnabled)

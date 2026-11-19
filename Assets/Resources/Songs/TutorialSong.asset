@@ -16,11 +16,11 @@ MonoBehaviour:
   songArtist: JMHBM
   songEvent:
     Guid:
-      Data1: -1288273535
-      Data2: 1295736069
-      Data3: 196278957
-      Data4: 193502537
-    Path: event:/Music/Stages/TestStageTrack - JMHBM
+      Data1: -383216720
+      Data2: 1244401247
+      Data3: -252155748
+      Data4: 1857252896
+    Path: event:/Music/Stages/Tutorial Stage
   mapper: Gudjon
   map: {fileID: 4900000, guid: 2e6c3e6e8fed5ad4db3173832a5fd552, type: 3}
   mapDifficulty: 0
