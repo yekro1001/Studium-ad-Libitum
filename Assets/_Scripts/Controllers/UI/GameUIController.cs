@@ -7,9 +7,7 @@ using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Xasu.HighLevel;
-using Random = UnityEngine.Random;
 
-[RequireComponent(typeof(PlayableDirector))]
 public class GameUIController : MonoBehaviour
 {
     [Header("Live Game UI")]
@@ -45,14 +43,7 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private Material screenBorderMaterial;
 
-
-    private PlayableDirector _director;
     private int _great, _good, _okay, _miss, _distraction;
-
-    private void Awake()
-    {
-        _director = GetComponent<PlayableDirector>();
-    }
 
     private void Start()
     {
@@ -119,12 +110,6 @@ public class GameUIController : MonoBehaviour
         endGamePanel.SetActive(true);
         StartCoroutine(DrawGraph(maxTime, gameController.MaxDelay));
     }
-
-    //public void PlayDistractionCutscene()
-    //{
-    //    _director.playableAsset = distractionCutscenes[Random.Range(0, distractionCutscenes.Length)];
-    //    _director.Play();
-    //}
 
     private IEnumerator DrawGraph(float maxTime, float maxDelay)
     {

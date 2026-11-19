@@ -1650,7 +1650,6 @@ GameObject:
   m_Component:
   - component: {fileID: 516838132}
   - component: {fileID: 516838131}
-  - component: {fileID: 516838133}
   m_Layer: 0
   m_Name: GameUIController
   m_TagString: Untagged
@@ -1723,43 +1722,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!320 &516838133
-PlayableDirector:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 516838130}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_PlayableAsset: {fileID: 0}
-  m_InitialState: 0
-  m_WrapMode: 2
-  m_DirectorUpdateMode: 1
-  m_InitialTime: 0
-  m_SceneBindings:
-  - key: {fileID: 898753645419075422, guid: 6aa0496d8ebf90548a111fc8cd362472, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: -2453789811479811688, guid: 33186a9d79166c940bd71872b933e8bf, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: -6813892028659885594, guid: 8c1fba831bf14d142975e56c483b744c, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: -4895144501616370938, guid: c02b993c377e73b40976055f445f2756, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: 1725950126790447687, guid: 4bfe73a61b434d548952b03344389b91, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: 8350592772613661634, guid: ced47f286a095da4a91f6aa123519cd9, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: 6118911336829523148, guid: 922be7ce5fdd04d48a452c8f78e8c0a6, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: 735875109949563313, guid: 8bc403ee00c6ef84993d6cacfaeabc16, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: -8477644224346258744, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
-    value: {fileID: 1649980474}
-  - key: {fileID: -1381405936967339211, guid: 0d642bbbb07fdf24ea3470e5806417fe, type: 2}
-    value: {fileID: 1649980474}
-  m_ExposedReferences:
-    m_References: []
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
