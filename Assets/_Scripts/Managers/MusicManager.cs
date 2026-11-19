@@ -163,21 +163,16 @@ public class MusicManager : MonoBehaviour
         }
     }
 
-
-    public void MuteTrack(float duration)
+    [Tooltip("volume is between 0 and 1")]
+    public void SetVolume(float volume)
     {
         if (playingMusic)
         {
-            musicEventInstance.setVolume(0f);
+            musicEventInstance.setVolume(volume);
         }
     }
-    public void UnmuteTrack()
-    {
-        if (playingMusic)
-        {
-            musicEventInstance.setVolume(1f);
-        }
-    }
+ 
+    
 
 
     //this function is used to fade in the current track over a specified time, it will start the fade in coroutine

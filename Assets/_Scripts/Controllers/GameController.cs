@@ -45,6 +45,8 @@ public class GameController : MonoBehaviour
     public float ScoreScale => _focusLevel * maxFocusScoreScale;
     public float Accuracy => (_pressLogs.Count == 0) ? 0 : _unscaledAccuracyPoints / _pressLogs.Count;
     public float missMuteDuration;
+    [Tooltip("how much to dampen the volume on miss, volume is between 0 and 1")]
+    [Range(0, 1)] public float missVolume = 0.5f;
     public ImmutableList<Tuple<Note, float>> PressLogs => _pressLogs.ToImmutableList();
 
 
@@ -151,7 +153,7 @@ public class GameController : MonoBehaviour
                     _unscaledAccuracyPoints += timingTimesAndPoints[pair.Key].percentage;
 
                     // audio feedback
-                    MusicManager.Instance.UnmuteTrack();
+                    MusicManager.Instance.SetVolume(1f);
 
                     switch (pair.Key)
                     {
@@ -200,7 +202,7 @@ public class GameController : MonoBehaviour
             gameUIController.MissedTextActive();
 
             // trigger miss sound effect
-            MusicManager.Instance.MuteTrack(missMuteDuration);
+            MusicManager.Instance.SetVolume(missVolume);
 
             // log miss
             if (SaveManager.Instance.XasuEnabled)
