@@ -1,7 +1,18 @@
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 [Serializable]
 public struct SaveFile
 {
-    public int bestScore; // todo adapt for multitude of levels
+    [SerializeField]
+    public Dictionary<MapIdentifier, int> highScores;
+
+    public static SaveFile Initial()
+    {
+        return new()
+        {
+            highScores = new()
+        };
+    }
 }

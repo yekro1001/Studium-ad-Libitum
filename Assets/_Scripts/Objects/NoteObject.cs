@@ -20,7 +20,7 @@ public class NoteObject : MonoBehaviour
 
     private void Start()
     {
-        transform.localPosition = (SettingsManager.Settings.noteSpeed * note.time + SettingsManager.Settings.noteFramePosition) * Vector3.up;
+        transform.localPosition = (SaveManager.Settings.noteSpeed * note.time + SaveManager.Settings.noteFramePosition) * Vector3.up;
         switch (note.type)
         {
             case NoteType.Long:
@@ -53,10 +53,10 @@ public class NoteObject : MonoBehaviour
 
     private void Update()
     {
-        transform.localPosition = (SettingsManager.Settings.noteSpeed * (note.time - MusicManager.Instance.currentTimeInSeconds) + SettingsManager.Settings.noteFramePosition) * Vector3.up;
+        transform.localPosition = (SaveManager.Settings.noteSpeed * (note.time - MusicManager.Instance.currentTimeInSeconds) + SaveManager.Settings.noteFramePosition) * Vector3.up;
         if (_holdPanelTransform && GetComponent<Image>().color.a > 0)
         {
-            _holdPanelTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, holdTime * SettingsManager.Settings.noteSpeed);
+            _holdPanelTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, holdTime * SaveManager.Settings.noteSpeed);
         }
     }
 

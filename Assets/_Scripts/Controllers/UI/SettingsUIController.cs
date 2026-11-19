@@ -19,24 +19,28 @@ public class SettingsUIController : MonoBehaviour
     private void Start()
     {
         // assign initial values
-        noteFramePositionSlider.value = SettingsManager.Settings.noteFramePosition;
-        noteSpeedSlider.value = SettingsManager.Settings.noteSpeed;
-        noteFramePositionInput.text = SettingsManager.Settings.noteFramePosition.ToString();
-        noteSpeedInput.text = SettingsManager.Settings.noteSpeed.ToString();
+        noteFramePositionSlider.value = SaveManager.Settings.noteFramePosition;
+        noteSpeedSlider.value = SaveManager.Settings.noteSpeed;
+        noteFramePositionInput.text = SaveManager.Settings.noteFramePosition.ToString();
+        noteSpeedInput.text = SaveManager.Settings.noteSpeed.ToString();
 
         // add slider listeners
         noteFramePositionSlider.onValueChanged.AddListener(value =>
         {
-            GameSettings settings = SettingsManager.Settings;
-            settings.noteFramePosition = value;
-            SettingsManager.Instance.UpdateSettings(settings);
+            SaveManager.Instance.UpdateSettings(settings =>
+            {
+                settings.noteFramePosition = value;
+                return settings;
+            });
             noteFramePositionInput.text = value.ToString();
         });
         noteSpeedSlider.onValueChanged.AddListener(value =>
         {
-            GameSettings settings = SettingsManager.Settings;
-            settings.noteSpeed = value;
-            SettingsManager.Instance.UpdateSettings(settings);
+            SaveManager.Instance.UpdateSettings(settings =>
+            {
+                settings.noteSpeed = value;
+                return settings;
+            });
             noteSpeedInput.text = value.ToString();
         });
 
@@ -46,14 +50,16 @@ public class SettingsUIController : MonoBehaviour
             if (float.TryParse(value, out float result))
             {
                 result = Mathf.Clamp(result, noteFramePositionSlider.minValue, noteFramePositionSlider.maxValue);
-                GameSettings settings = SettingsManager.Settings;
-                settings.noteFramePosition = result;
-                SettingsManager.Instance.UpdateSettings(settings);
+                SaveManager.Instance.UpdateSettings(settings =>
+                {
+                    settings.noteFramePosition = result;
+                    return settings;
+                });
                 noteFramePositionSlider.value = result;
             }
             else
             {
-                noteFramePositionInput.text = SettingsManager.Settings.noteFramePosition.ToString();
+                noteFramePositionInput.text = SaveManager.Settings.noteFramePosition.ToString();
             }
         });
         noteSpeedInput.onEndEdit.AddListener(value =>
@@ -61,19 +67,21 @@ public class SettingsUIController : MonoBehaviour
             if (float.TryParse(value, out float result))
             {
                 result = Mathf.Clamp(result, noteSpeedSlider.minValue, noteSpeedSlider.maxValue);
-                GameSettings settings = SettingsManager.Settings;
-                settings.noteSpeed = result;
-                SettingsManager.Instance.UpdateSettings(settings);
+                SaveManager.Instance.UpdateSettings(settings =>
+                {
+                    settings.noteSpeed = result;
+                    return settings;
+                });
                 noteSpeedSlider.value = result;
             }
             else
             {
-                noteSpeedInput.text = SettingsManager.Settings.noteSpeed.ToString();
+                noteSpeedInput.text = SaveManager.Settings.noteSpeed.ToString();
             }
         });
 
         // add toggle listeners
-        tutorialToggle.onValueChanged.AddListener(value => // todo when song overview is done, enable/disable toggle if song has tutorial
+        tutorialToggle.onValueChanged.AddListener(value =>
         {
             if (value)
             {
@@ -84,6 +92,7 @@ public class SettingsUIController : MonoBehaviour
                 PlayerPrefs.DeleteKey("includeTutorials");
             }
         });
+
         // reftesh toggle container because ANNOYING SPACING LAG
         LayoutRebuilder.ForceRebuildLayoutImmediate(tutorialToggle.GetComponent<RectTransform>());
 

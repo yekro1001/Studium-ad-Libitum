@@ -57,7 +57,7 @@ public class NoteTracksController : MonoBehaviour
         // adjust note frames height
         foreach (Transform noteFrame in noteFrames)
         {
-            noteFrame.localPosition = SettingsManager.Settings.noteFramePosition * Vector3.up;
+            noteFrame.localPosition = SaveManager.Settings.noteFramePosition * Vector3.up;
         }
 
         // assign listeners to buttons
@@ -127,7 +127,7 @@ public class NoteTracksController : MonoBehaviour
         {
             if (_currentHoldPanel[i])
             {
-                _currentHoldPanel[i].SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, (_mapByTracks[i][_nextNoteToCheck[i]].time - MusicManager.Instance.currentTimeInSeconds) * SettingsManager.Settings.noteSpeed);
+                _currentHoldPanel[i].SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, (_mapByTracks[i][_nextNoteToCheck[i]].time - MusicManager.Instance.currentTimeInSeconds) * SaveManager.Settings.noteSpeed);
             }
         }
     }

@@ -1,6 +1,5 @@
 using Newtonsoft.Json;
 using System;
-using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Xasu;
@@ -9,17 +8,19 @@ using Xasu.HighLevel;
 public class SaveManager : MonoBehaviour
 {
     [SerializeField]
-    private string fileName = "save.json";
-    [SerializeField]
     private bool enableXasu;
     [SerializeField]
     private string identifierPlaceholder = "com.quiet-quokkas.studiom-ad-libitum"; // because identifier is null in web build
 
-    public string FilePath => Path.Combine(Application.persistentDataPath, fileName);
+    private SaveFile _save;
+    private GameSettings _settings;
+
     public bool XasuEnabled => enableXasu;
     public string IdentifierPlaceholder => identifierPlaceholder;
+    public static SaveFile Save => _instance._save;
+    public static GameSettings Settings => _instance._settings;
 
-    private static readonly JsonSerializerSettings _settings = new() { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
+    private static readonly JsonSerializerSettings _serializerSettings = new() { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
 
     private static SaveManager _instance;
     public static SaveManager Instance => _instance;
@@ -33,6 +34,73 @@ public class SaveManager : MonoBehaviour
         }
         _instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // get settings
+        string settingsString = PlayerPrefs.GetString("settings", null);
+        if (!string.IsNullOrEmpty(settingsString))
+        {
+            try
+            {
+                _settings = JsonConvert.DeserializeObject<GameSettings>(settingsString);
+            }
+            catch
+            {
+                Debug.LogWarning("Settings are corrupted. Resetting...");
+                _settings = GameSettings.Default();
+            }
+        }
+        else
+        {
+            _settings = GameSettings.Default();
+        }
+
+        // set save file
+
+        string saveFileString = PlayerPrefs.GetString("save", null);
+        if (!string.IsNullOrEmpty(saveFileString))
+        {
+            try
+            {
+                _save = JsonConvert.DeserializeObject<SaveFile>(saveFileString);
+            }
+            catch
+            {
+                Debug.LogWarning("Save is corrupted. Resetting...");
+                _save = SaveFile.Initial();
+            }
+        }
+        else
+        {
+            _save = SaveFile.Initial();
+        }
+    }
+
+    public void UpdateSave(Func<SaveFile, SaveFile> updateFunc)
+    {
+        _save = updateFunc(_save);
+    }
+
+    public void UpdateSettings(Func<GameSettings, GameSettings> updateFunc)
+    {
+        _settings = updateFunc(_settings);
+    }
+
+    private void OnApplicationQuit()
+    {
+        // log game quit
+        if (enableXasu)
+        {
+            // todo log story progression (probably in %)
+            _ = CompletableTracker.Instance.Completed($"{Application.productName.Replace(" ", "_")}", CompletableTracker.CompletableType.Game);
+
+            Progress<float> progress = new();
+            progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
+
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        PlayerPrefs.SetString("settings", JsonConvert.SerializeObject(_settings));
+        PlayerPrefs.SetString("save", JsonConvert.SerializeObject(_save));
     }
 
     private async void Start()
@@ -47,85 +115,16 @@ public class SaveManager : MonoBehaviour
             // start logging scene changes
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
-
-        fileName = Path.Combine(Application.persistentDataPath, fileName);
-        if (!File.Exists(fileName))
-        {
-            File.Create(fileName).Dispose();
-            ResetSaveFile();
-        }
-        else
-        {
-            try
-            {
-                // check for corruption
-                SaveFile saveFile = LoadSaveFile();
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"Could not load save file, resetting... (details: {e.Message})");
-                ResetSaveFile();
-            }
-        }
-    }
-
-    private async void OnApplicationQuit()
-    {
-        // log game quit
-        if (enableXasu)
-        {
-            // todo log story progression (probably in %)
-            _ = CompletableTracker.Instance.Completed($"{Application.productName.Replace(" ","_")}", CompletableTracker.CompletableType.Game);
-        
-            Progress<float> progress = new();
-            progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
-
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-        }
-
-        SaveFile saveFile = CreateSaveFile();
-        SaveSaveFile(saveFile);
-    }
-
-    private void SaveSaveFile(SaveFile saveFile)
-    {
-        string json = JsonConvert.SerializeObject(saveFile, Formatting.Indented, _settings);
-        File.WriteAllText(FilePath, json);
-    }
-
-    public SaveFile LoadSaveFile()
-    {
-        string json = File.ReadAllText(FilePath);
-        return JsonConvert.DeserializeObject<SaveFile>(json);
-    }
-
-    private SaveFile CreateSaveFile()
-    {
-        SaveFile saveFile = new()
-        {
-            // todo
-        };
-        return saveFile;
-    }
-
-    private void ApplySaveFile(SaveFile saveFile)
-    {
-        try // check if save file is applicable (can be conflicts with older versions)
-        {
-            // todo
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"Could not apply save file, resetting... (details: {e.Message})");
-            ResetSaveFile();
-        }
     }
 
     public void ResetSaveFile()
     {
-        SaveFile saveFile = new();
-        SaveSaveFile(saveFile);
-        ApplySaveFile(saveFile);
+        _save = SaveFile.Initial();
+    }
+
+    public void ResetSettings()
+    {
+        _settings = GameSettings.Default();
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
