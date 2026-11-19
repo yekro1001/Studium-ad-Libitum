@@ -559,16 +559,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2e20b2ccadf07c4abb51640fa6b9eea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DistractionsController
+  animator: {fileID: 1649980474}
   distractions:
-  - noteSprite: {fileID: -447190663710746459, guid: 17d40d25180ed274b9958780a6af40dc, type: 3}
-    loopingCutscene: {fileID: 0}
-    distractedCutscene: {fileID: 0}
   - noteSprite: {fileID: 8944186449634525592, guid: 832c407e78158e34eb6c43c684577196, type: 3}
-    loopingCutscene: {fileID: 0}
-    distractedCutscene: {fileID: 0}
-  - noteSprite: {fileID: -4495608689327941874, guid: c9272035db9c22c4a8a2feb647ed6c44, type: 3}
-    loopingCutscene: {fileID: 0}
-    distractedCutscene: {fileID: 0}
+    loopingCutscene: {fileID: 11400000, guid: 0d642bbbb07fdf24ea3470e5806417fe, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: 1610c889daab71643afec055a7604aa9, type: 2}
+  directorPrefab: {fileID: 4047924670473579858, guid: d15882edee539234a873a887e6e31e46, type: 3}
 --- !u!4 &267343867
 Transform:
   m_ObjectHideFlags: 0
@@ -1701,7 +1697,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 1, g: 0.64705884, b: 0, a: 0}
+  m_BackGroundColor: {r: 0.9725491, g: 0.93725497, b: 0.909804, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -3765,7 +3761,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -5593,7 +5589,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -5842,7 +5838,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -6549,7 +6545,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:

@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,7 @@ public class NoteObject : MonoBehaviour
     public float holdTime;
 
     private RectTransform _holdPanelTransform;
-    private DistractionInfo _distractionInfo;
+    private int _distractionInfoIndex;
 
     private void Start()
     {
@@ -38,8 +39,9 @@ public class NoteObject : MonoBehaviour
                 BoxCollider2D collider = gameObject.AddComponent<BoxCollider2D>();
                 collider.isTrigger = true;
                 collider.size = new(262.5f, 262.5f); // todo parametrize
-                _distractionInfo = distractionController.GetRandom();
-                GetComponent<Image>().sprite = _distractionInfo.noteSprite;
+                ImmutableArray<DistractionInfo> distractionsArray = distractionController.Distractions;
+                _distractionInfoIndex = Random.Range(0, distractionsArray.Length);
+                GetComponent<Image>().sprite = distractionsArray[_distractionInfoIndex].noteSprite;
                 GetComponent<Image>().color = noteTracksController.NoteColors[note.type];
                 break;
             default:
@@ -60,22 +62,16 @@ public class NoteObject : MonoBehaviour
 
     public void PlayDistraction()
     {
-        if (note.type != NoteType.Distraction)
-        {
-            return;
-        }
-        // todo play distracted cutscene
+        distractionController.PlayCutscene(_distractionInfoIndex, false);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // todo start looping
-        Debug.Log($"distraction {_distractionInfo.noteSprite.name} note entered the chat");
+        distractionController.PlayCutscene(_distractionInfoIndex, true);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        // todo stop looping
-        Debug.Log($"distraction {_distractionInfo.noteSprite.name} note left the chat");
+        distractionController.StopLoopingCutscene(_distractionInfoIndex);
     }
 }

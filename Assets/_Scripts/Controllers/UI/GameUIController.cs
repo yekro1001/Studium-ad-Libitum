@@ -120,11 +120,11 @@ public class GameUIController : MonoBehaviour
         StartCoroutine(DrawGraph(maxTime, gameController.MaxDelay));
     }
 
-    public void PlayDistractionCutscene()
-    {
-        _director.playableAsset = distractionCutscenes[Random.Range(0, distractionCutscenes.Length)];
-        _director.Play();
-    }
+    //public void PlayDistractionCutscene()
+    //{
+    //    _director.playableAsset = distractionCutscenes[Random.Range(0, distractionCutscenes.Length)];
+    //    _director.Play();
+    //}
 
     private IEnumerator DrawGraph(float maxTime, float maxDelay)
     {

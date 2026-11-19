@@ -161,7 +161,7 @@ public class GameController : MonoBehaviour
                     _score -= distractionScorePenalty;
                     _focusLevel -= distractionFocusDrain;
                     _combo = 0;
-                    gameUIController.PlayDistractionCutscene();
+                    //gameUIController.PlayDistractionCutscene();
 
                     // log distraction
                     if (SaveManager.Instance.XasuEnabled)
