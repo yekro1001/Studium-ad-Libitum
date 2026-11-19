@@ -153,7 +153,7 @@ public class GameController : MonoBehaviour
                     _unscaledAccuracyPoints += timingTimesAndPoints[pair.Key].percentage;
 
                     // audio feedback
-                    MusicManager.Instance.SetVolume(1f);
+                    //MusicManager.Instance.SetVolume(1f);
 
                     switch (pair.Key)
                     {
@@ -202,7 +202,7 @@ public class GameController : MonoBehaviour
             gameUIController.MissedTextActive();
 
             // trigger miss sound effect
-            MusicManager.Instance.SetVolume(missVolume);
+            //MusicManager.Instance.SetVolume(missVolume);
 
             // log miss
             if (SaveManager.Instance.XasuEnabled)
