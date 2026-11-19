@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{dc4da6e0-87b5-427d-9393-d18ec064c319}">
 		<property name="assetPath">
-			<value>Music/TestStage/1000 Handz - Swiss Alps.mp3</value>
+			<value>Music/Stages/1000 Handz - Swiss Alps.mp3</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>

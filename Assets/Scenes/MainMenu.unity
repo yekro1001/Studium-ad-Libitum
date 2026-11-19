@@ -284,11 +284,11 @@ MonoBehaviour:
   quitButton: {fileID: 43841230}
   soundForWeb:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -271843718
+      Data2: 1277514954
+      Data3: -189035904
+      Data4: 1031825056
+    Path: event:/Music/Stages/Day 2 - Night ride, Joshua Moses
 --- !u!4 &74760358
 Transform:
   m_ObjectHideFlags: 0

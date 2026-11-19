@@ -6762,6 +6762,7 @@ MonoBehaviour:
   distractionFocusDrain: 0.3
   defaultFocusLevel: 0.5
   maxFocusScoreScale: 2
+  missMuteDuration: 1
   distractionNoteHit:
     Guid:
       Data1: -454159427

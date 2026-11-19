@@ -39,6 +39,7 @@ public class MusicManager : MonoBehaviour
     private IEnumerator fadeIn;
     private IEnumerator fadeOut;
 
+
     private static MusicManager _instance;
     public static MusicManager Instance => _instance;
 
@@ -162,6 +163,21 @@ public class MusicManager : MonoBehaviour
         }
     }
 
+
+    public void MuteTrack(float duration)
+    {
+        if (playingMusic)
+        {
+            musicEventInstance.setVolume(0f);
+        }
+    }
+    public void UnmuteTrack()
+    {
+        if (playingMusic)
+        {
+            musicEventInstance.setVolume(1f);
+        }
+    }
 
 
     //this function is used to fade in the current track over a specified time, it will start the fade in coroutine

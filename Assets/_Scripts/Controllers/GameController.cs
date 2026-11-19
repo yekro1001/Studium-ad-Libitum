@@ -44,6 +44,7 @@ public class GameController : MonoBehaviour
     public float FocusLevel => _focusLevel;
     public float ScoreScale => _focusLevel * maxFocusScoreScale;
     public float Accuracy => (_pressLogs.Count == 0) ? 0 : _unscaledAccuracyPoints / _pressLogs.Count;
+    public float missMuteDuration;
     public ImmutableList<Tuple<Note, float>> PressLogs => _pressLogs.ToImmutableList();
 
 
@@ -148,6 +149,10 @@ public class GameController : MonoBehaviour
                     _combo++;
                     _maxCombo = Mathf.Max(_maxCombo, _combo);
                     _unscaledAccuracyPoints += timingTimesAndPoints[pair.Key].percentage;
+
+                    // audio feedback
+                    MusicManager.Instance.UnmuteTrack();
+
                     switch (pair.Key)
                     {
                         case TimingType.Ok:
@@ -193,6 +198,9 @@ public class GameController : MonoBehaviour
             _score -= missScorePenalty;
             _combo = 0;
             gameUIController.MissedTextActive();
+
+            // trigger miss sound effect
+            MusicManager.Instance.MuteTrack(missMuteDuration);
 
             // log miss
             if (SaveManager.Instance.XasuEnabled)
