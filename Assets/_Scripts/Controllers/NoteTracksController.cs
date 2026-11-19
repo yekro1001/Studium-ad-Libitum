@@ -196,6 +196,12 @@ public class NoteTracksController : MonoBehaviour
             {
                 noteObj.transform.GetChild(0).GetComponent<Image>().color = new();
             }
+
+            // if distraction note - play cutscene
+            if (noteObj.note.type == NoteType.Distraction)
+            {
+                noteObj.PlayDistraction();
+            }
         }
 
 

@@ -179,7 +179,7 @@ public class GameController : MonoBehaviour
                     _score -= distractionScorePenalty;
                     _focusLevel -= distractionFocusDrain;
                     _combo = 0;
-                    gameUIController.PlayDistractionCutscene();
+                    //gameUIController.PlayDistractionCutscene();
 
                     // play distraction sound
                     _distractionNoteHitInstance.start();
