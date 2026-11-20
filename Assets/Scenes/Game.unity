@@ -672,7 +672,6 @@ MonoBehaviour:
   - noteSprite: {fileID: 8944186449634525592, guid: 832c407e78158e34eb6c43c684577196, type: 3}
     loopingCutscene: {fileID: 11400000, guid: 0d642bbbb07fdf24ea3470e5806417fe, type: 2}
     distractedCutscene: {fileID: 11400000, guid: 1610c889daab71643afec055a7604aa9, type: 2}
-  directorPrefab: {fileID: 4047924670473579858, guid: d15882edee539234a873a887e6e31e46, type: 3}
 --- !u!4 &267343867
 Transform:
   m_ObjectHideFlags: 0
@@ -1703,11 +1702,6 @@ MonoBehaviour:
   - key: 1
     value: {r: 0, g: 0.78431374, b: 0, a: 1}
   missColor: {r: 1, g: 0, b: 0, a: 1}
-  distractionCutscenes:
-  - {fileID: 11400000, guid: 922be7ce5fdd04d48a452c8f78e8c0a6, type: 2}
-  - {fileID: 11400000, guid: 8bc403ee00c6ef84993d6cacfaeabc16, type: 2}
-  - {fileID: 11400000, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
-  - {fileID: 11400000, guid: 0d642bbbb07fdf24ea3470e5806417fe, type: 2}
   Missed: {fileID: 984352106}
   Okay: {fileID: 1559217570}
   Good: {fileID: 1641665550}
@@ -5954,19 +5948,20 @@ MonoBehaviour:
   holdPanelPrefab: {fileID: 3869161871178928348, guid: 5342c47476de2984595db4346218172f, type: 3}
   noteSprites:
   - key: 0
-    value: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+    value: {fileID: 21300000, guid: b6bfa201be7596248831de744f712655, type: 3}
   - key: 1
-    value: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+    value: {fileID: 21300000, guid: 1efb20bc2e1316b4eaa1b47f36852f0d, type: 3}
   - key: 2
-    value: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+    value: {fileID: 21300000, guid: bfe1c4d6f6615a048b79e2d490be09e8, type: 3}
   noteColors:
   - key: 0
     value: {r: 1, g: 1, b: 1, a: 1}
   - key: 2
-    value: {r: 1, g: 1, b: 1, a: 1}
+    value: {r: 1, g: 0.74509805, b: 0.3019608, a: 1}
   - key: 1
     value: {r: 1, g: 1, b: 1, a: 1}
-  highlightedColor: {r: 0.9411765, g: 0.7058824, b: 0.3137255, a: 1}
+  trackHighlightedColor: {r: 0.9411765, g: 0.7058824, b: 0.3137255, a: 1}
+  noteFramePressedSprite: {fileID: 21300000, guid: 4f2de88438e409f44b4eea629511265c, type: 3}
   audioPressFeedback: {fileID: 787559848}
 --- !u!4 &1517285662
 Transform:

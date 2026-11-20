@@ -29,9 +29,12 @@ public class NoteTracksController : MonoBehaviour
     [SerializeField]
     private Dictionary<NoteType, Color> noteColors;
     [SerializeField]
-    private Color highlightedColor;
+    private Color trackHighlightedColor;
+    [SerializeField]
+    private Sprite noteFramePressedSprite;
 
-    private Color _normalColor;
+    private Color _trackNormalColor;
+    private Sprite _noteFrameReleasedSprite;
     private Note[][] _mapByTracks;
     private int[] _nextNoteToCheck;
     private RectTransform[] _currentHoldPanel;
@@ -47,7 +50,8 @@ public class NoteTracksController : MonoBehaviour
 
     private void Start()
     {
-        _normalColor = tracks[0].GetComponent<Image>().color;
+        _trackNormalColor = tracks[0].GetComponent<Image>().color;
+        _noteFrameReleasedSprite = noteFrames[0].GetComponent<Image>().sprite;
 
         // init arrays
         _mapByTracks = new Note[tracks.Length][];
@@ -165,7 +169,8 @@ public class NoteTracksController : MonoBehaviour
 
     private void OnTrackPressed(int trackIndex)
     {
-        tracks[trackIndex].GetComponent<Image>().color = highlightedColor;
+        tracks[trackIndex].GetComponent<Image>().color = trackHighlightedColor;
+        noteFrames[trackIndex].GetComponent<Image>().sprite = noteFramePressedSprite;
 
         // Audio
         audioPressFeedback.PlayPressSoundEffect();
@@ -209,7 +214,9 @@ public class NoteTracksController : MonoBehaviour
 
     private void OnTrackReleased(int trackIndex)
     {
-        tracks[trackIndex].GetComponent<Image>().color = _normalColor;
+        tracks[trackIndex].GetComponent<Image>().color = _trackNormalColor;
+        noteFrames[trackIndex].GetComponent<Image>().sprite = _noteFrameReleasedSprite;
+
         if (!_currentHoldPanel[trackIndex])
         {
             return;

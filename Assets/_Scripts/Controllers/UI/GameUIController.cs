@@ -35,8 +35,6 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private Color missColor;
     [SerializeField]
-    private PlayableAsset[] distractionCutscenes;
-    [SerializeField]
     TMP_Text Missed, Okay, Good, Great;
 
 
