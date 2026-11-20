@@ -7,6 +7,7 @@ using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Xasu.HighLevel;
+using FMODUnity;
 
 public class GameUIController : MonoBehaviour
 {
@@ -40,6 +41,8 @@ public class GameUIController : MonoBehaviour
     [Header("Shader")]
     [SerializeField]
     private Material screenBorderMaterial;
+
+    [Header("Audio")]
 
     private int _great, _good, _okay, _miss, _distraction;
 
@@ -95,6 +98,7 @@ public class GameUIController : MonoBehaviour
         comboText.text = $"C: {gameController.Combo}";
         maxComboText.text = $"MC: {gameController.MaxCombo}";
         focusBar.value = gameController.FocusLevel;
+        MusicManager.Instance.SetVolume(0.1f + focusBar.value);
         screenBorderMaterial.SetFloat("_BorderStrength", 14 * focusBar.value);
         scoreScaleText.text = $"x{gameController.ScoreScale:0.##}";
     }

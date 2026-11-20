@@ -1,3 +1,4 @@
+using NaughtyAttributes;
 using System;
 using System.Collections.Immutable;
 using UnityEngine;
@@ -5,19 +6,23 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [Serializable]
-public class StoryObject
+public struct StoryStruct
 {
     public SongScriptable song;
-    public int whichCutscene = 0;   
+    public bool hasCutScene;
+    [EnableIf("hasCutScene")]
+    [AllowNesting()]
+    public int whichCutscene;   
 }
 public class StoryManager : MonoBehaviour
 {
     [HideInInspector]
     public static StoryManager instance;
     [SerializeField]
-    private StoryObject[] songOrder;
+    private StoryStruct[] songOrder;
 
     private int songIndex = 0;
+    private bool hasPlayedFirstAction;
 
     [SerializeField]
     private Button button;
@@ -70,7 +75,7 @@ public class StoryManager : MonoBehaviour
     {
         if (songIndex < songOrder.Length)
         {
-            if (songOrder[songIndex].song  != null)
+            if (songOrder[songIndex].song  != null && (hasPlayedFirstAction == songOrder[songIndex].hasCutScene))
             {
                 if (IsFirstSong())
                 {
@@ -82,19 +87,21 @@ public class StoryManager : MonoBehaviour
                     PlayerPrefs.DeleteKey("includeTutorials");
                     Debug.Log("Tutorial Disable");
                 }
-
+                hasPlayedFirstAction = false;
                 PlayerPrefs.SetString("selectedSong", songOrder[songIndex].song.name);
+                songIndex++;
+
                 SceneManager.LoadScene("Game");
             }
             else
             {
                  SceneManager.LoadScene("Cutscene");
             }
-            songIndex++;
            
         }
         else
         {
+            hasPlayedFirstAction = false;
             inStoryMode = false;
             SceneManager.LoadScene("MainMenu");
         }
@@ -104,6 +111,14 @@ public class StoryManager : MonoBehaviour
 
     public int GetCutscene()
     {
-        return songOrder[songIndex-1].whichCutscene;
+        hasPlayedFirstAction = true;
+        int cutscene = songIndex;
+        
+        if (songOrder[songIndex].song == null)
+        {
+            songIndex++;
+        }
+
+        return songOrder[cutscene].whichCutscene;
     }
 }

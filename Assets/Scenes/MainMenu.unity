@@ -899,7 +899,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 169.35
+  m_fontSize: 183
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1679,21 +1679,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryManager
   songOrder:
-  - song: {fileID: 0}
-    whichCutscene: 0
   - song: {fileID: 11400000, guid: 699fbaa717179fa4d89d92fe6640e5d7, type: 2}
-    whichCutscene: 3
-  - song: {fileID: 0}
-    whichCutscene: 1
+    hasCutScene: 1
+    whichCutscene: 0
   - song: {fileID: 11400000, guid: 8c659693563381c4a9e0a1f00f49ea9d, type: 2}
+    hasCutScene: 1
     whichCutscene: 1
   - song: {fileID: 0}
+    hasCutScene: 1
     whichCutscene: 3
-  - song: {fileID: 0}
+  - song: {fileID: 11400000, guid: 1f1dc2ab5729c104ca7bece6258db77b, type: 2}
+    hasCutScene: 1
     whichCutscene: 4
-  - song: {fileID: 11400000, guid: 9dddc085bc68b564a810c797f589a240, type: 2}
-    whichCutscene: 7
   - song: {fileID: 0}
+    hasCutScene: 0
     whichCutscene: 7
   button: {fileID: 1358958448}
   inStoryMode: 0
@@ -1933,7 +1932,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 68.7
+  m_fontSize: 77.3
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
