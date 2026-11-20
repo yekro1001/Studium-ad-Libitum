@@ -647,7 +647,6 @@ GameObject:
   m_Component:
   - component: {fileID: 267343867}
   - component: {fileID: 267343866}
-  - component: {fileID: 267343868}
   m_Layer: 0
   m_Name: DistractionsController
   m_TagString: Untagged
@@ -687,25 +686,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!320 &267343868
-PlayableDirector:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 267343865}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
-  m_InitialState: 1
-  m_WrapMode: 2
-  m_DirectorUpdateMode: 1
-  m_InitialTime: 0
-  m_SceneBindings:
-  - key: {fileID: -8477644224346258744, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
-    value: {fileID: 1649980474}
-  m_ExposedReferences:
-    m_References: []
 --- !u!1 &276889898
 GameObject:
   m_ObjectHideFlags: 0
