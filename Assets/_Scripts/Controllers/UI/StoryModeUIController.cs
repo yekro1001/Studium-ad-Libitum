@@ -11,7 +11,7 @@ public class StoryModeUIController : MonoBehaviour
 
     private void Start()
     {
-        foreach (StoryObject story in StoryManager.instance.SongOrder)
+        foreach (StoryStruct story in StoryManager.instance.SongOrder)
         {
             if (story.song != null)
             {
