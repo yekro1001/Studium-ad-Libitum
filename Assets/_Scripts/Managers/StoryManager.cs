@@ -31,7 +31,7 @@ public class StoryManager : MonoBehaviour
     [HideInInspector]
     public bool inStoryMode = false;
 
-    public ImmutableArray<StoryObject> SongOrder => songOrder.ToImmutableArray();
+    public ImmutableArray<StoryStruct> SongOrder => songOrder.ToImmutableArray();
 
     void Start()
     {
