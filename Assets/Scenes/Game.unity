@@ -1687,6 +1687,7 @@ MonoBehaviour:
   Good: {fileID: 1641665550}
   Great: {fileID: 2126962396}
   screenBorderMaterial: {fileID: 2100000, guid: 296af0355e66b764e8e429931e84e4c4, type: 2}
+  minVolume: 0.2
 --- !u!4 &516838132
 Transform:
   m_ObjectHideFlags: 0
@@ -5940,8 +5941,8 @@ MonoBehaviour:
     value: {r: 1, g: 0.74509805, b: 0.3019608, a: 1}
   - key: 1
     value: {r: 1, g: 1, b: 1, a: 1}
-  trackHighlightedColor: {r: 0.9411765, g: 0.7058824, b: 0.3137255, a: 1}
-  noteFramePressedSprite: {fileID: 21300000, guid: 4f2de88438e409f44b4eea629511265c, type: 3}
+  trackHighlightedColor: {r: 0, g: 0, b: 0, a: 0}
+  noteFramePressedSprite: {fileID: 0}
   audioPressFeedback: {fileID: 787559848}
 --- !u!4 &1517285662
 Transform:
@@ -6466,6 +6467,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1649980473}
   - component: {fileID: 1649980474}
+  - component: {fileID: 1649980475}
   m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
@@ -6511,6 +6513,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1649980475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649980472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e34d7211fb559849afde84208b30b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DistractionEventPlayer
 --- !u!1 &1726330274
 GameObject:
   m_ObjectHideFlags: 0

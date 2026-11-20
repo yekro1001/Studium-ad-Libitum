@@ -73,7 +73,7 @@ public class GameController : MonoBehaviour
         catch
         {
             Debug.LogWarning("Song not found, choosing random...");
-            SongScriptable[] allSongs = Resources.LoadAll<SongScriptable>("Songs");
+            SongScriptable[] allSongs = Resources.LoadAll<SongScriptable>("SoundEffects");
             _song = allSongs[Random.Range(0, allSongs.Length)];
         }
         finally

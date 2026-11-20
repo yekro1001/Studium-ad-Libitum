@@ -43,6 +43,8 @@ public class GameUIController : MonoBehaviour
     private Material screenBorderMaterial;
 
     [Header("Audio")]
+    private float maxVolume = 1f;
+    public float minVolume = 0.2f;
 
     private int _great, _good, _okay, _miss, _distraction;
 
@@ -98,9 +100,12 @@ public class GameUIController : MonoBehaviour
         comboText.text = $"C: {gameController.Combo}";
         maxComboText.text = $"MC: {gameController.MaxCombo}";
         focusBar.value = gameController.FocusLevel;
-        MusicManager.Instance.SetVolume(0.1f + focusBar.value);
-        screenBorderMaterial.SetFloat("_BorderStrength", 14 * focusBar.value);
         scoreScaleText.text = $"x{gameController.ScoreScale:0.##}";
+
+
+        MusicManager.Instance.SetVolume(Mathf.Lerp(minVolume, maxVolume, focusBar.value));
+        screenBorderMaterial.SetFloat("_BorderStrength", 14 * focusBar.value);
+
     }
 
     public void InitiateEndGameSequence()
