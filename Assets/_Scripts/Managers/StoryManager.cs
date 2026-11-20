@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Immutable;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -24,7 +25,9 @@ public class StoryManager : MonoBehaviour
     
     [HideInInspector]
     public bool inStoryMode = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    public ImmutableArray<StoryObject> SongOrder => songOrder.ToImmutableArray();
+
     void Start()
     {
         if(instance != null && instance != this)

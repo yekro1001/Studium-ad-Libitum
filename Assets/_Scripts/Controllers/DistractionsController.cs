@@ -11,8 +11,6 @@ public class DistractionsController : MonoBehaviour
     private Animator animator;
     [SerializeField]
     private DistractionInfo[] distractions;
-    [SerializeField]
-    private PlayableDirector directorPrefab;
 
     private PlayableDirector[,] _directors;
 
@@ -23,8 +21,9 @@ public class DistractionsController : MonoBehaviour
         _directors = new PlayableDirector[2, distractions.Length];
         for (int i = 0; i < distractions.Length; i++)
         {
-            _directors[0, i] = Instantiate(directorPrefab, transform);
-            _directors[0, i].name = $"{distractions[i].loopingCutscene.name} director";
+            _directors[0, i] = new GameObject($"{distractions[i].loopingCutscene.name} director", new Type[] { typeof(PlayableDirector) }).GetComponent<PlayableDirector>();
+            _directors[0, i].transform.SetParent(transform);
+            _directors[0, i].playOnAwake = false;
             _directors[0, i].playableAsset = distractions[i].loopingCutscene;
 
             TimelineAsset timeline0 = _directors[0, i].playableAsset as TimelineAsset;
@@ -37,8 +36,9 @@ public class DistractionsController : MonoBehaviour
                 }
             }
 
-            _directors[1, i] = Instantiate(directorPrefab, transform);
-            _directors[1, i].name = $"{distractions[i].distractedCutscene.name} director";
+            _directors[1, i] = new GameObject($"{distractions[i].distractedCutscene.name} director", new Type[] { typeof(PlayableDirector) }).GetComponent<PlayableDirector>();
+            _directors[1, i].transform.SetParent(transform);
+            _directors[1, i].playOnAwake = false;
             _directors[1, i].playableAsset = distractions[i].distractedCutscene;
 
             TimelineAsset timeline1 = _directors[1, i].playableAsset as TimelineAsset;
