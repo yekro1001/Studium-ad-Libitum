@@ -1,5 +1,4 @@
 using FMODUnity;
-using NaughtyAttributes;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,9 +9,8 @@ public class SongScriptable : ScriptableObject
     public string songArtist;
     public EventReference songEvent;
     public string mapper;
-    [Required]
-    public TextAsset map;
-    public Difficulty mapDifficulty;
+    [SerializeField]
+    public Dictionary<Difficulty, TextAsset> maps;
     [SerializeField]
     public Dictionary<float, TutorialData> timesAndTutorials; // when using remember to make a copy with new(timesAndTutorials)
 }

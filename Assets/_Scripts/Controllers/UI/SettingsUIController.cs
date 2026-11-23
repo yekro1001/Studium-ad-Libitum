@@ -11,10 +11,6 @@ public class SettingsUIController : MonoBehaviour
     private TMP_InputField noteFramePositionInput, noteSpeedInput;
     [SerializeField]
     private Toggle tutorialToggle;
-    [SerializeField]
-    private Transform songButtonsContainer;
-    [SerializeField]
-    private Button songButtonPrefab;
 
     private void Start()
     {
@@ -95,18 +91,6 @@ public class SettingsUIController : MonoBehaviour
 
         // reftesh toggle container because ANNOYING SPACING LAG
         LayoutRebuilder.ForceRebuildLayoutImmediate(tutorialToggle.GetComponent<RectTransform>());
-
-        // add song buttons
-        foreach (SongScriptable song in Resources.LoadAll<SongScriptable>("Songs"))
-        {
-            Button button = Instantiate(songButtonPrefab, songButtonsContainer);
-            button.GetComponentInChildren<TMP_Text>().text = $"{song.songArtist} - {song.songName} ({song.mapDifficulty})";
-            button.onClick.AddListener(() =>
-            {
-                PlayerPrefs.SetString("selectedSong", song.name);
-                SceneManager.LoadScene("Game");
-            });
-        }
     }
 
     public void ResetSettings()
