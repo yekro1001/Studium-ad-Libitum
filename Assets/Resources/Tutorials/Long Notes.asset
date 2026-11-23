@@ -15,8 +15,8 @@ MonoBehaviour:
   order: 1
   pages:
   - content: Press and hold long notes.
-    sprite: {fileID: 21300000, guid: 0610b948665ab7d40adac8404565b881, type: 3}
+    sprite: {fileID: -7999067320276863344, guid: eac345fd5c07e8446bbda5001533da71, type: 3}
   - content: Press and hold long notes.
-    sprite: {fileID: 21300000, guid: 4b742bf3d30249f4ab6c75c05731a5e7, type: 3}
+    sprite: {fileID: 7015508988231241717, guid: ee9bf3d25ec523446a5731a8096441a7, type: 3}
   - content: Release the note right at the end to get more points.
-    sprite: {fileID: 21300000, guid: ce65fc5bb6a879c4bb0d0d1771874ee5, type: 3}
+    sprite: {fileID: 7038394308778823255, guid: b559a6de4d05a60428ad0b9b47a70de1, type: 3}

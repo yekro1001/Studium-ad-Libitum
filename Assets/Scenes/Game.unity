@@ -671,6 +671,30 @@ MonoBehaviour:
   - noteSprite: {fileID: 8944186449634525592, guid: 832c407e78158e34eb6c43c684577196, type: 3}
     loopingCutscene: {fileID: 11400000, guid: 0d642bbbb07fdf24ea3470e5806417fe, type: 2}
     distractedCutscene: {fileID: 11400000, guid: 1610c889daab71643afec055a7604aa9, type: 2}
+  - noteSprite: {fileID: 441643632163745242, guid: 68a699bd82aebd943984ace3f385ddc7, type: 3}
+    loopingCutscene: {fileID: 11400000, guid: 58d981e7d87e6d448b23c2844b13bb5e, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: 7907b747014e0164ba815cc1f800e4c2, type: 2}
+  - noteSprite: {fileID: -447190663710746459, guid: 17d40d25180ed274b9958780a6af40dc, type: 3}
+    loopingCutscene: {fileID: 11400000, guid: 922be7ce5fdd04d48a452c8f78e8c0a6, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: 6d397723b9c6515458f602d3b5c2f62f, type: 2}
+  - noteSprite: {fileID: -4495608689327941874, guid: c9272035db9c22c4a8a2feb647ed6c44, type: 3}
+    loopingCutscene: {fileID: 11400000, guid: 8bc403ee00c6ef84993d6cacfaeabc16, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: 6d397723b9c6515458f602d3b5c2f62f, type: 2}
+  - noteSprite: {fileID: 2309956154374317786, guid: fb0980911a44cb8498d74fd948f76481, type: 3}
+    loopingCutscene: {fileID: 11400000, guid: ece5207bd8341ff4eb16403f07260c47, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: c0710dad5933baa46a8fa813b1ed06ff, type: 2}
+  - noteSprite: {fileID: -4810215185913208589, guid: 9b36350bdc8f9bb4089543e1d764222d, type: 3}
+    loopingCutscene: {fileID: 11400000, guid: 4040183ec020ead43aa57a41cd85c5d5, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: c0710dad5933baa46a8fa813b1ed06ff, type: 2}
+  - noteSprite: {fileID: -5519605160846825365, guid: 86ef9a158213de54abbbd8bb7f40ccdc, type: 3}
+    loopingCutscene: {fileID: 11400000, guid: 67d6f5aa32c39c54497b20c73eeecd37, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: 6d397723b9c6515458f602d3b5c2f62f, type: 2}
+  - noteSprite: {fileID: 1716605250459927158, guid: bb40c1bf19b42244caec2e78265a6b43, type: 3}
+    loopingCutscene: {fileID: 11400000, guid: c2a917b3bca1e464c90c9da3200fd410, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: c0710dad5933baa46a8fa813b1ed06ff, type: 2}
+  - noteSprite: {fileID: 2360970583430683220, guid: 0924c10302f05124291e94839e29cafb, type: 3}
+    loopingCutscene: {fileID: 11400000, guid: 45049355531962442a201f15b2e4beec, type: 2}
+    distractedCutscene: {fileID: 11400000, guid: c0710dad5933baa46a8fa813b1ed06ff, type: 2}
 --- !u!4 &267343867
 Transform:
   m_ObjectHideFlags: 0
@@ -1174,7 +1198,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 47
+  m_fontSize: 41.8
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1

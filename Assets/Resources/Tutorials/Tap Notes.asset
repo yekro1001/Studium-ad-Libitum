@@ -15,6 +15,6 @@ MonoBehaviour:
   order: 0
   pages:
   - content: Tap the notes to the beat of the song when they reach the frames below.
-    sprite: {fileID: 21300000, guid: ff97bb1fb82e27d48a920cba895121ae, type: 3}
+    sprite: {fileID: 8775806549292054522, guid: f28bf673408e4aa4b80389905c245f83, type: 3}
   - content: The more accurate you are the better your score.
-    sprite: {fileID: 21300000, guid: b0a8d429e6b067b4cbdbea5bed83d798, type: 3}
+    sprite: {fileID: -9117932562200169602, guid: 2e7a270a795e92b418b73153535cec23, type: 3}
