@@ -66,7 +66,8 @@ public class HowToPlayUIController : MonoBehaviour
         previousButton.interactable = index != 0;
         nextButton.interactable = index != _currentTutorial.pages.Length - 1;
         image.SetNativeSize();
-        ReloadTutorialPanel();
+        Invoke(nameof(ReloadTutorialPanel), 0.3f);
+        //ReloadTutorialPanel();
 
         // log tutorial selection
         if (SaveManager.Instance.XasuEnabled)
