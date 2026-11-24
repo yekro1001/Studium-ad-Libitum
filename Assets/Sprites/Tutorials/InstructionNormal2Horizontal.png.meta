@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 33c3849e46e95354fa25be91854c8b68
+guid: cd1ab7f6d3cea424dabecd05693d3f1b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1929855864275436503
-    second: InstructionsDistraction2_0
+      213: -2517153888462190547
+    second: InstructionNormal2Horizontal_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 200
+  spritePixelsToUnits: 400
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -128,12 +128,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: InstructionsDistraction2_0
+      name: InstructionNormal2Horizontal_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1000
+        width: 2666
         height: 1500
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 92c7826f056c735e0800000000000000
-      internalID: -1929855864275436503
+      spriteID: d28c739ffd5411dd0800000000000000
+      internalID: -2517153888462190547
       vertices: []
       indices: 
       edges: []
@@ -163,7 +163,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      InstructionsDistraction2_0: -1929855864275436503
+      InstructionNormal2Horizontal_0: -2517153888462190547
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
