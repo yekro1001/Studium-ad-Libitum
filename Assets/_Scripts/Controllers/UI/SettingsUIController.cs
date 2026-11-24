@@ -10,8 +10,6 @@ public class SettingsUIController : MonoBehaviour
     [SerializeField]
     private TMP_InputField noteFramePositionInput, noteSpeedInput;
     [SerializeField]
-    private Toggle tutorialToggle;
-    [SerializeField]
     private Transform songButtonsContainer;
     [SerializeField]
     private Button songButtonPrefab;
@@ -79,22 +77,6 @@ public class SettingsUIController : MonoBehaviour
                 noteSpeedInput.text = SaveManager.Settings.noteSpeed.ToString();
             }
         });
-
-        // add toggle listeners
-        tutorialToggle.onValueChanged.AddListener(value =>
-        {
-            if (value)
-            {
-                PlayerPrefs.SetInt("includeTutorials", 1);
-            }
-            else
-            {
-                PlayerPrefs.DeleteKey("includeTutorials");
-            }
-        });
-
-        // reftesh toggle container because ANNOYING SPACING LAG
-        LayoutRebuilder.ForceRebuildLayoutImmediate(tutorialToggle.GetComponent<RectTransform>());
 
         // add song buttons
         foreach (SongScriptable song in Resources.LoadAll<SongScriptable>("Songs"))
