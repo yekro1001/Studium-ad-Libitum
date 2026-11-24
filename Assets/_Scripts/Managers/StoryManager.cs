@@ -33,6 +33,12 @@ public class StoryManager : MonoBehaviour
 
     public ImmutableArray<StoryStruct> SongOrder => songOrder.ToImmutableArray();
 
+
+
+
+
+
+
     void Start()
     {
         if(instance != null && instance != this)
@@ -79,6 +85,7 @@ public class StoryManager : MonoBehaviour
             {
                 if (IsFirstSong())
                 {
+
                     PlayerPrefs.SetInt("includeTutorials", 1);
                     Debug.Log("enableTutorial");
                 }

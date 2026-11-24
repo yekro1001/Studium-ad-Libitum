@@ -59,7 +59,11 @@
 			<destination>{28560a5c-4b8a-4691-ba38-c9b5c3a86730}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{c9973515-6216-428a-9167-73ea56394465}" />
+	<object class="EventAutomatableProperties" id="{c9973515-6216-428a-9167-73ea56394465}">
+		<property name="maxVoices">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{7b3fea3e-c191-451f-b9d6-c2277e34a1c6}" />
 	<object class="Timeline" id="{7e98e665-1d6c-4d28-aeab-fb8286367878}">
 		<property name="isProxyEnabled">

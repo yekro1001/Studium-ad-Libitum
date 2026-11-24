@@ -899,7 +899,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 183
+  m_fontSize: 169.35
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1696,6 +1696,13 @@ MonoBehaviour:
     whichCutscene: 7
   button: {fileID: 1358958448}
   inStoryMode: 0
+  soundForWeb:
+    Guid:
+      Data1: -1288273535
+      Data2: 1295736069
+      Data3: 196278957
+      Data4: 193502537
+    Path: event:/Music/Stages/TestStageTrack - JMHBM
 --- !u!4 &1863554974
 Transform:
   m_ObjectHideFlags: 0
@@ -1795,7 +1802,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 154.65
+  m_fontSize: 137.45
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1932,7 +1939,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 77.3
+  m_fontSize: 68.7
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1

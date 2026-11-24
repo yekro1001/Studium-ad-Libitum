@@ -42,7 +42,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _BoarderSize: 2.5
-    - _BorderStrength: 13.020001
+    - _BorderStrength: 1.4
     - _ColorMask: 15
     - _Stencil: 0
     - _StencilComp: 8
