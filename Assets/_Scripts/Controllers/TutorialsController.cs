@@ -19,12 +19,7 @@ public class TutorialsController : MonoBehaviour
 
     private void Start()
     {
-        if (PlayerPrefs.HasKey("includeTutorials"))
-        {
-            _timesAndTutorials = new(gameController.Song.timesAndTutorials);
-            PlayerPrefs.DeleteKey("includeTutorials");
-        }
-
+        _timesAndTutorials = new(gameController.Song.timesAndTutorials);
         if (_timesAndTutorials.Count == 0)
         {
             gameObject.SetActive(false);
