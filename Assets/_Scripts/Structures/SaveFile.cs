@@ -7,12 +7,14 @@ public struct SaveFile
 {
     [SerializeField]
     public Dictionary<MapIdentifier, int> highScores;
+    public bool hasGottenHappyEnding;
 
     public static SaveFile Initial()
     {
         return new()
         {
-            highScores = new()
+            highScores = new(),
+            hasGottenHappyEnding = false
         };
     }
 }

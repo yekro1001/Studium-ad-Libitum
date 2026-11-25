@@ -49,4 +49,9 @@ public class TutorialsController : MonoBehaviour
             }
         }
     }
+
+    private void OnDestroy()
+    {
+        pcKeybindsController.EnableKeybinds();
+    }
 }

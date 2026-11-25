@@ -54,8 +54,7 @@ public class SaveManager : MonoBehaviour
             _settings = GameSettings.Default();
         }
 
-        // set save file
-
+        // get save file
         string saveFileString = PlayerPrefs.GetString("save", null);
         if (!string.IsNullOrEmpty(saveFileString))
         {

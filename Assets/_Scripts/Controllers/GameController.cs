@@ -27,6 +27,7 @@ public class GameController : MonoBehaviour
     private float maxFocusScoreScale;
 
     private SongScriptable _song;
+    private Difficulty _difficulty;
     private int _score;
     private int _combo;
     private int _maxCombo;
@@ -36,6 +37,7 @@ public class GameController : MonoBehaviour
     private bool _isGameOver;
 
     public SongScriptable Song => _song;
+    public Difficulty Difficulty => _difficulty;
     public ImmutableDictionary<TimingType, TimingTypeInfo> TimingTimesAndPoints => timingTimesAndPoints.ToImmutableDictionary();
     public float MaxDelay => timingTimesAndPoints.Values.Max(t => t.maxDelay);
     public int Score => _score;
@@ -76,9 +78,12 @@ public class GameController : MonoBehaviour
             SongScriptable[] allSongs = Resources.LoadAll<SongScriptable>("SoundEffects");
             _song = allSongs[Random.Range(0, allSongs.Length)];
         }
-        finally
+
+        _difficulty = (Difficulty)PlayerPrefs.GetInt("selectedDifficulty", 0);
+        if (!_song.maps.ContainsKey(_difficulty))
         {
-            PlayerPrefs.DeleteKey("selectedSong");
+            Debug.LogWarning("Difficulty not found, choosing easiest available...");
+            _difficulty = _song.maps.Keys.Min();
         }
     }
 

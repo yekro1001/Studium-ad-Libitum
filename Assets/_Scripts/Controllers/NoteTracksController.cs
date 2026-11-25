@@ -47,7 +47,6 @@ public class NoteTracksController : MonoBehaviour
     [SerializeField]
     private AudioPressFeedback audioPressFeedback;
 
-
     private void Start()
     {
         _trackNormalColor = tracks[0].GetComponent<Image>().color;
@@ -81,7 +80,7 @@ public class NoteTracksController : MonoBehaviour
         }
 
         // arrange notes by track and sort by time
-        foreach (IGrouping<int, Note> group in JsonConvert.DeserializeObject<Note[]>(gameController.Song.map.text).GroupBy(note => note.track).OrderBy(group => group.Key))
+        foreach (IGrouping<int, Note> group in JsonConvert.DeserializeObject<Note[]>(gameController.Song.maps[gameController.Difficulty].map.text).GroupBy(note => note.track).OrderBy(group => group.Key))
         {
             _mapByTracks[group.Key] = group.OrderBy(note => note.time).ToArray();
         }

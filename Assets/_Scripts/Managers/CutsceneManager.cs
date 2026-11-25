@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [Serializable]
@@ -26,9 +27,9 @@ public class CutsceneManager : MonoBehaviour
     private float frameDelay = 3f;
     private int cutsceneIndex;
     private int frameIndex;
-    private System.IDisposable eventTrigerAnyButton;
+    private IDisposable eventTrigerAnyButton;
 
-private void Start()
+    private void Start()
     {
         if(instance != null && instance == this)
         {
@@ -39,9 +40,9 @@ private void Start()
 
         cutsceneImage = transform.GetChild(0).GetComponent<Image>();
         cutsceneImage.enabled = false;
-        eventTrigerAnyButton = InputSystem.onAnyButtonPress.Call(ctrl =>SkipCutscene());
+        eventTrigerAnyButton = InputSystem.onAnyButtonPress.Call(ctrl => SkipCutscene());
 
-        PlayCutscene(StoryManager.instance.GetCutscene());
+        PlayCutscene(StoryManager.instance.cutsceneIndex);
         
 
     }
@@ -77,7 +78,7 @@ private void Start()
         if(frameIndex < cutscene[cutsceneIndex].frames.Length-1)
         {
             frameIndex++;
-            Invoke(nameof(NextCutScene),frameDelay);
+            Invoke(nameof(NextCutScene), frameDelay);
         }
         else
         {
@@ -87,8 +88,7 @@ private void Start()
     public void EndCutscene()
     {
         CancelInvoke();
-        //cutsceneImage.enabled=false;
-        isPlayingCutscene=false;
-        StoryManager.instance.NextScene();
+        isPlayingCutscene = false;
+        SceneManager.LoadScene("Game");
     }
 }

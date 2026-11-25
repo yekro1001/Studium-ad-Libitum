@@ -9,10 +9,6 @@ public class SettingsUIController : MonoBehaviour
     private Slider noteFramePositionSlider, noteSpeedSlider;
     [SerializeField]
     private TMP_InputField noteFramePositionInput, noteSpeedInput;
-    [SerializeField]
-    private Transform songButtonsContainer;
-    [SerializeField]
-    private Button songButtonPrefab;
 
     private void Start()
     {
@@ -77,18 +73,6 @@ public class SettingsUIController : MonoBehaviour
                 noteSpeedInput.text = SaveManager.Settings.noteSpeed.ToString();
             }
         });
-
-        // add song buttons
-        foreach (SongScriptable song in Resources.LoadAll<SongScriptable>("Songs"))
-        {
-            Button button = Instantiate(songButtonPrefab, songButtonsContainer);
-            button.GetComponentInChildren<TMP_Text>().text = $"{song.songArtist} - {song.songName} ({song.mapDifficulty})";
-            button.onClick.AddListener(() =>
-            {
-                PlayerPrefs.SetString("selectedSong", song.name);
-                SceneManager.LoadScene("Game");
-            });
-        }
     }
 
     public void ResetSettings()
@@ -96,6 +80,14 @@ public class SettingsUIController : MonoBehaviour
         GameSettings defaultSettings = GameSettings.Default();
         noteFramePositionSlider.value = defaultSettings.noteFramePosition;
         noteSpeedSlider.value = defaultSettings.noteSpeed;
+    }
+
+    public void ResetGame(Button button)
+    {
+        button.interactable = false;
+        SaveManager.Instance.ResetSaveFile();
+        button.GetComponentInChildren<TMP_Text>().color = Color.black;
+        button.GetComponentInChildren<TMP_Text>().text = "File was reset";
     }
 
     public void GoToScene(string sceneName)
