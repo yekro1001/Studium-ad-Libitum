@@ -546,22 +546,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 89502514}
   m_CullTransparentMesh: 1
---- !u!224 &91644697 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 2715310835930462911, guid: 7e068891239716c41be9bbf273fd0f56, type: 3}
-  m_PrefabInstance: {fileID: 7658390990887597143}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &91644698 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 465362169343290183, guid: 7e068891239716c41be9bbf273fd0f56, type: 3}
-  m_PrefabInstance: {fileID: 7658390990887597143}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
 --- !u!1 &161033443
 GameObject:
   m_ObjectHideFlags: 0
@@ -674,7 +658,6 @@ MonoBehaviour:
   noteSpeedSlider: {fileID: 47093695}
   noteFramePositionInput: {fileID: 2119969830}
   noteSpeedInput: {fileID: 1611846785}
-  tutorialToggle: {fileID: 91644698}
 --- !u!4 &1000960453
 Transform:
   m_ObjectHideFlags: 0
@@ -1063,7 +1046,6 @@ RectTransform:
   - {fileID: 1611846784}
   - {fileID: 1232166883}
   - {fileID: 1379622232}
-  - {fileID: 91644697}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
