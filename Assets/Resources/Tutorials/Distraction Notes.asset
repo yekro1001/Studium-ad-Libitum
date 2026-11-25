@@ -15,6 +15,6 @@ MonoBehaviour:
   order: 2
   pages:
   - content: Avoid them to stay on task and not lose points.
-    sprite: {fileID: 21300000, guid: 079e20601fda1a4439f1eebca3ec4911, type: 3}
+    sprite: {fileID: 21300000, guid: 826dfcea2721f8e44a64e170d1751122, type: 3}
   - content: Tapping distraction notes makes Amber lose focus.
-    sprite: {fileID: 21300000, guid: 33c3849e46e95354fa25be91854c8b68, type: 3}
+    sprite: {fileID: 21300000, guid: 2f2ec4c481a5fae4cb905af2e7e1ced5, type: 3}

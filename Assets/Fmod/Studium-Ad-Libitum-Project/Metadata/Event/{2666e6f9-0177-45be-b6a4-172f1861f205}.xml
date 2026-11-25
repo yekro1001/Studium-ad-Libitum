@@ -59,7 +59,11 @@
 			<destination>{28560a5c-4b8a-4691-ba38-c9b5c3a86730}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{1d446ecd-56a2-4da4-8c34-113c2fbd7c4b}" />
+	<object class="EventAutomatableProperties" id="{1d446ecd-56a2-4da4-8c34-113c2fbd7c4b}">
+		<property name="maxVoices">
+			<value>1</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{045b1a5f-9e1b-4e03-b4f7-693c02be4176}" />
 	<object class="Timeline" id="{7163394e-139b-4d3b-8959-eb0da3e7594e}">
 		<property name="isProxyEnabled">
@@ -72,6 +76,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{e1a63454-4dfa-4b9b-b812-57b9caa4c1ca}">
+		<property name="volume">
+			<value>-10.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{792ac31b-4574-4369-b452-263e6867842e}</destination>
 		</relationship>

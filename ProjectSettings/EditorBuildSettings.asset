@@ -5,7 +5,7 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/XasuWarning/WarningScene.unity
     guid: f8c07701ef708454c97eebeddf82facb
   - enabled: 1

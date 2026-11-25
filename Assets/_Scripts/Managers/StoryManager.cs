@@ -26,6 +26,12 @@ public class StoryManager : MonoBehaviour
 
     public ImmutableArray<StoryStruct> SongOrder => songOrder.ToImmutableArray();
 
+
+
+
+
+
+
     void Start()
     {
         if (instance != null && instance != this)

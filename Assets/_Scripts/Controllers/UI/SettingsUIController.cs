@@ -9,8 +9,6 @@ public class SettingsUIController : MonoBehaviour
     private Slider noteFramePositionSlider, noteSpeedSlider;
     [SerializeField]
     private TMP_InputField noteFramePositionInput, noteSpeedInput;
-    [SerializeField]
-    private Toggle tutorialToggle;
 
     private void Start()
     {
@@ -75,22 +73,6 @@ public class SettingsUIController : MonoBehaviour
                 noteSpeedInput.text = SaveManager.Settings.noteSpeed.ToString();
             }
         });
-
-        // add toggle listeners
-        tutorialToggle.onValueChanged.AddListener(value =>
-        {
-            if (value)
-            {
-                PlayerPrefs.SetInt("includeTutorials", 1);
-            }
-            else
-            {
-                PlayerPrefs.DeleteKey("includeTutorials");
-            }
-        });
-
-        // reftesh toggle container because ANNOYING SPACING LAG
-        LayoutRebuilder.ForceRebuildLayoutImmediate(tutorialToggle.GetComponent<RectTransform>());
     }
 
     public void ResetSettings()

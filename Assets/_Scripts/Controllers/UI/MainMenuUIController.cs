@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,6 +13,11 @@ public class MainMenuUIController : MonoBehaviour
 
     private void Start()
     {
+        // Starts FMOD while the menu shows. On WebGL its sound only unlocks on a click or tap made after it's running,
+        // so the New Game press has to come after this, or the first scene stays silent until the next tap. Also starts the banks loading early
+        _ = RuntimeManager.StudioSystem;
+
+
 #if UNITY_WEBGL
         quitButton.gameObject.SetActive(false);
 #endif
@@ -21,9 +27,6 @@ public class MainMenuUIController : MonoBehaviour
     {
         SceneManager.LoadScene(sceneName);
 
-        // for web builds Fmod needs to be triggered to load the bank files, so we need to call this function to make sure the audio works
-        MusicManager.Instance.PlayTrack(soundForWeb);
-        MusicManager.Instance.StopTrack();
 
     }
 
