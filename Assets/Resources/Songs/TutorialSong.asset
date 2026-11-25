@@ -26,7 +26,7 @@ MonoBehaviour:
     value:
       map: {fileID: 4900000, guid: 2e6c3e6e8fed5ad4db3173832a5fd552, type: 3}
       mapper: Gudjon
-  - key: 2
+  - key: 1
     value:
       map: {fileID: 4900000, guid: f7708d07bb76bd4469ee08a28d8461d8, type: 3}
       mapper: Gudjon

@@ -82,6 +82,14 @@ public class SettingsUIController : MonoBehaviour
         noteSpeedSlider.value = defaultSettings.noteSpeed;
     }
 
+    public void ResetGame(Button button)
+    {
+        button.interactable = false;
+        SaveManager.Instance.ResetSaveFile();
+        button.GetComponentInChildren<TMP_Text>().color = Color.black;
+        button.GetComponentInChildren<TMP_Text>().text = "File was reset";
+    }
+
     public void GoToScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
