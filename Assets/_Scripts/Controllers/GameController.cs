@@ -78,19 +78,13 @@ public class GameController : MonoBehaviour
             SongScriptable[] allSongs = Resources.LoadAll<SongScriptable>("SoundEffects");
             _song = allSongs[Random.Range(0, allSongs.Length)];
         }
-        finally
-        {
-            PlayerPrefs.DeleteKey("selectedSong");
-        }
 
         _difficulty = (Difficulty)PlayerPrefs.GetInt("selectedDifficulty", 0);
         if (!_song.maps.ContainsKey(_difficulty))
         {
             Debug.LogWarning("Difficulty not found, choosing easiest available...");
-            _difficulty = _song.maps.Keys.First();
-            // todo add adding player pref from level select
+            _difficulty = _song.maps.Keys.Min();
         }
-        PlayerPrefs.DeleteKey("selectedDifficulty");
     }
 
     private void Start()

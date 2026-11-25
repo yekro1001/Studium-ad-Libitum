@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c9280710c94ff4195b99cf08467a6b, type: 3}
   m_Name: TutorialSong
   m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
-  songName: Sunrise (Tutorial)
+  songName: Sunrise
   songArtist: JMHBM
   songEvent:
     Guid:
@@ -21,9 +21,15 @@ MonoBehaviour:
       Data3: -252155748
       Data4: 1857252896
     Path: event:/Music/Stages/Tutorial Stage
-  mapper: Gudjon
-  map: {fileID: 4900000, guid: 2e6c3e6e8fed5ad4db3173832a5fd552, type: 3}
-  mapDifficulty: 0
+  maps:
+  - key: 0
+    value:
+      map: {fileID: 4900000, guid: 2e6c3e6e8fed5ad4db3173832a5fd552, type: 3}
+      mapper: Gudjon
+  - key: 2
+    value:
+      map: {fileID: 4900000, guid: f7708d07bb76bd4469ee08a28d8461d8, type: 3}
+      mapper: Gudjon
   timesAndTutorials:
   - key: 0.5
     value: {fileID: 11400000, guid: 5475dee5a9d9db845ae94ea816b76b14, type: 2}

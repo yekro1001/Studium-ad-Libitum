@@ -68,21 +68,9 @@ public class GameUIController : MonoBehaviour
             }
         });
 
-        if (StoryManager.instance.inStoryMode)
-        {
-            leaveButton.GetComponentInChildren<TextMeshProUGUI>().text = "Next Song";
-        }
-
         leaveButton.onClick.AddListener(() =>
         {
-            if (StoryManager.instance.inStoryMode)
-            {
-                StoryManager.instance.NextScene();
-            }
-            else
-            {
-                SceneManager.LoadScene("MainMenu");
-            }
+            SceneManager.LoadScene("StoryMode");
         });
 
         retryButton.onClick.AddListener(() =>
@@ -102,7 +90,6 @@ public class GameUIController : MonoBehaviour
         focusBar.value = gameController.FocusLevel;
         scoreScaleText.text = $"x{gameController.ScoreScale:0.##}";
 
-
         MusicManager.Instance.SetVolume(Mathf.Lerp(minVolume, maxVolume, focusBar.value));
         screenBorderMaterial.SetFloat("_BorderStrength", 14 * focusBar.value);
 
@@ -116,6 +103,19 @@ public class GameUIController : MonoBehaviour
         finalScoreText.text = $"Final Score: {gameController.Score}";
         endGamePanel.SetActive(true);
         StartCoroutine(DrawGraph(maxTime, gameController.MaxDelay));
+
+        MapIdentifier mapKey = new() { songName = PlayerPrefs.GetString("selectedSong"), mapDifficulty = (Difficulty)PlayerPrefs.GetInt("selectedDifficulty") };
+        if (SaveManager.Save.highScores.ContainsKey(mapKey))
+        {
+            SaveManager.Save.highScores[mapKey] = Mathf.Max(gameController.Score, SaveManager.Save.highScores[mapKey]);
+        }
+        else
+        {
+            SaveManager.Save.highScores[mapKey] = gameController.Score;
+        }
+        
+        PlayerPrefs.DeleteKey("selectedSong");
+        PlayerPrefs.DeleteKey("selectedDifficulty");
     }
 
     private IEnumerator DrawGraph(float maxTime, float maxDelay)

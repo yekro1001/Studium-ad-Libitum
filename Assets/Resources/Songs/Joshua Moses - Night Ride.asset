@@ -21,7 +21,9 @@ MonoBehaviour:
       Data3: -189035904
       Data4: 1031825056
     Path: event:/Music/Stages/Day 2 - Night ride, Joshua Moses
-  mapper: 'Gudjon Mar '
-  map: {fileID: 4900000, guid: 0b1467d2eb84d184bb187706ac88f582, type: 3}
-  mapDifficulty: 2
+  maps:
+  - key: 0
+    value:
+      map: {fileID: 4900000, guid: 0b1467d2eb84d184bb187706ac88f582, type: 3}
+      mapper: Gudjon
   timesAndTutorials: []

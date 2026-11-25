@@ -899,7 +899,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 183
+  m_fontSize: 169.35
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1246,7 +1246,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1358958449}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 74760357}
+        m_TargetAssemblyTypeName: MainMenuUIController, Assembly-CSharp
+        m_MethodName: GoToScene
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: StoryMode
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1358958449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1682,20 +1694,20 @@ MonoBehaviour:
   - song: {fileID: 11400000, guid: 699fbaa717179fa4d89d92fe6640e5d7, type: 2}
     hasCutScene: 1
     whichCutscene: 0
+    isBonusDay: 0
   - song: {fileID: 11400000, guid: 8c659693563381c4a9e0a1f00f49ea9d, type: 2}
     hasCutScene: 1
     whichCutscene: 1
-  - song: {fileID: 0}
-    hasCutScene: 1
-    whichCutscene: 3
+    isBonusDay: 0
   - song: {fileID: 11400000, guid: 1f1dc2ab5729c104ca7bece6258db77b, type: 2}
     hasCutScene: 1
     whichCutscene: 4
-  - song: {fileID: 0}
+    isBonusDay: 0
+  - song: {fileID: 11400000, guid: 6827caac754d0c44cb6736aa37b44685, type: 2}
     hasCutScene: 0
-    whichCutscene: 7
-  button: {fileID: 1358958448}
-  inStoryMode: 0
+    whichCutscene: 4
+    isBonusDay: 1
+  cutsceneIndex: 0
 --- !u!4 &1863554974
 Transform:
   m_ObjectHideFlags: 0
@@ -1932,7 +1944,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 77.3
+  m_fontSize: 68.7
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1

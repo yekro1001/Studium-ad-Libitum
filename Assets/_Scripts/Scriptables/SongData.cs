@@ -8,9 +8,8 @@ public class SongScriptable : ScriptableObject
     public string songName;
     public string songArtist;
     public EventReference songEvent;
-    public string mapper;
     [SerializeField]
-    public Dictionary<Difficulty, TextAsset> maps;
+    public Dictionary<Difficulty, MapInfo> maps;
     [SerializeField]
     public Dictionary<float, TutorialData> timesAndTutorials; // when using remember to make a copy with new(timesAndTutorials)
 }

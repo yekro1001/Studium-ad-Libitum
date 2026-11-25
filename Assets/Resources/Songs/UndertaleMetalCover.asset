@@ -21,7 +21,9 @@ MonoBehaviour:
       Data3: -1743193673
       Data4: -369996537
     Path: event:/Music/Stages/TobyFox - Undertale (Nirre's Heavy metal remix)
-  mapper: Liza
-  map: {fileID: 4900000, guid: 7047969f3e4333a4c83fb83240e4334f, type: 3}
-  mapDifficulty: 2
+  maps:
+  - key: 2
+    value:
+      map: {fileID: 4900000, guid: 7047969f3e4333a4c83fb83240e4334f, type: 3}
+      mapper: Liza
   timesAndTutorials: []
