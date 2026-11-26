@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,14 @@ public class SettingsUIController : MonoBehaviour
     private Slider noteFramePositionSlider, noteSpeedSlider;
     [SerializeField]
     private TMP_InputField noteFramePositionInput, noteSpeedInput;
+    [SerializeField]
+    private Button resetButton;
+    [SerializeField]
+    private GameObject resetButtonBg;
+    [SerializeField]
+    private float resetTimer;
+
+    private Coroutine _resetTimerCoroutine;
 
     private void Start()
     {
@@ -17,6 +26,9 @@ public class SettingsUIController : MonoBehaviour
         noteSpeedSlider.value = SaveManager.Settings.noteSpeed;
         noteFramePositionInput.text = SaveManager.Settings.noteFramePosition.ToString();
         noteSpeedInput.text = SaveManager.Settings.noteSpeed.ToString();
+
+        // add button listeners
+        resetButton.onClick.AddListener(ResetGame);
 
         // add slider listeners
         noteFramePositionSlider.onValueChanged.AddListener(value =>
@@ -82,12 +94,44 @@ public class SettingsUIController : MonoBehaviour
         noteSpeedSlider.value = defaultSettings.noteSpeed;
     }
 
-    public void ResetGame(Button button)
+    private void ResetGame()
     {
-        button.interactable = false;
-        SaveManager.Instance.ResetSaveFile();
-        button.GetComponentInChildren<TMP_Text>().color = Color.black;
-        button.GetComponentInChildren<TMP_Text>().text = "File was reset";
+        if (_resetTimerCoroutine != null || resetTimer <= 0)
+        {
+            StopCoroutine(_resetTimerCoroutine);
+            _resetTimerCoroutine = null;
+            resetButtonBg.SetActive(false);
+            resetButton.interactable = false;
+            SaveManager.Instance.ResetSaveFile();
+            resetButton.GetComponentInChildren<TMP_Text>().text = "File was reset";
+            resetButton.GetComponentInChildren<Image>().fillAmount = 1;
+            return;
+        }
+        _resetTimerCoroutine = StartCoroutine(ResetTimerCoroutine());
+    }
+
+    private IEnumerator ResetTimerCoroutine()
+    {
+        // get components
+        TMP_Text tmpText = resetButton.GetComponentInChildren<TMP_Text>();
+        Image image = resetButton.GetComponent<Image>();
+
+        // preparation
+        string buttonInitialText = tmpText.text;
+        tmpText.text = "Press again to confirm";
+        float t = 0;
+
+        // fill image loop
+        while (t < resetTimer)
+        {
+            image.fillAmount = t / resetTimer;
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        tmpText.text = buttonInitialText;
+        image.fillAmount = 1;
+        _resetTimerCoroutine = null;
     }
 
     public void GoToScene(string sceneName)
