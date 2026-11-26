@@ -69,7 +69,7 @@ public class StoryModeUIController : MonoBehaviour
             button.GetComponentInChildren<TMP_Text>().text = _story[index].isBonusDay ? "Bonus Day" : $"Day {NumberToWord(index + 1)}";
 
             // disable if last story is incomplete
-            if (previousSong == null || (_story[index].isBonusDay && SaveManager.Save.hasGottenHappyEnding) || (previousSong.maps.Any(m => SaveManager.Save.highScores.ContainsKey(new() { songName = previousSong.name, mapDifficulty = m.Key }) && SaveManager.Save.highScores[new() { songName = previousSong.name, mapDifficulty = m.Key }] > 0)))
+            if (previousSong == null || (_story[index].isBonusDay && SaveManager.Save.hasGottenHappyEnding) || (previousSong.maps.Any(m => SaveManager.Save.highScoreInfo.ContainsKey(new() { songName = previousSong.name, mapDifficulty = m.Key }) && SaveManager.Save.highScoreInfo[new() { songName = previousSong.name, mapDifficulty = m.Key }].highscore > 0)))
             {
                 button.onClick.AddListener(() => OpenChapterInfo(index));
             }
@@ -134,7 +134,7 @@ public class StoryModeUIController : MonoBehaviour
         }
 
         // update UI
-        bestScoreText.text = SaveManager.Save.highScores.ContainsKey(new() { songName = _selectedChapter.song.name, mapDifficulty = diff }) ? SaveManager.Save.highScores[new() { songName = _selectedChapter.song.name, mapDifficulty = diff }].ToString() : "0";
+        bestScoreText.text = SaveManager.Save.highScoreInfo.ContainsKey(new() { songName = _selectedChapter.song.name, mapDifficulty = diff }) ? SaveManager.Save.highScoreInfo[new() { songName = _selectedChapter.song.name, mapDifficulty = diff }].highscore.ToString() : "0";
         mapperText.text = $"Mapped by {_selectedChapter.song.maps[diff].mapper}";
         
         // update prefs

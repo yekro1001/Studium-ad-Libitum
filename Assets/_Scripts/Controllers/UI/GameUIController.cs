@@ -121,19 +121,44 @@ public class GameUIController : MonoBehaviour
         StartCoroutine(DrawGraph(maxTime, gameController.MaxDelay));
 
         MapIdentifier mapKey = new() { songName = PlayerPrefs.GetString("selectedSong"), mapDifficulty = (Difficulty)PlayerPrefs.GetInt("selectedDifficulty") };
-        if (SaveManager.Save.highScores.ContainsKey(mapKey))
+        if (SaveManager.Save.highScoreInfo.ContainsKey(mapKey))
         {
-            SaveManager.Save.highScores[mapKey] = Mathf.Max(gameController.Score, SaveManager.Save.highScores[mapKey]);
+            int highScore = Mathf.Max(gameController.Score, SaveManager.Save.highScoreInfo[mapKey].highscore);
+            GradeInfo gradeInfo = new GradeInfo(highScore, CalulateGrade(highScore));
+            SaveManager.Save.highScoreInfo[mapKey] = gradeInfo;
         }
         else
         {
-            SaveManager.Save.highScores[mapKey] = gameController.Score;
+            GradeInfo gradeInfo = new GradeInfo(gameController.Score, CalulateGrade(gameController.Score));
+            SaveManager.Save.highScoreInfo[mapKey] = gradeInfo;
+
         }
-        
+
         PlayerPrefs.DeleteKey("selectedSong");
         PlayerPrefs.DeleteKey("selectedDifficulty");
     }
+    private Grades CalulateGrade(int Score)
+    {
+        Grades grade;
+        grade = Grades.F;
+        if (gameController.Song.winningScore < Score)
+        {
+            int ammountOfGradeAbovePass = 2;
+            grade = Grades.C;
+            int scoreDiffrence = Score - gameController.Song.winningScore;
+            int scoreSection = (gameController.Song.maxGradeScore - Score) / ammountOfGradeAbovePass;
+            int gradeIncreased = scoreDiffrence / scoreSection;
 
+            if (gradeIncreased > ammountOfGradeAbovePass)
+            {
+                gradeIncreased = ammountOfGradeAbovePass;
+            }
+            grade += gradeIncreased;
+        }
+
+
+        return grade;
+    }
     private IEnumerator DrawGraph(float maxTime, float maxDelay)
     {
         foreach (Tuple<Note, float> noteLogs in gameController.PressLogs)

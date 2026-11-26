@@ -42,4 +42,6 @@ public class StoryManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(instance);
     }
+
+    
 }

@@ -6,14 +6,14 @@ using UnityEngine;
 public struct SaveFile
 {
     [SerializeField]
-    public Dictionary<MapIdentifier, int> highScores;
+    public Dictionary<MapIdentifier, GradeInfo> highScoreInfo;
     public bool hasGottenHappyEnding;
 
     public static SaveFile Initial()
     {
         return new()
         {
-            highScores = new(),
+            highScoreInfo = new(),
             hasGottenHappyEnding = false
         };
     }
