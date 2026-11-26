@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{61e1f31e-789c-4100-8e6a-9589b7bc900e}">
+		<property name="assetPath">
+			<value>Sfx/Cutscene/Prolouge/Clock tick 3.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.23611458333333332</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{6bbfa213-82b7-4bb8-ad40-fe390f9f28e1}</destination>
+		</relationship>
+	</object>
+</objects>

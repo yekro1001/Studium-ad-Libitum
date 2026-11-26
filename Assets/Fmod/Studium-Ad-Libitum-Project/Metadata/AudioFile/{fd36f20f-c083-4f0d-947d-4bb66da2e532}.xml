@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{fd36f20f-c083-4f0d-947d-4bb66da2e532}">
 		<property name="assetPath">
-			<value>Sfx/Cutscene/NextFrameM3.wav</value>
+			<value>Sfx/Cutscene/Default/NextFrameM3.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>96</value>

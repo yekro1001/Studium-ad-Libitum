@@ -32,7 +32,7 @@
 			<destination>{2bb495b7-99ae-4713-9357-9faea2eed332}</destination>
 		</relationship>
 		<relationship name="banks">
-			<destination>{20fd2910-e124-4b97-a142-6fcfda772676}</destination>
+			<destination>{ecd71b98-dd4c-4750-955f-fe70830a5819}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixer" id="{eb90f412-4d57-4c48-aa43-8af96058854a}">
@@ -76,9 +76,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{ce053cd5-913e-4727-902d-2766030841bc}">
-		<property name="pitch">
-			<value>-1.39999998</value>
-		</property>
 		<relationship name="modulators">
 			<destination>{a6cc6ccc-3618-46e5-a584-6897024207ce}</destination>
 		</relationship>
@@ -111,7 +108,7 @@
 			<value>1</value>
 		</property>
 		<property name="amount">
-			<value>9.5</value>
+			<value>4</value>
 		</property>
 	</object>
 	<object class="MixerBusEffectChain" id="{b049efca-e683-478e-8ddc-71c654aab171}">

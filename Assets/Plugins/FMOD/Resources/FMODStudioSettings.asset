@@ -489,8 +489,8 @@ MonoBehaviour:
   MasterBanks:
   - Master
   Banks:
-  - CutSceneSoundEffects
   - Music
+  - Prologue
   - SoundEffects
   BanksToLoad: []
   LiveUpdatePort: 9264
