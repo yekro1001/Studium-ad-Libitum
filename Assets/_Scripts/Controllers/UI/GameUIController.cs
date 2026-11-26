@@ -3,11 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Xasu.HighLevel;
-using FMODUnity;
 
 public class GameUIController : MonoBehaviour
 {
@@ -18,6 +16,10 @@ public class GameUIController : MonoBehaviour
     private TMP_Text scoreText, comboText, maxComboText, scoreScaleText;
     [SerializeField]
     private Slider focusBar;
+    [SerializeField]
+    private Dictionary<TimingType, ParticleSystem[]> timingParticleSystems;
+    [SerializeField]
+    private ParticleSystem[] missParticleSystems;
     [SerializeField]
     private Button endGameButton;
     [Header("End Game UI")]
@@ -52,6 +54,7 @@ public class GameUIController : MonoBehaviour
     {
         endGamePanel.SetActive(false);
 
+        // add button listeners
         endGameButton.onClick.AddListener(() =>
         {
             resultText.text = "Ended early";
@@ -67,17 +70,30 @@ public class GameUIController : MonoBehaviour
                 });
             }
         });
-
         leaveButton.onClick.AddListener(() =>
         {
             SceneManager.LoadScene("StoryMode");
         });
-
         retryButton.onClick.AddListener(() =>
         {
             PlayerPrefs.SetString("selectedSong", gameController.Song.name);
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         });
+
+        // adjust particle colors
+        foreach (KeyValuePair<TimingType, ParticleSystem[]> pair in timingParticleSystems)
+        {
+            foreach (ParticleSystem system in pair.Value)
+            {
+                ParticleSystem.MainModule main = system.main;
+                main.startColor = pointColors[pair.Key];
+            }
+        }
+        foreach (ParticleSystem system in missParticleSystems)
+        {
+            ParticleSystem.MainModule main = system.main;
+            main.startColor = missColor;
+        }
 
         UpdateUI();
     }
@@ -165,12 +181,10 @@ public class GameUIController : MonoBehaviour
                                 case TimingType.Good:
                                     _good++;
                                     goodText.text = $"Good: {_good}";
-                                    GoodTextActive();
                                     break;
                                 case TimingType.Ok:
                                     _okay++;
                                     okayText.text = $"Okay: {_okay}";
-                                    OkayTextActive();
                                     break;
                             }
                             break;
@@ -181,41 +195,53 @@ public class GameUIController : MonoBehaviour
             yield return null;
         }
     }
-    public void MissedTextActive()
+
+    public void EmitHitResponse(int trackIndex, TimingType timing)
     {
-        Missed.gameObject.SetActive(true);
-        Invoke("HideText", 1);
+        ParticleSystem targetSystem = timingParticleSystems[timing][trackIndex];
+        targetSystem.Emit(1);
     }
-    public void OkayTextActive()
+
+    public void EmitMissResponse(int trackIndex)
     {
-        Okay.gameObject.SetActive(true);
-        Invoke("HideOKtext", 1);
+        ParticleSystem targetSystem = missParticleSystems[trackIndex];
+        targetSystem.Emit(1);
     }
-    public void GoodTextActive()
-    {
-        Good.gameObject.SetActive(true);
-        Invoke("HideGoodText", 1);
-    }
-    public void GreatTextActive()
-    {
-        Great.gameObject.SetActive(true);
-        Invoke("HideGreatText", 1);
-    }
-    public void HideGreatText()
-    {
-        Great.gameObject.SetActive(false);
-    }
-    public void HideGoodText()
-    {
-        Good.gameObject.SetActive(false);
-    }
-    public void HideOKtext()
-    {
-        Okay.gameObject.SetActive(false);
-    }
-    public void HideText()
-    {
-        Missed.gameObject.SetActive(false);
-    }
-   
+
+    //public void MissedTextActive()
+    //{
+    //    Missed.gameObject.SetActive(true);
+    //    Invoke("HideText", 1);
+    //}
+    //public void OkayTextActive()
+    //{
+    //    Okay.gameObject.SetActive(true);
+    //    Invoke("HideOKtext", 1);
+    //}
+    //public void GoodTextActive()
+    //{
+    //    Good.gameObject.SetActive(true);
+    //    Invoke("HideGoodText", 1);
+    //}
+    //public void GreatTextActive()
+    //{
+    //    Great.gameObject.SetActive(true);
+    //    Invoke("HideGreatText", 1);
+    //}
+    //public void HideGreatText()
+    //{
+    //    Great.gameObject.SetActive(false);
+    //}
+    //public void HideGoodText()
+    //{
+    //    Good.gameObject.SetActive(false);
+    //}
+    //public void HideOKtext()
+    //{
+    //    Okay.gameObject.SetActive(false);
+    //}
+    //public void HideText()
+    //{
+    //    Missed.gameObject.SetActive(false);
+    //}
 }

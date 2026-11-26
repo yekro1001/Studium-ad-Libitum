@@ -160,18 +160,7 @@ public class GameController : MonoBehaviour
                     // audio feedback
                     //MusicManager.Instance.SetVolume(1f);
 
-                    switch (pair.Key)
-                    {
-                        case TimingType.Ok:
-                            gameUIController.OkayTextActive();
-                            break;
-                        case TimingType.Good:
-                            gameUIController.GoodTextActive();
-                            break;
-                        case TimingType.Great:
-                            gameUIController.GreatTextActive();
-                            break;
-                    }
+                    gameUIController.EmitHitResponse(note.track, pair.Key);
 
                     // log note
                     if (SaveManager.Instance.XasuEnabled)
@@ -204,7 +193,7 @@ public class GameController : MonoBehaviour
             _focusLevel -= missFocusLevelDrain;
             _score -= missScorePenalty;
             _combo = 0;
-            gameUIController.MissedTextActive();
+            gameUIController.EmitMissResponse(note.track);
 
             // trigger miss sound effect
             //MusicManager.Instance.SetVolume(missVolume);
