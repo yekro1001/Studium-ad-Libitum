@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Bank" id="{20fd2910-e124-4b97-a142-6fcfda772676}">
+		<property name="name">
+			<value>CutSceneSoundEffects</value>
+		</property>
+		<relationship name="folder">
+			<destination>{9728d4a6-c683-418c-80e1-0ed3e42c5a54}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -674,23 +674,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: missingSoundEffect.Path
-      value: event:/SFX/Distractions/ThoughtBubble
+      value: event:/SFX/CutsceneSFX/NextFrameM
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: missingSoundEffect.Guid.Data1
-      value: -543726702
+      value: 1728130165
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: missingSoundEffect.Guid.Data2
-      value: 1322337582
+      value: 1188197933
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: missingSoundEffect.Guid.Data3
-      value: -73120850
+      value: -1155160686
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: missingSoundEffect.Guid.Data4
-      value: 1648426987
+      value: -1015833730
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutscene.Array.data[2].frames.Array.size
@@ -718,7 +718,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutsceneSFX.Array.data[0].cutsceneNameSFX
-      value: Prolouge
+      value: StartDay1
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[2].frames.Array.data[0]'
@@ -958,11 +958,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutsceneSFX.Array.data[0].cutsceneSoundEffect.Path
-      value: event:/SFX/Distractions/Phone notification
+      value: event:/SFX/CutsceneSFX/NextFrameP
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutsceneSFX.Array.data[0].frameSFXIndex.Array.size
-      value: 3
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutsceneSFX.Array.data[0].cutsceneIndex.Array.data[0]'
@@ -986,7 +986,51 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[2]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[3]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[4]'
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[5]'
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[6]'
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[7]'
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[8]'
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[9]'
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[10]'
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[11]'
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[12]'
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutsceneSFX.Array.data[0].frameSFXIndex.Array.data[13]'
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutsceneSFX.Array.data[0].cutsceneSFXIndex.Array.data[0]'
@@ -998,19 +1042,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutsceneSFX.Array.data[0].cutsceneSoundEffect.Guid.Data1
-      value: 807584753
+      value: -680006589
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutsceneSFX.Array.data[0].cutsceneSoundEffect.Guid.Data2
-      value: 1299914620
+      value: 1289385718
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutsceneSFX.Array.data[0].cutsceneSoundEffect.Guid.Data3
-      value: -1116925810
+      value: -570299486
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutsceneSFX.Array.data[0].cutsceneSoundEffect.Guid.Data4
-      value: 1177419345
+      value: -1268487066
       objectReference: {fileID: 0}
     - target: {fileID: 5310736234265436028, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: m_Pivot.x
