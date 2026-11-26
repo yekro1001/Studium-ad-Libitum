@@ -146,7 +146,13 @@ public class GameUIController : MonoBehaviour
             int ammountOfGradeAbovePass = 2;
             grade = Grades.C;
             int scoreDiffrence = Score - gameController.Song.winningScore;
-            int scoreSection = (gameController.Song.maxGradeScore - Score) / ammountOfGradeAbovePass;
+            int scoreSection = (gameController.Song.maxGradeScore - gameController.Song.winningScore) / ammountOfGradeAbovePass;
+            
+            if(scoreSection<= 0)
+            {
+                scoreSection = 1;
+            }
+
             int gradeIncreased = scoreDiffrence / scoreSection;
 
             if (gradeIncreased > ammountOfGradeAbovePass)

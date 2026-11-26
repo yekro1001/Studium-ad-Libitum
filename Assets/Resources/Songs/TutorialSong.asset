@@ -26,6 +26,8 @@ MonoBehaviour:
     value:
       map: {fileID: 4900000, guid: 2e6c3e6e8fed5ad4db3173832a5fd552, type: 3}
       mapper: Gudjon
+  winningScore: 100
+  maxGradeScore: 0
   timesAndTutorials:
   - key: 0.5
     value: {fileID: 11400000, guid: 5475dee5a9d9db845ae94ea816b76b14, type: 2}

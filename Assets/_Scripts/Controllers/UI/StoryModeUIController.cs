@@ -14,7 +14,7 @@ public class StoryModeUIController : MonoBehaviour
     [SerializeField]
     private Transform songListContainer, difficultyListContainer;
     [SerializeField]
-    private TMP_Text bestScoreText, songNameText, mapperText;
+    private TMP_Text bestScoreText,bestGradeText, songNameText, mapperText;
     [SerializeField]
     private Button playButton, backButton, songButtonPrefab, difficultyButtonPrefab;
     [SerializeField]
@@ -66,8 +66,11 @@ public class StoryModeUIController : MonoBehaviour
 
             // create a chapter button
             Button button = Instantiate(songButtonPrefab, songListContainer);
-            button.GetComponentInChildren<TMP_Text>().text = _story[index].isBonusDay ? "Bonus Day" : $"Day {NumberToWord(index + 1)}";
-
+            button.GetComponentInChildren<TMP_Text>().text = _story[index].isBonusDay ? "Bonus Day" : $"Day {NumberToWord(index)}";
+            if(index == 0)
+            {
+                button.GetComponentInChildren<TMP_Text>().text = _story[index].isBonusDay ? "Bonus Day" : "Prologue";
+            }
             // disable if last story is incomplete
             if (previousSong == null || (_story[index].isBonusDay && SaveManager.Save.hasGottenHappyEnding) || (previousSong.maps.Any(m => SaveManager.Save.highScoreInfo.ContainsKey(new() { songName = previousSong.name, mapDifficulty = m.Key }) && SaveManager.Save.highScoreInfo[new() { songName = previousSong.name, mapDifficulty = m.Key }].highscore > 0)))
             {
@@ -135,6 +138,8 @@ public class StoryModeUIController : MonoBehaviour
 
         // update UI
         bestScoreText.text = SaveManager.Save.highScoreInfo.ContainsKey(new() { songName = _selectedChapter.song.name, mapDifficulty = diff }) ? SaveManager.Save.highScoreInfo[new() { songName = _selectedChapter.song.name, mapDifficulty = diff }].highscore.ToString() : "0";
+        bestGradeText.text = SaveManager.Save.highScoreInfo.ContainsKey(new() { songName = _selectedChapter.song.name, mapDifficulty = diff }) ? SaveManager.Save.highScoreInfo[new() { songName = _selectedChapter.song.name, mapDifficulty = diff }].grade.ToString() : Grades.Nothing.ToString();
+
         mapperText.text = $"Mapped by {_selectedChapter.song.maps[diff].mapper}";
         
         // update prefs
