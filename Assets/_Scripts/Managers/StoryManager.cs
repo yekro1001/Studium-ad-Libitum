@@ -32,14 +32,14 @@ public class StoryManager : MonoBehaviour
 
     public Grades CurrentSongGrade(int levelIndex, Difficulty diff)
     {
-        Debug.Log("the level index is" + levelIndex);
         Grades songGrade = SaveManager.Save.highScoreInfo.ContainsKey(new() { songName = songOrder[levelIndex].song.name, mapDifficulty = diff  }) ? SaveManager.Save.highScoreInfo[new() { songName = songOrder[levelIndex].song.name, mapDifficulty = diff }].grade : Grades.Nothing;
         return songGrade;
     }
     public Grades GradeAverage(Difficulty diff)
     {
+        Debug.Log(" grade sum: " + ((int)CurrentSongGrade(1, diff) + (int)CurrentSongGrade(2, diff)));
         Grades gradeAverage = (Grades)(((int)CurrentSongGrade(1, diff) + (int)CurrentSongGrade(2,diff))/2);
-        
+        Debug.Log("the average grade: " + gradeAverage.ToString());
         return gradeAverage;
     }
 

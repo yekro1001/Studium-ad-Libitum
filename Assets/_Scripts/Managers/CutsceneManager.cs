@@ -118,19 +118,19 @@ public class CutsceneManager : MonoBehaviour
     }
     private void PlayEndGameCutscene(int cutsceneIndex)
     {
-        Debug.Log(StoryManager.instance.GetSongIndex(cutsceneIndex));
         int whichEnding = 0;
         if (cutscene[cutsceneIndex].endCutSceneIndex.Length <= 0)
         {
             EndCutscene();
             return;
         }
-        else if (cutscene[cutsceneIndex].endCutSceneIndex.Length > 1 && 1 < (int)StoryManager.instance.CurrentSongGrade(StoryManager.instance.GetSongIndex(cutsceneIndex), Difficulty.Easy))
+        else if (cutscene[cutsceneIndex].endCutSceneIndex.Length > 1 && 1 < (int)StoryManager.instance.CurrentSongGrade(StoryManager.instance.GetSongIndex(cutsceneIndex) ,Difficulty.Easy))
         {
+
             whichEnding = 1;
         }
 
-        if(StoryManager.instance.cutsceneIndex== 2 && 2< (int)StoryManager.instance.GradeAverage(Difficulty.Easy))
+        if(StoryManager.instance.GetSongIndex(cutsceneIndex) == 2 && 2< (int)StoryManager.instance.GradeAverage(Difficulty.Easy))
         {
             whichEnding = 2;
             SaveManager.Instance.SetHappyEnding(true);
@@ -140,6 +140,10 @@ public class CutsceneManager : MonoBehaviour
     
     private void NextCutScene()
     {
+        if(frameIndex >= cutscene[cutsceneIndex].frames.Length)
+        {
+            EndCutscene();
+        }
         cutsceneImage.sprite = cutscene[cutsceneIndex].frames[frameIndex]; 
 
         if(frameIndex < cutscene[cutsceneIndex].frames.Length)
