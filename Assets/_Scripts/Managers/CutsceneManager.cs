@@ -14,6 +14,7 @@ public class CutsceneObject
 {
     [SerializeField]
     private string nameOfCutscene;
+    public int[] endCutSceneIndex;
     public Sprite[] frames;
 
 
@@ -92,7 +93,7 @@ public class CutsceneManager : MonoBehaviour
         if (isPlayingCutscene)
         {
             CancelInvoke();
-            if(frameIndex < cutscene[cutsceneIndex].frames.Length - 1)
+            if(frameIndex < cutscene[cutsceneIndex].frames.Length)
             {
                 NextCutScene();
             }
@@ -111,11 +112,12 @@ public class CutsceneManager : MonoBehaviour
         NextCutScene();
         isPlayingCutscene = true;
     }
+    
     private void NextCutScene()
     {
         cutsceneImage.sprite = cutscene[cutsceneIndex].frames[frameIndex]; 
 
-        if(frameIndex < cutscene[cutsceneIndex].frames.Length-1)
+        if(frameIndex < cutscene[cutsceneIndex].frames.Length)
         {
             PlayCutsceneSFX();
             frameIndex++;
