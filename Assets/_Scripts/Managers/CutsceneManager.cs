@@ -133,7 +133,7 @@ public class CutsceneManager : MonoBehaviour
         if(StoryManager.instance.cutsceneIndex== 2 && 2< (int)StoryManager.instance.GradeAverage(Difficulty.Easy))
         {
             whichEnding = 2;
-            // happyending
+            SaveManager.Instance.SetHappyEnding(true);
         }
         PlayCutscene(cutscene[cutsceneIndex].endCutSceneIndex[whichEnding]);
     }
