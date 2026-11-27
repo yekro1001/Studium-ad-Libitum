@@ -30,6 +30,8 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private TMP_Text resultText, finalScoreText, greatText, goodText, okayText, missText, distractionText;
     [SerializeField]
+    private Image gradeImage;
+    [SerializeField]
     private GameObject graphPointPrefab, graphMissSeparatorPrefab;
     [Header("Values")]
     [SerializeField]
@@ -38,7 +40,8 @@ public class GameUIController : MonoBehaviour
     private Color missColor;
     [SerializeField]
     TMP_Text Missed, Okay, Good, Great;
-
+    [SerializeField]
+    private Dictionary<Grades, Sprite> gradeSprites;
 
     [Header("Shader")]
     [SerializeField]
@@ -226,6 +229,7 @@ public class GameUIController : MonoBehaviour
             }
             yield return null;
         }
+        gradeImage.sprite = gradeSprites[CalulateGrade(gameController.Score)];
     }
 
     public void EmitHitResponse(int trackIndex, TimingType timing)

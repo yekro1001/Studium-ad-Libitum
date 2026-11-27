@@ -126,6 +126,11 @@ public class SaveManager : MonoBehaviour
         _settings = GameSettings.Default();
     }
 
+    public void SetHappyEnding(bool value)
+    {
+        _save.hasGottenHappyEnding = value;
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         AccessibleTracker.Instance.Accessed(scene.name.Replace(" ", "_"), AccessibleTracker.AccessibleType.Screen);
