@@ -18,7 +18,7 @@ public class StoryModeUIController : MonoBehaviour
     [SerializeField]
     private Button playButton, backButton, songButtonPrefab, difficultyButtonPrefab;
     [SerializeField]
-    private Dictionary<Difficulty, Color> difficultyButtonColors;
+    private Dictionary<Difficulty, Sprite> difficultyButtonSprites;
 
     private ImmutableArray<StoryStruct> _story;
     private StoryStruct _selectedChapter;
@@ -67,7 +67,7 @@ public class StoryModeUIController : MonoBehaviour
             // create a chapter button
             Button button = Instantiate(songButtonPrefab, songListContainer);
             button.GetComponentInChildren<TMP_Text>().text = _story[index].isBonusDay ? "Bonus Day" : $"Day {NumberToWord(index)}";
-            if(index == 0)
+            if (index == 0)
             {
                 button.GetComponentInChildren<TMP_Text>().text = _story[index].isBonusDay ? "Bonus Day" : "Prologue";
             }
@@ -103,9 +103,7 @@ public class StoryModeUIController : MonoBehaviour
         foreach (Difficulty diff in _selectedChapter.song.maps.Keys.OrderBy(k => k))
         {
             Button button = Instantiate(difficultyButtonPrefab, difficultyListContainer);
-            button.GetComponentInChildren<TMP_Text>().text = diff.ToString();
-            button.GetComponent<Image>().color = difficultyButtonColors[diff];
-            button.GetComponentInChildren<TMP_Text>().color = ColorConvertor.ToTextColor(difficultyButtonColors[diff]);
+            button.GetComponent<Image>().sprite = difficultyButtonSprites[diff];
             button.onClick.AddListener(() => OpenDifficultyInfo(diff, button));
             if (diff == minDiff)
             {
@@ -123,17 +121,7 @@ public class StoryModeUIController : MonoBehaviour
         // enable all other buttons and disable pressed one
         foreach (Button otherBtn in difficultyListContainer.GetComponentsInChildren<Button>())
         {
-            if (otherBtn == button)
-            {
-                otherBtn.GetComponent<Image>().color = ColorConvertor.ToTextColor(difficultyButtonColors[diff]);
-                otherBtn.GetComponentInChildren<TMP_Text>().color = difficultyButtonColors[diff];
-            }
-            else
-            {
-                Difficulty otherDiff = Enum.Parse<Difficulty>(otherBtn.GetComponentInChildren<TMP_Text>().text);
-                otherBtn.GetComponent<Image>().color = difficultyButtonColors[otherDiff];
-                otherBtn.GetComponentInChildren<TMP_Text>().color = ColorConvertor.ToTextColor(difficultyButtonColors[otherDiff]);
-            }
+            otherBtn.enabled = otherBtn != button;
         }
 
         // update UI
