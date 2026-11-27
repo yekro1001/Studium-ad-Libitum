@@ -1,8 +1,6 @@
 using FMOD.Studio;
 using FMODUnity;
 using System;
-using System.Reflection;
-using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
@@ -77,12 +75,17 @@ public class CutsceneManager : MonoBehaviour
         cutsceneImage = transform.GetChild(0).GetComponent<Image>();
         cutsceneImage.enabled = false;
         eventTrigerAnyButton = InputSystem.onAnyButtonPress.Call(ctrl => SkipCutscene());
-
-        PlayCutscene(StoryManager.instance.cutsceneIndex);
+        if (StoryManager.instance.playEndDayCutscene)
+        {
+            PlayEndGameCutscene(StoryManager.instance.cutsceneIndex);
+        }
+        else
+        {
+            PlayCutscene(StoryManager.instance.cutsceneIndex);
+        }
 
         skipCutsceneButton.onClick.AddListener(() =>
         {
-            Debug.Log("hello from button");
             EndCutscene();
         });
 
@@ -104,6 +107,7 @@ public class CutsceneManager : MonoBehaviour
         }
       
     }
+    
     public void PlayCutscene(int cutsceneIndex)
     {
         cutsceneImage.enabled = true;
@@ -111,6 +115,27 @@ public class CutsceneManager : MonoBehaviour
         frameIndex = 0;
         NextCutScene();
         isPlayingCutscene = true;
+    }
+    private void PlayEndGameCutscene(int cutsceneIndex)
+    {
+        Debug.Log(StoryManager.instance.GetSongIndex(cutsceneIndex));
+        int whichEnding = 0;
+        if (cutscene[cutsceneIndex].endCutSceneIndex.Length <= 0)
+        {
+            EndCutscene();
+            return;
+        }
+        else if (cutscene[cutsceneIndex].endCutSceneIndex.Length > 1 && 1 < (int)StoryManager.instance.CurrentSongGrade(StoryManager.instance.GetSongIndex(cutsceneIndex), Difficulty.Easy))
+        {
+            whichEnding = 1;
+        }
+
+        if(StoryManager.instance.cutsceneIndex== 2 && 2< (int)StoryManager.instance.GradeAverage(Difficulty.Easy))
+        {
+            whichEnding = 2;
+            // happyending
+        }
+        PlayCutscene(cutscene[cutsceneIndex].endCutSceneIndex[whichEnding]);
     }
     
     private void NextCutScene()
@@ -132,7 +157,15 @@ public class CutsceneManager : MonoBehaviour
     {
         CancelInvoke();
         isPlayingCutscene = false;
-        SceneManager.LoadScene("Game");
+        if (StoryManager.instance.playEndDayCutscene)
+        {
+            StoryManager.instance.playEndDayCutscene = false;
+            SceneManager.LoadScene("StoryMode");
+        }
+        else
+        {
+            SceneManager.LoadScene("Game");
+        }
     }
 
 

@@ -72,7 +72,8 @@ public class GameUIController : MonoBehaviour
         });
         leaveButton.onClick.AddListener(() =>
         {
-            SceneManager.LoadScene("StoryMode");
+            StoryManager.instance.playEndDayCutscene = true;
+            SceneManager.LoadScene("Cutscene");
         });
         retryButton.onClick.AddListener(() =>
         {
