@@ -121,7 +121,7 @@ public class StoryModeUIController : MonoBehaviour
         // enable all other buttons and disable pressed one
         foreach (Button otherBtn in difficultyListContainer.GetComponentsInChildren<Button>())
         {
-            otherBtn.enabled = otherBtn != button;
+            otherBtn.interactable = otherBtn != button;
         }
 
         // update UI
