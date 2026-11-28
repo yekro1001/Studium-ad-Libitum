@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8c9280710c94ff4195b99cf08467a6b, type: 3}
-  m_Name: UndertaleMetalCover
+  m_Name: Synthetic Eden
   m_EditorClassIdentifier: Assembly-CSharp::SongScriptable
-  songName: Undertale (Nirre's Metal Cover)
-  songArtist: Toby Fox
+  songName: Synthetic Eden
+  songArtist: David J. Barrios
   songEvent:
     Guid:
       Data1: 710788397
@@ -24,7 +24,7 @@ MonoBehaviour:
   maps:
   - key: 2
     value:
-      map: {fileID: 4900000, guid: 7047969f3e4333a4c83fb83240e4334f, type: 3}
+      map: {fileID: 4900000, guid: bb1a2ab4ff7786247812e21db5ba1f77, type: 3}
       mapper: Liza
   winningScore: 0
   maxGradeScore: 0

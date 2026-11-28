@@ -1705,7 +1705,7 @@ MonoBehaviour:
     isBonusDay: 0
   - song: {fileID: 11400000, guid: 6827caac754d0c44cb6736aa37b44685, type: 2}
     hasCutScene: 0
-    whichCutscene: 4
+    whichCutscene: 0
     isBonusDay: 1
   cutsceneIndex: 0
   playEndDayCutscene: 0
