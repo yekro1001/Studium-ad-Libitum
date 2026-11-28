@@ -90,7 +90,7 @@ public class StoryModeUIController : MonoBehaviour
         songStatsPanel.SetActive(true);
         playButton.interactable = true;
         _selectedChapter = _story[index];
-        songNameText.text = $"Song: {_selectedChapter.song.songName} - {_selectedChapter.song.songArtist}";
+        songNameText.text = $"Song: {_selectedChapter.song.songArtist} - {_selectedChapter.song.songName}";
         Difficulty minDiff = _selectedChapter.song.maps.Keys.Min();
 
         // clear existing buttons of any
