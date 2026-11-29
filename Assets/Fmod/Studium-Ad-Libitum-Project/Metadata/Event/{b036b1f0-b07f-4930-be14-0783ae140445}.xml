@@ -62,8 +62,6 @@
 		<relationship name="modules">
 			<destination>{55459f84-ca9f-410b-ab48-20598bab8eae}</destination>
 			<destination>{f068f104-dd15-4968-bd67-b8c8f8a70ea6}</destination>
-			<destination>{173e22ac-730b-489b-a8d2-86f098be74d2}</destination>
-			<destination>{8b3f3478-7696-40c1-ab30-4d0cee58c60a}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{92cdf106-5641-4d73-b2a9-c51b489b5469}</destination>
@@ -73,8 +71,6 @@
 		<relationship name="modules">
 			<destination>{55459f84-ca9f-410b-ab48-20598bab8eae}</destination>
 			<destination>{f068f104-dd15-4968-bd67-b8c8f8a70ea6}</destination>
-			<destination>{173e22ac-730b-489b-a8d2-86f098be74d2}</destination>
-			<destination>{8b3f3478-7696-40c1-ab30-4d0cee58c60a}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{03f3138b-f5bd-4b0a-ad09-8da263ddcedc}">
@@ -104,7 +100,7 @@
 	</object>
 	<object class="SingleSound" id="{f068f104-dd15-4968-bd67-b8c8f8a70ea6}">
 		<property name="start">
-			<value>0.5</value>
+			<value>0.75</value>
 		</property>
 		<property name="length">
 			<value>0.2639062499999999</value>
@@ -114,28 +110,6 @@
 		</property>
 		<relationship name="audioFile">
 			<destination>{5290dcbe-f054-4519-9b14-556e99f50a66}</destination>
-		</relationship>
-	</object>
-	<object class="SingleSound" id="{173e22ac-730b-489b-a8d2-86f098be74d2}">
-		<property name="start">
-			<value>1</value>
-		</property>
-		<property name="length">
-			<value>0.23611458333333246</value>
-		</property>
-		<relationship name="audioFile">
-			<destination>{61e1f31e-789c-4100-8e6a-9589b7bc900e}</destination>
-		</relationship>
-	</object>
-	<object class="SingleSound" id="{8b3f3478-7696-40c1-ab30-4d0cee58c60a}">
-		<property name="start">
-			<value>1.5</value>
-		</property>
-		<property name="length">
-			<value>0.34795833333333448</value>
-		</property>
-		<relationship name="audioFile">
-			<destination>{e320d94f-ec7c-4574-b58b-335203b91dbc}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{92cdf106-5641-4d73-b2a9-c51b489b5469}">

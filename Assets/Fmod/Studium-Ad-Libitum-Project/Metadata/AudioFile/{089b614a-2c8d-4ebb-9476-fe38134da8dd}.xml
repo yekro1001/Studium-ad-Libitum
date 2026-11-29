@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{cc7ee3c0-eb13-48bc-a357-f79c6945aacf}">
+	<object class="AudioFile" id="{089b614a-2c8d-4ebb-9476-fe38134da8dd}">
 		<property name="assetPath">
-			<value>Sfx/Cutscene/Day 1/User Interface, Beep, Positive, Soft, Ascending Scale SND68373.wav</value>
+			<value>Music/Stages/David J. Barrios - Intense Doom Style Instrumental Metal - _SYNTHETIC EDEN_.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
 		</property>
 		<property name="frequencyInKHz">
-			<value>96</value>
+			<value>44.0999985</value>
 		</property>
 		<property name="channelCount">
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>0.42597916666666669</value>
+			<value>143.9869387755102</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{6bbfa213-82b7-4bb8-ad40-fe390f9f28e1}</destination>
