@@ -98,7 +98,6 @@ public class SaveManager : MonoBehaviour
         }
     }
 
-#if !UNITY_WEBGL
     private void OnApplicationQuit()
     {
         // log game quit
@@ -115,7 +114,6 @@ public class SaveManager : MonoBehaviour
 
         SaveEverything();
     }
-#endif
 
     private void SaveEverything()
     {
