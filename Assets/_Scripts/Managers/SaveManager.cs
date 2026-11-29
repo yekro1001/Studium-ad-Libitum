@@ -115,6 +115,22 @@ public class SaveManager : MonoBehaviour
         SaveEverything();
     }
 
+    private void OnApplicationFocus(bool focus)
+    {
+        if (!focus)
+        {
+            SaveEverything();
+        }
+    }
+
+    private void OnApplicationPause(bool pause)
+    {
+        if (pause)
+        {
+            SaveEverything();
+        }
+    }
+
     private void SaveEverything()
     {
         PlayerPrefs.SetString("settings", JsonConvert.SerializeObject(_settings));
