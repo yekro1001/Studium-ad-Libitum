@@ -737,6 +737,7 @@ MonoBehaviour:
   bestGradeText: {fileID: 975693818}
   songNameText: {fileID: 2080352241}
   mapperText: {fileID: 53479458}
+  hintText: {fileID: 1321332693}
   playButton: {fileID: 1018280769}
   backButton: {fileID: 43841230}
   songButtonPrefab: {fileID: 8218331174514022038, guid: 57fe98e1d6c6d4247a35d367d42226cd, type: 3}
@@ -2183,8 +2184,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 425108332}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.1, y: 0}
-  m_AnchorMax: {x: 0.9, y: 0.045}
+  m_AnchorMin: {x: 0.05, y: 0}
+  m_AnchorMax: {x: 0.95, y: 0.045}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2235,7 +2236,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 33.5
+  m_fontSize: 37.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2252,7 +2253,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}

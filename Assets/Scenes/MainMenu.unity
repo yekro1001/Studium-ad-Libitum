@@ -335,11 +335,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   musicEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1940325573
+      Data2: 1105114323
+      Data3: -1165592653
+      Data4: -801161498
+    Path: event:/Music/Stages/TestStageTrack2 - ODYB(CityTheme)
   currentTimeInSeconds: 0
   fadeParameterValue: 0.8
   isPaused: 0

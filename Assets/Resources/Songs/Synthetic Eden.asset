@@ -16,11 +16,11 @@ MonoBehaviour:
   songArtist: David J. Barrios
   songEvent:
     Guid:
-      Data1: 710788397
-      Data2: 1147918827
-      Data3: -1743193673
-      Data4: -369996537
-    Path: event:/Music/Stages/TobyFox - Undertale (Nirre's Heavy metal remix)
+      Data1: -933150699
+      Data2: 1140719650
+      Data3: -80295013
+      Data4: 1314148474
+    Path: event:/Music/Stages/_SYNTHETIC EDEN_ - David J. Barrios
   maps:
   - key: 2
     value:
