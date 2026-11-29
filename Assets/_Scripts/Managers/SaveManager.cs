@@ -84,6 +84,21 @@ public class SaveManager : MonoBehaviour
         _settings = updateFunc(_settings);
     }
 
+    private async void Start()
+    {
+        if (enableXasu)
+        {
+            await XasuTracker.Instance.Init();
+
+            // log game open
+            _ = CompletableTracker.Instance.Initialized($"{Application.productName.Replace(" ", "_")}", CompletableTracker.CompletableType.Game).WithContextExtension("http://activitystrea.ms/device", SystemInfo.deviceType);
+
+            // start logging scene changes
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+    }
+
+#if !UNITY_WEBGL
     private void OnApplicationQuit()
     {
         // log game quit
@@ -98,22 +113,15 @@ public class SaveManager : MonoBehaviour
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
+        SaveEverything();
+    }
+#endif
+
+    private void SaveEverything()
+    {
         PlayerPrefs.SetString("settings", JsonConvert.SerializeObject(_settings));
         PlayerPrefs.SetString("save", JsonConvert.SerializeObject(_save));
-    }
-
-    private async void Start()
-    {
-        if (enableXasu)
-        {
-            await XasuTracker.Instance.Init();
-
-            // log game open
-            _ = CompletableTracker.Instance.Initialized($"{Application.productName.Replace(" ", "_")}", CompletableTracker.CompletableType.Game).WithContextExtension("http://activitystrea.ms/device", SystemInfo.deviceType);
-
-            // start logging scene changes
-            SceneManager.sceneLoaded += OnSceneLoaded;
-        }
+        PlayerPrefs.Save();
     }
 
     public void ResetSaveFile()
@@ -134,5 +142,10 @@ public class SaveManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         AccessibleTracker.Instance.Accessed(scene.name.Replace(" ", "_"), AccessibleTracker.AccessibleType.Screen);
+
+        // enable save checkpoints if web build
+#if UNITY_WEBGL
+        SaveEverything();
+#endif
     }
 }
