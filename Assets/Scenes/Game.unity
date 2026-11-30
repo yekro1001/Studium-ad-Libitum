@@ -1895,10 +1895,6 @@ MonoBehaviour:
   - key: 1
     value: {r: 0, g: 0.5882353, b: 0, a: 1}
   missColor: {r: 1, g: 0, b: 0, a: 1}
-  Missed: {fileID: 0}
-  Okay: {fileID: 0}
-  Good: {fileID: 0}
-  Great: {fileID: 0}
   gradeSprites:
   - key: 0
     value: {fileID: 21300000, guid: fd4d50e5b0232454da8a3591b899296e, type: 3}
