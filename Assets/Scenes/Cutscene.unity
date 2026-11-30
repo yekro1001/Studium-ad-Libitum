@@ -511,54 +511,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1218877840
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1218877842}
-  - component: {fileID: 1218877841}
-  m_Layer: 0
-  m_Name: XasuTracker
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1218877841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1218877840}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce9251e9e3ed36f4eb38a5089a747a25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: xasu::Xasu.XasuTracker
-  AutoStart: 0
-  EnableDebugLogging: 0
-  CanLoadConfigFromURL: 1
-  processingLoopTime: 1
---- !u!4 &1218877842
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1218877840}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1489865223
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,7 +656,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutscene.Array.data[7].frames.Array.size
-      value: 9
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutsceneSFX.Array.data[0].cutsceneNameSFX
@@ -901,35 +853,35 @@ PrefabInstance:
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[1]'
       value: 
-      objectReference: {fileID: -4951937966231607109, guid: b67e955230785184db59fa29984d4cad, type: 3}
+      objectReference: {fileID: -8244063901883047143, guid: e615a98443366be4ba793e039dac7130, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[2]'
       value: 
-      objectReference: {fileID: -8244063901883047143, guid: e615a98443366be4ba793e039dac7130, type: 3}
+      objectReference: {fileID: 7890729608666339408, guid: 273852ac78c306c44957f539e8137d63, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[3]'
       value: 
-      objectReference: {fileID: 7890729608666339408, guid: 273852ac78c306c44957f539e8137d63, type: 3}
+      objectReference: {fileID: 8267350392712400681, guid: c1f3bfb975424e34288acf2bb773a97d, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[4]'
       value: 
-      objectReference: {fileID: 8267350392712400681, guid: c1f3bfb975424e34288acf2bb773a97d, type: 3}
+      objectReference: {fileID: 2079788358519901189, guid: 27c7f697a7cc43f42925e9b78d650b17, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[5]'
       value: 
-      objectReference: {fileID: 2079788358519901189, guid: 27c7f697a7cc43f42925e9b78d650b17, type: 3}
+      objectReference: {fileID: 6315868189031020230, guid: ac2851f5a9251504587dad2be2eb3667, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[6]'
       value: 
-      objectReference: {fileID: 6315868189031020230, guid: ac2851f5a9251504587dad2be2eb3667, type: 3}
+      objectReference: {fileID: 3813564016205036332, guid: 9d6fdfedcc14ece4a875c5d1b1148306, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[7]'
       value: 
-      objectReference: {fileID: 3813564016205036332, guid: 9d6fdfedcc14ece4a875c5d1b1148306, type: 3}
+      objectReference: {fileID: -8461688551629748304, guid: 6148669165cb7b140ada718969d78a67, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[8]'
       value: 
-      objectReference: {fileID: -8461688551629748304, guid: 6148669165cb7b140ada718969d78a67, type: 3}
+      objectReference: {fileID: -4951937966231607109, guid: b67e955230785184db59fa29984d4cad, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[4].frames.Array.data[10]'
       value: 
@@ -1539,4 +1491,3 @@ SceneRoots:
   - {fileID: 965213287}
   - {fileID: 285400646}
   - {fileID: 1489865226}
-  - {fileID: 1218877842}
