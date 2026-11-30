@@ -26,6 +26,6 @@ MonoBehaviour:
     value:
       map: {fileID: 4900000, guid: 75ff896ab7366e7498f51d5171cf450b, type: 3}
       mapper: Gudjon
-  winningScore: 1200
-  maxGradeScore: 2000
+  winningScore: 1800
+  maxGradeScore: 2200
   timesAndTutorials: []
