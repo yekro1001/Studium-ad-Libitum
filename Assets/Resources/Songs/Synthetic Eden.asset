@@ -26,6 +26,10 @@ MonoBehaviour:
     value:
       map: {fileID: 4900000, guid: bb1a2ab4ff7786247812e21db5ba1f77, type: 3}
       mapper: Liza
+  - key: 1
+    value:
+      map: {fileID: 4900000, guid: 0d5db425c347ffb4fa75bdf33db107c9, type: 3}
+      mapper: Liza
   winningScore: 0
   maxGradeScore: 0
   timesAndTutorials: []
