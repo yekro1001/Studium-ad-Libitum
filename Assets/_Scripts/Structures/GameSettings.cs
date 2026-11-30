@@ -12,10 +12,6 @@ public struct GameSettings
     public float noteFramePosition;
     [Min(0)]
     public float noteSpeed;
-    //[Min(0)]
-    //public float spawnDistance;
-    //[Min(0)]
-    //public float despawnDistance;
 
     public static GameSettings Default()
     {
@@ -23,9 +19,7 @@ public struct GameSettings
         {
             musicVolume = 0.5f,
             noteFramePosition = -320,
-            noteSpeed = 1000,
-            //spawnDistance = 1920,
-            //despawnDistance = 500,
+            noteSpeed = 1500,
         };
     }
 }
