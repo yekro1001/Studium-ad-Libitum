@@ -92,10 +92,9 @@ public class SaveManager : MonoBehaviour
 
             // log game open
             _ = CompletableTracker.Instance.Initialized($"{Application.productName.Replace(" ", "_")}", CompletableTracker.CompletableType.Game).WithContextExtension("http://activitystrea.ms/device", SystemInfo.deviceType);
-
-            // start logging scene changes
-            SceneManager.sceneLoaded += OnSceneLoaded;
         }
+
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void OnApplicationQuit()
@@ -108,10 +107,9 @@ public class SaveManager : MonoBehaviour
 
             Progress<float> progress = new();
             progress.ProgressChanged += (_, p) => Debug.Log("Finalization progress: " + p);
-
-            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
 
+        SceneManager.sceneLoaded -= OnSceneLoaded;
         SaveEverything();
     }
 
@@ -155,7 +153,11 @@ public class SaveManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        AccessibleTracker.Instance.Accessed(scene.name.Replace(" ", "_"), AccessibleTracker.AccessibleType.Screen);
+        // start logging scene changes
+        if (enableXasu)
+        {
+            AccessibleTracker.Instance.Accessed(scene.name.Replace(" ", "_"), AccessibleTracker.AccessibleType.Screen);
+        }
 
         // enable save checkpoints if web build
 #if UNITY_WEBGL
