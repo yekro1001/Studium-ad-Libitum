@@ -489,6 +489,7 @@ MonoBehaviour:
   MasterBanks:
   - Master
   Banks:
+  - Day  1
   - Music
   - Prologue
   - SoundEffects
