@@ -39,8 +39,6 @@ public class GameUIController : MonoBehaviour
     [SerializeField]
     private Color missColor;
     [SerializeField]
-    TMP_Text Missed, Okay, Good, Great;
-    [SerializeField]
     private Dictionary<Grades, Sprite> gradeSprites;
 
     [Header("Shader")]
@@ -243,41 +241,4 @@ public class GameUIController : MonoBehaviour
         ParticleSystem targetSystem = missParticleSystems[trackIndex];
         targetSystem.Emit(1);
     }
-
-    //public void MissedTextActive()
-    //{
-    //    Missed.gameObject.SetActive(true);
-    //    Invoke("HideText", 1);
-    //}
-    //public void OkayTextActive()
-    //{
-    //    Okay.gameObject.SetActive(true);
-    //    Invoke("HideOKtext", 1);
-    //}
-    //public void GoodTextActive()
-    //{
-    //    Good.gameObject.SetActive(true);
-    //    Invoke("HideGoodText", 1);
-    //}
-    //public void GreatTextActive()
-    //{
-    //    Great.gameObject.SetActive(true);
-    //    Invoke("HideGreatText", 1);
-    //}
-    //public void HideGreatText()
-    //{
-    //    Great.gameObject.SetActive(false);
-    //}
-    //public void HideGoodText()
-    //{
-    //    Good.gameObject.SetActive(false);
-    //}
-    //public void HideOKtext()
-    //{
-    //    Okay.gameObject.SetActive(false);
-    //}
-    //public void HideText()
-    //{
-    //    Missed.gameObject.SetActive(false);
-    //}
 }
