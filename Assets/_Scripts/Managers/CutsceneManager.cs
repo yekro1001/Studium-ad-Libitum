@@ -163,6 +163,7 @@ public class CutsceneManager : MonoBehaviour
         isPlayingCutscene = false;
         if (StoryManager.instance.playEndDayCutscene)
         {
+            StopCutsceneSFX();
             StoryManager.instance.playEndDayCutscene = false;
             SceneManager.LoadScene("StoryMode");
         }
@@ -189,6 +190,7 @@ public class CutsceneManager : MonoBehaviour
 
     private void StopCutsceneSFX()
     {
+        cutsceneSFXInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
     }
 
