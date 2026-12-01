@@ -24,13 +24,13 @@ public class GameUIController : MonoBehaviour
     private Button endGameButton;
     [Header("End Game UI")]
     [SerializeField]
+    private Image gradeImage;
+    [SerializeField]
     private Button leaveButton, retryButton;
     [SerializeField]
     private GameObject endGamePanel, graphPanel;
     [SerializeField]
     private TMP_Text resultText, finalScoreText, greatText, goodText, okayText, missText, distractionText;
-    [SerializeField]
-    private Image gradeImage;
     [SerializeField]
     private GameObject graphPointPrefab, graphMissSeparatorPrefab;
     [Header("Values")]

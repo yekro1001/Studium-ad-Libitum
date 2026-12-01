@@ -651,12 +651,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 110.1
+  m_fontSize: 75.65
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 1
-  m_fontSizeMax: 999
+  m_fontSizeMax: 76
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -1357,7 +1357,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 38.5
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1494,12 +1494,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 110.1
+  m_fontSize: 76
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 1
-  m_fontSizeMax: 999
+  m_fontSizeMax: 76
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -1873,6 +1873,7 @@ MonoBehaviour:
   - {fileID: 2013813545}
   - {fileID: 178598392}
   endGameButton: {fileID: 601740418}
+  gradeImage: {fileID: 826846601}
   leaveButton: {fileID: 1226187203}
   retryButton: {fileID: 1267056550}
   endGamePanel: {fileID: 842196601}
@@ -1884,7 +1885,6 @@ MonoBehaviour:
   okayText: {fileID: 788523048}
   missText: {fileID: 1822853300}
   distractionText: {fileID: 700284396}
-  gradeImage: {fileID: 826846601}
   graphPointPrefab: {fileID: 7091231909139597851, guid: e0722914ab7efca43a4b8cc1f2f0d92b, type: 3}
   graphMissSeparatorPrefab: {fileID: 683008063787561041, guid: 064ae1a20c6b5864a8dac6d83245f500, type: 3}
   pointColors:
@@ -3725,7 +3725,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &842196602
 RectTransform:
   m_ObjectHideFlags: 0
