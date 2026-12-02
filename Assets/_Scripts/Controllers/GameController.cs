@@ -34,11 +34,16 @@ public class GameController : MonoBehaviour
     private float _focusLevel;
     private float _unscaledAccuracyPoints;
     private readonly List<Tuple<Note, float>> _pressLogs = new();
+    private readonly Dictionary<TimingType, int> _timingCounts = new();
+    private int _missCount, _distractionCount;
     private bool _isGameOver;
 
     public SongScriptable Song => _song;
     public Difficulty Difficulty => _difficulty;
     public ImmutableDictionary<TimingType, TimingTypeInfo> TimingTimesAndPoints => timingTimesAndPoints.ToImmutableDictionary();
+    public ImmutableDictionary<TimingType, int> TimingCounts => _timingCounts.ToImmutableDictionary();
+    public int MissCount => _missCount;
+    public int DistractionCount => _distractionCount;
     public float MaxDelay => timingTimesAndPoints.Values.Max(t => t.maxDelay);
     public int Score => _score;
     public int Combo => _combo;
@@ -62,7 +67,7 @@ public class GameController : MonoBehaviour
         // set default focus
         _focusLevel = defaultFocusLevel;
 
-        // load song and map
+        // load song
         string selectedSong = PlayerPrefs.GetString("selectedSong", null);
         try
         {
@@ -79,11 +84,18 @@ public class GameController : MonoBehaviour
             _song = allSongs[Random.Range(0, allSongs.Length)];
         }
 
+        // load map
         _difficulty = (Difficulty)PlayerPrefs.GetInt("selectedDifficulty", 0);
         if (!_song.maps.ContainsKey(_difficulty))
         {
             Debug.LogWarning("Difficulty not found, choosing easiest available...");
             _difficulty = _song.maps.Keys.Min();
+        }
+
+        // initialize timing counts
+        foreach (TimingType timingType in Enum.GetValues(typeof(TimingType)))
+        {
+            _timingCounts.Add(timingType, 0);
         }
     }
 
@@ -138,6 +150,7 @@ public class GameController : MonoBehaviour
             return false;
         }
 
+        // log note score for graph
         if (note.type != NoteType.Distraction || time != float.PositiveInfinity)
         {
             _pressLogs.Add(new(note, -delay));
@@ -156,6 +169,7 @@ public class GameController : MonoBehaviour
                     _combo++;
                     _maxCombo = Mathf.Max(_maxCombo, _combo);
                     _unscaledAccuracyPoints += timingTimesAndPoints[pair.Key].percentage;
+                    _timingCounts[pair.Key]++;
 
                     // audio feedback
                     //MusicManager.Instance.SetVolume(1f);
@@ -173,7 +187,7 @@ public class GameController : MonoBehaviour
                     _score -= distractionScorePenalty;
                     _focusLevel -= distractionFocusDrain;
                     _combo = 0;
-                    //gameUIController.PlayDistractionCutscene();
+                    _distractionCount++;
 
                     // play distraction sound
                     _distractionNoteHitInstance.start();
@@ -193,6 +207,7 @@ public class GameController : MonoBehaviour
             _focusLevel -= missFocusLevelDrain;
             _score -= missScorePenalty;
             _combo = 0;
+            _missCount++;
             gameUIController.EmitMissResponse(note.track);
 
             // trigger miss sound effect

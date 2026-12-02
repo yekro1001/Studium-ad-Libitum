@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -49,8 +47,6 @@ public class GameUIController : MonoBehaviour
     private float maxVolume = 1f;
     public float minVolume = 0.2f;
 
-    private int _great, _good, _okay, _miss, _distraction;
-
     private void Start()
     {
         endGamePanel.SetActive(false);
@@ -97,48 +93,60 @@ public class GameUIController : MonoBehaviour
             main.startColor = missColor;
         }
 
+        // adjust end game note counter colors
+        greatText.color = pointColors[TimingType.Great];
+        goodText.color = pointColors[TimingType.Good];
+        okayText.color = pointColors[TimingType.Ok];
+        missText.color = missColor;
+        distractionText.color = missColor;
+
         UpdateUI();
     }
 
     public void UpdateUI()
     {
         scoreText.text = $"Score: {gameController.Score}";
-        comboText.text = $"C: {gameController.Combo}";
-        maxComboText.text = $"MC: {gameController.MaxCombo}";
+        //comboText.text = $"C: {gameController.Combo}";
+        //maxComboText.text = $"MC: {gameController.MaxCombo}";
         focusBar.value = gameController.FocusLevel;
         scoreScaleText.text = $"x{gameController.ScoreScale:0.##}";
 
         MusicManager.Instance.SetVolume(Mathf.Lerp(minVolume, maxVolume, focusBar.value));
         screenBorderMaterial.SetFloat("_BorderStrength", 14 * focusBar.value);
-
     }
 
     public void InitiateEndGameSequence()
     {
-        float maxTime = MusicManager.Instance.currentTimeInSeconds; // todo change to total time of the song (mb)
+        //float maxTime = MusicManager.Instance.currentTimeInSeconds; // todo change to total time of the song (mb)
         MusicManager.Instance.StopTrack();
 
         finalScoreText.text = $"Final Score: {gameController.Score}";
+        Grades grade = CalulateGrade(gameController.Score);
+        gradeImage.sprite = gradeSprites[grade];
+        greatText.text = $"Great: {gameController.TimingCounts[TimingType.Great]}";
+        goodText.text = $"Good: {gameController.TimingCounts[TimingType.Good]}";
+        okayText.text = $"Okay: {gameController.TimingCounts[TimingType.Ok]}";
+        missText.text = $"Miss: {gameController.MissCount}";
+        distractionText.text = $"Distraction: {gameController.DistractionCount}";
         endGamePanel.SetActive(true);
-        StartCoroutine(DrawGraph(maxTime, gameController.MaxDelay));
 
         MapIdentifier mapKey = new() { songName = PlayerPrefs.GetString("selectedSong"), mapDifficulty = (Difficulty)PlayerPrefs.GetInt("selectedDifficulty") };
         if (SaveManager.Save.highScoreInfo.ContainsKey(mapKey))
         {
             int highScore = Mathf.Max(gameController.Score, SaveManager.Save.highScoreInfo[mapKey].highscore);
-            GradeInfo gradeInfo = new GradeInfo(highScore, CalulateGrade(highScore));
+            GradeInfo gradeInfo = new(highScore, CalulateGrade(highScore));
             SaveManager.Save.highScoreInfo[mapKey] = gradeInfo;
         }
         else
         {
-            GradeInfo gradeInfo = new GradeInfo(gameController.Score, CalulateGrade(gameController.Score));
+            GradeInfo gradeInfo = new(gameController.Score, grade);
             SaveManager.Save.highScoreInfo[mapKey] = gradeInfo;
-
         }
 
         PlayerPrefs.DeleteKey("selectedSong");
         PlayerPrefs.DeleteKey("selectedDifficulty");
     }
+
     private Grades CalulateGrade(int Score)
     {
         Grades grade;
@@ -164,71 +172,69 @@ public class GameUIController : MonoBehaviour
             grade += gradeIncreased;
         }
 
-
         return grade;
     }
-    private IEnumerator DrawGraph(float maxTime, float maxDelay)
-    {
-        foreach (Tuple<Note, float> noteLogs in gameController.PressLogs)
-        {
-            if (Mathf.Abs(noteLogs.Item2) > maxDelay)
-            {
-                GameObject missSeparator = Instantiate(graphMissSeparatorPrefab, graphPanel.transform);
-                float relativeTime = Mathf.InverseLerp(0, maxTime, noteLogs.Item1.time);
-                missSeparator.GetComponent<RectTransform>().anchorMin = new(relativeTime, 0);
-                missSeparator.GetComponent<RectTransform>().anchorMax = new(relativeTime, 1);
-                missSeparator.GetComponent<Image>().color = missColor;
-                _miss++;
-                missText.text = $"Miss: {_miss}";
-            }
-            else
-            {
-                GameObject graphPoint = Instantiate(graphPointPrefab, graphPanel.transform);
-                float relativeTime = Mathf.InverseLerp(0, maxTime, noteLogs.Item1.time);
-                float relativeDelay = Mathf.InverseLerp(-maxDelay, maxDelay, noteLogs.Item2);
-                Vector2 relativePosition = new(relativeTime, relativeDelay);
-                graphPoint.GetComponent<RectTransform>().SetAnchors(relativePosition);
-                if (noteLogs.Item1.type == NoteType.Distraction)
-                {
-                    GameObject missSeparator = Instantiate(graphMissSeparatorPrefab, graphPanel.transform);
-                    missSeparator.GetComponent<RectTransform>().anchorMin = new(relativeTime, 0);
-                    missSeparator.GetComponent<RectTransform>().anchorMax = new(relativeTime, 1);
-                    missSeparator.GetComponent<Image>().color = missColor;
-                    graphPoint.GetComponent<Image>().color = missColor;
-                    _distraction++;
-                    distractionText.text = $"Distraction: {_distraction}";
-                }
-                else
-                {
-                    foreach (KeyValuePair<TimingType, TimingTypeInfo> pair in gameController.TimingTimesAndPoints)
-                    {
-                        if (Mathf.Abs(noteLogs.Item2) <= pair.Value.maxDelay)
-                        {
-                            graphPoint.GetComponent<Image>().color = pointColors[pair.Key];
-                            switch (pair.Key)
-                            {
-                                case TimingType.Great:
-                                    _great++;
-                                    greatText.text = $"Great: {_great}";
-                                    break;
-                                case TimingType.Good:
-                                    _good++;
-                                    goodText.text = $"Good: {_good}";
-                                    break;
-                                case TimingType.Ok:
-                                    _okay++;
-                                    okayText.text = $"Okay: {_okay}";
-                                    break;
-                            }
-                            break;
-                        }
-                    }
-                }
-            }
-            yield return null;
-        }
-        gradeImage.sprite = gradeSprites[CalulateGrade(gameController.Score)];
-    }
+    //private IEnumerator DrawGraph(float maxTime, float maxDelay)
+    //{
+    //    foreach (Tuple<Note, float> noteLogs in gameController.PressLogs)
+    //    {
+    //        if (Mathf.Abs(noteLogs.Item2) > maxDelay)
+    //        {
+    //            GameObject missSeparator = Instantiate(graphMissSeparatorPrefab, graphPanel.transform);
+    //            float relativeTime = Mathf.InverseLerp(0, maxTime, noteLogs.Item1.time);
+    //            missSeparator.GetComponent<RectTransform>().anchorMin = new(relativeTime, 0);
+    //            missSeparator.GetComponent<RectTransform>().anchorMax = new(relativeTime, 1);
+    //            missSeparator.GetComponent<Image>().color = missColor;
+    //            _miss++;
+    //            missText.text = $"Miss: {_miss}";
+    //        }
+    //        else
+    //        {
+    //            GameObject graphPoint = Instantiate(graphPointPrefab, graphPanel.transform);
+    //            float relativeTime = Mathf.InverseLerp(0, maxTime, noteLogs.Item1.time);
+    //            float relativeDelay = Mathf.InverseLerp(-maxDelay, maxDelay, noteLogs.Item2);
+    //            Vector2 relativePosition = new(relativeTime, relativeDelay);
+    //            graphPoint.GetComponent<RectTransform>().SetAnchors(relativePosition);
+    //            if (noteLogs.Item1.type == NoteType.Distraction)
+    //            {
+    //                GameObject missSeparator = Instantiate(graphMissSeparatorPrefab, graphPanel.transform);
+    //                missSeparator.GetComponent<RectTransform>().anchorMin = new(relativeTime, 0);
+    //                missSeparator.GetComponent<RectTransform>().anchorMax = new(relativeTime, 1);
+    //                missSeparator.GetComponent<Image>().color = missColor;
+    //                graphPoint.GetComponent<Image>().color = missColor;
+    //                _distraction++;
+    //                distractionText.text = $"Distraction: {_distraction}";
+    //            }
+    //            else
+    //            {
+    //                foreach (KeyValuePair<TimingType, TimingTypeInfo> pair in gameController.TimingTimesAndPoints)
+    //                {
+    //                    if (Mathf.Abs(noteLogs.Item2) <= pair.Value.maxDelay)
+    //                    {
+    //                        graphPoint.GetComponent<Image>().color = pointColors[pair.Key];
+    //                        switch (pair.Key)
+    //                        {
+    //                            case TimingType.Great:
+    //                                _great++;
+    //                                greatText.text = $"Great: {_great}";
+    //                                break;
+    //                            case TimingType.Good:
+    //                                _good++;
+    //                                goodText.text = $"Good: {_good}";
+    //                                break;
+    //                            case TimingType.Ok:
+    //                                _okay++;
+    //                                okayText.text = $"Okay: {_okay}";
+    //                                break;
+    //                        }
+    //                        break;
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        yield return null;
+    //    }
+    //}
 
     public void EmitHitResponse(int trackIndex, TimingType timing)
     {
