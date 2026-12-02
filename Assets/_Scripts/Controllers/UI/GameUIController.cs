@@ -121,7 +121,7 @@ public class GameUIController : MonoBehaviour
         MusicManager.Instance.StopTrack();
 
         finalScoreText.text = $"Final Score: {gameController.Score}";
-        Grades grade = CalulateGrade(gameController.Score);
+        Grades grade = CalculateGrade(gameController.Score);
         gradeImage.sprite = gradeSprites[grade];
         greatText.text = $"Great: {gameController.TimingCounts[TimingType.Great]}";
         goodText.text = $"Good: {gameController.TimingCounts[TimingType.Good]}";
@@ -134,7 +134,7 @@ public class GameUIController : MonoBehaviour
         if (SaveManager.Save.highScoreInfo.ContainsKey(mapKey))
         {
             int highScore = Mathf.Max(gameController.Score, SaveManager.Save.highScoreInfo[mapKey].highscore);
-            GradeInfo gradeInfo = new(highScore, CalulateGrade(highScore));
+            GradeInfo gradeInfo = new(highScore, CalculateGrade(highScore));
             SaveManager.Save.highScoreInfo[mapKey] = gradeInfo;
         }
         else
@@ -147,7 +147,7 @@ public class GameUIController : MonoBehaviour
         PlayerPrefs.DeleteKey("selectedDifficulty");
     }
 
-    private Grades CalulateGrade(int Score)
+    private Grades CalculateGrade(int Score)
     {
         Grades grade;
         grade = Grades.F;
