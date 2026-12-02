@@ -75,6 +75,7 @@ public class GameUIController : MonoBehaviour
         retryButton.onClick.AddListener(() =>
         {
             PlayerPrefs.SetString("selectedSong", gameController.Song.name);
+            PlayerPrefs.SetInt("selectedDifficulty", (int)gameController.Difficulty);
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         });
 
