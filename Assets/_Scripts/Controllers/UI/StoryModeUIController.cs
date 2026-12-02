@@ -14,7 +14,7 @@ public class StoryModeUIController : MonoBehaviour
     [SerializeField]
     private Transform songListContainer, difficultyListContainer;
     [SerializeField]
-    private TMP_Text bestScoreText,bestGradeText, songNameText, mapperText, hintText;
+    private TMP_Text bestScoreText,bestGradeText, songNameText, mapperText;
     [SerializeField]
     private Button playButton, backButton, songButtonPrefab, difficultyButtonPrefab;
     [SerializeField]
@@ -83,11 +83,6 @@ public class StoryModeUIController : MonoBehaviour
         }
         songStatsPanel.SetActive(false);
         playButton.interactable = false;
-
-        if (SaveManager.Save.hasGottenHappyEnding)
-        {
-            hintText.text = "Hint: You may want to increase the note speed for the bonus song (check out Settings menu)";
-        }
     }
 
     private void OpenChapterInfo(int index)
