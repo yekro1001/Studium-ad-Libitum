@@ -71,8 +71,9 @@ public class StoryModeUIController : MonoBehaviour
             {
                 button.GetComponentInChildren<TMP_Text>().text = _story[index].isBonusDay ? "Bonus Day" : "Prologue";
             }
+            
             // disable if last story is incomplete
-            if (previousSong == null || (_story[index].isBonusDay && SaveManager.Save.hasGottenHappyEnding) || (previousSong.maps.Any(m => SaveManager.Save.highScoreInfo.ContainsKey(new() { songName = previousSong.name, mapDifficulty = m.Key }) && SaveManager.Save.highScoreInfo[new() { songName = previousSong.name, mapDifficulty = m.Key }].highscore > 0)))
+            if (previousSong == null || (_story[index].isBonusDay && SaveManager.Save.hasGottenHappyEnding) || (previousSong.maps.Any(m => SaveManager.Save.highScoreInfo.ContainsKey(new() { songName = previousSong.name, mapDifficulty = m.Key }) && SaveManager.Save.highScoreInfo[new() { songName = previousSong.name, mapDifficulty = m.Key }].highscore > 0))&& !_story[index].isBonusDay)
             {
                 button.onClick.AddListener(() => OpenChapterInfo(index));
             }
