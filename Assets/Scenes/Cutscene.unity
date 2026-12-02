@@ -635,6 +635,10 @@ PrefabInstance:
       value: Prologue
       objectReference: {fileID: 0}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: cutscene.Array.data[1].frames.Array.size
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: cutscene.Array.data[2].frames.Array.size
       value: 5
       objectReference: {fileID: 0}
@@ -814,6 +818,10 @@ PrefabInstance:
       propertyPath: cutsceneSFX.Array.data[38].cutsceneNameSFX
       value: Prologue
       objectReference: {fileID: 0}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutscene.Array.data[1].frames.Array.data[9]'
+      value: 
+      objectReference: {fileID: -4140675499530288377, guid: efd24c3acf4048f43babae654fa785bd, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[2].frames.Array.data[0]'
       value: 
@@ -1014,6 +1022,22 @@ PrefabInstance:
       propertyPath: 'cutscene.Array.data[7].frames.Array.data[9]'
       value: 
       objectReference: {fileID: 1052920636041565243, guid: c6e436d4fb5af2940955cd89d134d17f, type: 3}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutscene.Array.data[1].frames.Array.data[10]'
+      value: 
+      objectReference: {fileID: 8136679119519914194, guid: 9846bc0559e09874e81984947c885f0d, type: 3}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutscene.Array.data[1].frames.Array.data[11]'
+      value: 
+      objectReference: {fileID: -3202717334322873229, guid: 2a4a2742e59426241b3c5b5d6be147db, type: 3}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutscene.Array.data[1].frames.Array.data[12]'
+      value: 
+      objectReference: {fileID: -2569948962757033898, guid: bf728b828aa881740bb7e317492a5451, type: 3}
+    - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
+      propertyPath: 'cutscene.Array.data[1].frames.Array.data[13]'
+      value: 
+      objectReference: {fileID: 7009658525790551425, guid: 8539aacec07a1c44bbfdcd5756aa0afb, type: 3}
     - target: {fileID: 4308896950868618688, guid: a7beea9168dbde744815f65f584fa3af, type: 3}
       propertyPath: 'cutscene.Array.data[4].frames.Array.data[10]'
       value: 
